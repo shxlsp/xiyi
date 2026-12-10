@@ -1,0 +1,163 @@
+[
+  {
+    "id": "chaoli",
+    "name": "潮力",
+    "desc": "初始 ATK +2",
+    "maxLevel": 8,
+    "costs": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450
+    ],
+    "effect": {
+      "atkAdd": 2
+    }
+  },
+  {
+    "id": "chaojia",
+    "name": "潮甲",
+    "desc": "初始 HP +10",
+    "maxLevel": 8,
+    "costs": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450
+    ],
+    "effect": {
+      "maxHpAdd": 10
+    }
+  },
+  {
+    "id": "jixing",
+    "name": "疾行",
+    "desc": "移速 +3%",
+    "maxLevel": 5,
+    "costs": [
+      200,
+      300,
+      400,
+      500,
+      600
+    ],
+    "effect": {
+      "moveSpeedPct": 0.03
+    }
+  },
+  {
+    "id": "shibei",
+    "name": "拾贝",
+    "desc": "潮币获取 +5%",
+    "maxLevel": 8,
+    "costs": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450
+    ],
+    "effect": {
+      "coinPct": 0.05
+    }
+  },
+  {
+    "id": "bowen",
+    "name": "博闻",
+    "desc": "经验获取 +5%",
+    "maxLevel": 8,
+    "costs": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450
+    ],
+    "effect": {
+      "xpPct": 0.05
+    }
+  },
+  {
+    "id": "fengrui",
+    "name": "锋锐",
+    "desc": "暴击率 +2%",
+    "maxLevel": 5,
+    "costs": [
+      250,
+      350,
+      450,
+      550,
+      650
+    ],
+    "effect": {
+      "critRateAdd": 0.02
+    }
+  },
+  {
+    "id": "jianren",
+    "name": "坚韧",
+    "desc": "护甲 +1",
+    "maxLevel": 5,
+    "costs": [
+      200,
+      300,
+      400,
+      500,
+      600
+    ],
+    "effect": {
+      "armorAdd": 1
+    }
+  },
+  {
+    "id": "fengyu",
+    "name": "丰羽",
+    "desc": "翼能上限 +1 格",
+    "maxLevel": 1,
+    "costs": [
+      1500
+    ],
+    "effect": {
+      "wingMaxAdd": 1
+    }
+  },
+  {
+    "id": "boxue",
+    "name": "博学",
+    "desc": "开局主动技能槽 +1",
+    "maxLevel": 1,
+    "costs": [
+      2500
+    ],
+    "effect": {
+      "skillSlotAdd": 1
+    }
+  },
+  {
+    "id": "chaomubihu",
+    "name": "潮母庇护",
+    "desc": "每局 +1 次免费复活",
+    "maxLevel": 1,
+    "costs": [
+      3000
+    ],
+    "costXiyu": 20,
+    "effect": {
+      "reviveAdd": 1
+    }
+  }
+]

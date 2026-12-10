@@ -1,0 +1,23 @@
+{
+  "id": "weigan",
+  "tier": "prop",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "桅杆",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/85_障碍物.png",
+    "date": "2026-12-09",
+    "note": "由装饰精灵图网格切分生成（第 0 格，2×1）"
+  },
+  "file": "prop_weigan.png"
+}

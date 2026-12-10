@@ -1,0 +1,39 @@
+{
+  "id": "ciyao",
+  "tier": "enemy_s",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    64,
+    64
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/12_刺鳐精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 6 帧"
+  },
+  "actions": {
+    "idle": [
+      "enemy_ciyao_idle_00.png"
+    ],
+    "move": [
+      "enemy_ciyao_move_00.png",
+      "enemy_ciyao_move_01.png"
+    ],
+    "attack": [
+      "enemy_ciyao_attack_00.png"
+    ],
+    "death": [
+      "enemy_ciyao_death_00.png",
+      "enemy_ciyao_death_01.png"
+    ]
+  }
+}

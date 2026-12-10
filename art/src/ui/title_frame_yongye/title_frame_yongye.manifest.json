@@ -1,0 +1,29 @@
+{
+  "id": "title_frame_yongye",
+  "tier": "ui",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    320,
+    64
+  ],
+  "inner": [
+    73,
+    22,
+    172,
+    24
+  ],
+  "palette": "default",
+  "label": "永夜行者",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/118_称号框.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 3 格，1×6）"
+  },
+  "file": "ui_title_frame_yongye.png"
+}

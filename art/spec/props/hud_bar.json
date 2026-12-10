@@ -1,0 +1,37 @@
+{
+  "note": "HUD 组件 12 个之细长条 3 个（HP / EXP / Boss 血条）。边框内部镂空，填充色由代码绘制；清单里的 inner 是镂空区域（目标像素坐标 [x,y,w,h]）。",
+  "grid": "1x3",
+  "draft": "art-draft/93_HUD_细长条.png",
+  "items": [
+    {
+      "id": "hp_bar",
+      "label": "HP 条",
+      "cell": 0,
+      "size": [
+        320,
+        32
+      ],
+      "tier": "hud"
+    },
+    {
+      "id": "exp_bar",
+      "label": "EXP 条",
+      "cell": 1,
+      "size": [
+        480,
+        32
+      ],
+      "tier": "hud"
+    },
+    {
+      "id": "boss_bar",
+      "label": "Boss 血条",
+      "cell": 2,
+      "size": [
+        440,
+        60
+      ],
+      "tier": "hud"
+    }
+  ]
+}

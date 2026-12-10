@@ -1,0 +1,23 @@
+{
+  "id": "ach_skill_33",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "专精（GDD #33）",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/123_成就徽章D.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 2 格，5×2）"
+  },
+  "file": "icon_ach_skill_33.png"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ach_tide_52",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "潮汐读者（GDD #52）",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/125_成就徽章F.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 1 格，5×2）"
+  },
+  "file": "icon_ach_tide_52.png"
+}

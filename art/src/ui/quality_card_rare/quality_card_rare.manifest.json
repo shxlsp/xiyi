@@ -1,0 +1,29 @@
+{
+  "id": "quality_card_rare",
+  "tier": "ui",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "inner": [
+    16,
+    14,
+    65,
+    68
+  ],
+  "palette": "default",
+  "label": "稀有品质卡牌框",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/110_品质边框A.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 2 格，5×2）"
+  },
+  "file": "ui_quality_card_rare.png"
+}

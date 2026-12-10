@@ -1,0 +1,63 @@
+{
+  "note": "主动技能图标 17（回声潮）+ 被动技能图标 1–7（GDD 6.3 / 6.4）。96×96。",
+  "grid": "4x2",
+  "draft": "art-draft/102_技能图标C.png",
+  "items": [
+    {
+      "id": "skill_huishengchao",
+      "label": "回声潮",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_chaoli",
+      "label": "潮力",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_chaojia",
+      "label": "潮甲",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_yinchaoshiqu",
+      "label": "引潮拾取",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_jifeng",
+      "label": "疾风",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_ruiyu",
+      "label": "锐羽",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_chaoxilvdong",
+      "label": "潮汐律动",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_guangyu",
+      "label": "广域",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "note": "称号框 6（GDD 10.6.2）。320×64，中间文字区域镂空，文字由代码绘制。",
+  "grid": "1x6",
+  "draft": "art-draft/118_称号框.png",
+  "items": [
+    {
+      "id": "title_frame_jianxi",
+      "label": "见习翼使",
+      "cell": 0,
+      "size": [
+        320,
+        64
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "title_frame_xiyi",
+      "label": "汐翼使",
+      "cell": 1,
+      "size": [
+        320,
+        64
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "title_frame_chaonie",
+      "label": "潮孽猎手",
+      "cell": 2,
+      "size": [
+        320,
+        64
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "title_frame_yongye",
+      "label": "永夜行者",
+      "cell": 3,
+      "size": [
+        320,
+        64
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "title_frame_xijie",
+      "label": "汐界记录者",
+      "cell": 4,
+      "size": [
+        320,
+        64
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "title_frame_guixu",
+      "label": "归墟见证者",
+      "cell": 5,
+      "size": [
+        320,
+        64
+      ],
+      "tier": "ui"
+    }
+  ]
+}

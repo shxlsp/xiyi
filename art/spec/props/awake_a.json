@@ -1,0 +1,63 @@
+{
+  "note": "觉醒图标 1–8（GDD 6.5）。96×96，统一金色调点缀。",
+  "grid": "4x2",
+  "draft": "art-draft/104_觉醒图标A.png",
+  "items": [
+    {
+      "id": "awake_huanchao_yongdong",
+      "label": "环潮·永动",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_qianyu",
+      "label": "千羽",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_shiguzaohai",
+      "label": "蚀骨藻海",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_leichao",
+      "label": "雷潮",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_yongdongzhichao",
+      "label": "永冻之潮",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_guixuchaochi",
+      "label": "归墟潮池",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_renfengbao",
+      "label": "刃风暴",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_shiri",
+      "label": "蚀日",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

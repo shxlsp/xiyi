@@ -1,0 +1,22 @@
+{
+  "id": "chenchuanlin",
+  "tier": "bg",
+  "layer": "沉船林",
+  "size": [
+    750,
+    800
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/19_沉船林战场底图.png",
+    "date": "2026-12-09",
+    "note": "AI 生成后由 tools/bg.mjs 规格化（1487×1586 → 750×800，cover 裁切，去 alpha，索引色 256 色）"
+  },
+  "file": "bg_chenchuanlin.png",
+  "note": "底图为退潮状态的干燥地面；低洼水域由遮罩 + 水面贴图在运行时叠加。"
+}

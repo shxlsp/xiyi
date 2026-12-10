@@ -1,0 +1,107 @@
+{
+  "note": "品质边框 5 套之卡牌框 + 图标框（GDD 15.2）。空心，内部镂空写进清单 inner。",
+  "grid": "5x2",
+  "draft": "art-draft/110_品质边框A.png",
+  "items": [
+    {
+      "id": "quality_card_common",
+      "label": "普通品质卡牌框",
+      "cell": 0,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_card_fine",
+      "label": "精良品质卡牌框",
+      "cell": 1,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_card_rare",
+      "label": "稀有品质卡牌框",
+      "cell": 2,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_card_epic",
+      "label": "史诗品质卡牌框",
+      "cell": 3,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_card_legend",
+      "label": "传说品质卡牌框",
+      "cell": 4,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_icon_common",
+      "label": "普通品质图标框",
+      "cell": 5,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_icon_fine",
+      "label": "精良品质图标框",
+      "cell": 6,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_icon_rare",
+      "label": "稀有品质图标框",
+      "cell": 7,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_icon_epic",
+      "label": "史诗品质图标框",
+      "cell": 8,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_icon_legend",
+      "label": "传说品质图标框",
+      "cell": 9,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    }
+  ]
+}

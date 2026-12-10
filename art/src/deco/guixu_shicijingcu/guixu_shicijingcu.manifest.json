@@ -1,0 +1,23 @@
+{
+  "id": "guixu_shicijingcu",
+  "tier": "deco",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    128,
+    128
+  ],
+  "palette": "default",
+  "label": "蚀黑晶簇",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/83_装饰_归墟.png",
+    "date": "2026-12-09",
+    "note": "由装饰精灵图网格切分生成（第 2 格，3×2）"
+  },
+  "file": "deco_guixu_shicijingcu.png"
+}

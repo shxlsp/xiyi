@@ -1,0 +1,46 @@
+{
+  "id": "shenyuanhailong",
+  "tier": "enemy_b",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    256,
+    256
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/29_深渊海龙精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 9 帧"
+  },
+  "actions": {
+    "idle": [
+      "enemy_shenyuanhailong_idle_00.png"
+    ],
+    "move": [
+      "enemy_shenyuanhailong_move_00.png",
+      "enemy_shenyuanhailong_move_01.png"
+    ],
+    "attack": [
+      "enemy_shenyuanhailong_attack_00.png",
+      "enemy_shenyuanhailong_attack_01.png"
+    ],
+    "hit": [
+      "enemy_shenyuanhailong_hit_00.png"
+    ],
+    "death": [
+      "enemy_shenyuanhailong_death_00.png",
+      "enemy_shenyuanhailong_death_01.png"
+    ],
+    "phase": [
+      "enemy_shenyuanhailong_phase_00.png"
+    ]
+  }
+}

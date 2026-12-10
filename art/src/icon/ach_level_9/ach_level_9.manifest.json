@@ -1,0 +1,23 @@
+{
+  "id": "ach_level_9",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    64,
+    64
+  ],
+  "palette": "default",
+  "label": "成就等级 Lv9",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/117_成就等级图标.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 8 格，5×2）"
+  },
+  "file": "icon_ach_level_9.png"
+}

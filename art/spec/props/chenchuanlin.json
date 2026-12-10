@@ -1,0 +1,49 @@
+{
+  "note": "沉船林层房间装饰 6 件（GDD 15.2：每层 6 件，64–256px）。cell 为行优先序号。",
+  "grid": "3x2",
+  "draft": "art-draft/81_装饰_沉船林.png",
+  "items": [
+    {
+      "id": "chenchuanlin_duanweigan",
+      "label": "断桅杆",
+      "cell": 0,
+      "size": 256,
+      "tier": "deco"
+    },
+    {
+      "id": "chenchuanlin_chuanleigu",
+      "label": "沉船肋骨",
+      "cell": 1,
+      "size": 256,
+      "tier": "deco"
+    },
+    {
+      "id": "chenchuanlin_shanhucong",
+      "label": "珊瑚丛",
+      "cell": 2,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "chenchuanlin_tenghujiaoshi",
+      "label": "藤壶礁石",
+      "cell": 3,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "chenchuanlin_chuanmao",
+      "label": "船锚",
+      "cell": 4,
+      "size": 64,
+      "tier": "deco"
+    },
+    {
+      "id": "chenchuanlin_lanshengdui",
+      "label": "缆绳堆",
+      "cell": 5,
+      "size": 64,
+      "tier": "deco"
+    }
+  ]
+}

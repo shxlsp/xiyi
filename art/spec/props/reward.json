@@ -1,0 +1,49 @@
+{
+  "note": "活动奖励图标 6（GDD 15.2）。96×96。",
+  "grid": "3x2",
+  "draft": "art-draft/115_活动奖励图标.png",
+  "items": [
+    {
+      "id": "reward_avatar_frame",
+      "label": "限定头像框",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "reward_title_frame",
+      "label": "限定称号框",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "reward_wing",
+      "label": "限定羽翼外观",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "reward_cloak",
+      "label": "限定羽衣外观",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "reward_core",
+      "label": "限定潮核外观",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "reward_avatar",
+      "label": "限定头像",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

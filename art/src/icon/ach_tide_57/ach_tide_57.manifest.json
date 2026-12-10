@@ -1,0 +1,23 @@
+{
+  "id": "ach_tide_57",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "事件大师（GDD #57）",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/125_成就徽章F.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 6 格，5×2）"
+  },
+  "file": "icon_ach_tide_57.png"
+}

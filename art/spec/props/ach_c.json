@@ -1,0 +1,117 @@
+{
+  "note": "成就徽章 21–30（通关 21–26 + 技能 27–30）。GDD 10.6.3，96×96，只画主体不画底板（底板见 ach_base）。 每格 cellRegion 排除 AI 画的中文标签（上下两行标签位置不同）。",
+  "grid": "5x2",
+  "draft": "art-draft/122_成就徽章C.png",
+  "items": [
+    {
+      "id": "ach_clear_21",
+      "label": "永夜初探（GDD #21）",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.82
+      ]
+    },
+    {
+      "id": "ach_clear_22",
+      "label": "永夜行者（GDD #22）",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.82
+      ]
+    },
+    {
+      "id": "ach_clear_23",
+      "label": "永夜之主（GDD #23）",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.82
+      ]
+    },
+    {
+      "id": "ach_clear_24",
+      "label": "永夜传说（GDD #24）",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.82
+      ]
+    },
+    {
+      "id": "ach_clear_25",
+      "label": "层数收割机（GDD #25）",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.82
+      ]
+    },
+    {
+      "id": "ach_clear_26",
+      "label": "百折不挠（GDD #26）",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_skill_27",
+      "label": "初次觉醒（GDD #27）",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_skill_28",
+      "label": "双翼齐振（GDD #28）",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_skill_29",
+      "label": "三翼凌空（GDD #29）",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_skill_30",
+      "label": "四翼遮天（GDD #30）",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    }
+  ]
+}

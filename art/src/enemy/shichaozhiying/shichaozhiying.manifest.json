@@ -1,0 +1,46 @@
+{
+  "id": "shichaozhiying",
+  "tier": "enemy_b",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    256,
+    256
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/30_蚀潮之影精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 9 帧"
+  },
+  "actions": {
+    "idle": [
+      "enemy_shichaozhiying_idle_00.png"
+    ],
+    "move": [
+      "enemy_shichaozhiying_move_00.png",
+      "enemy_shichaozhiying_move_01.png"
+    ],
+    "attack": [
+      "enemy_shichaozhiying_attack_00.png",
+      "enemy_shichaozhiying_attack_01.png"
+    ],
+    "hit": [
+      "enemy_shichaozhiying_hit_00.png"
+    ],
+    "death": [
+      "enemy_shichaozhiying_death_00.png",
+      "enemy_shichaozhiying_death_01.png"
+    ],
+    "phase": [
+      "enemy_shichaozhiying_phase_00.png"
+    ]
+  }
+}

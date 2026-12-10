@@ -1,0 +1,29 @@
+{
+  "id": "quality_card_fine",
+  "tier": "ui",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "inner": [
+    15,
+    14,
+    66,
+    68
+  ],
+  "palette": "default",
+  "label": "精良品质卡牌框",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/110_品质边框A.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 1 格，5×2）"
+  },
+  "file": "ui_quality_card_fine.png"
+}

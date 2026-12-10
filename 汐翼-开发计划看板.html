@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《汐翼》开发计划看板</title>
+<style>
+:root{
+  --deep:#0E2A47; --tide:#2E8B9A; --moon:#E8F1F2; --ink:#16202E;
+  --warm:#F2A65A; --gold:#F7D774; --danger:#D9534F; --ok:#3FA796;
+  --line:#d5e3e8; --bg:#F4F8F9; --card:#FFFFFF; --muted:#5C6B7A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+header.top{position:sticky;top:0;z-index:50;background:var(--deep);color:var(--moon);
+  padding:12px 24px;box-shadow:0 2px 10px rgba(14,42,71,.25)}
+.top-wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.top-wrap h1{font-size:18px;font-weight:700;letter-spacing:.5px}
+.top-wrap .tag{font-size:12px;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:99px}
+nav.tabs{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:10px 24px 0}
+nav.tabs button{border:0;background:transparent;color:var(--moon);opacity:.72;cursor:pointer;
+  padding:7px 13px;border-radius:8px 8px 0 0;font-size:14px;font-family:inherit}
+nav.tabs button.on{background:var(--bg);color:var(--deep);opacity:1;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px 24px 60px}
+section.view{display:none}
+section.view.on{display:block}
+h2{font-size:19px;color:var(--deep);margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--tide)}
+h2:first-child{margin-top:4px}
+h3{font-size:15px;color:var(--deep);margin:16px 0 8px}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:24px;font-weight:700;color:var(--deep);margin-top:2px}
+.stat .s{font-size:12px;color:var(--muted);margin-top:2px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#EAF3F5;color:var(--deep);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#EAF3F5;color:var(--tide)}
+.pill.w{background:#FDF1E3;color:#B5721F}
+.pill.d{background:#FBE9E9;color:#A93430}
+.pill.g{background:#E7F5F2;color:#22705F}
+.note{border-left:4px solid var(--warm);background:#FFF8F0;padding:11px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px}
+.note.bad{border-left-color:var(--danger);background:#FDF2F2}
+.note.ok{border-left-color:var(--ok);background:#F0F9F7}
+/* 甘特 */
+.gantt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.gantt-head,.gantt-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;min-width:780px}
+.gantt-head{margin-bottom:6px}
+.weeks{display:grid;grid-template-columns:repeat(22,1fr);gap:2px}
+.weeks span{font-size:10px;color:var(--muted);text-align:center}
+.track{position:relative;height:26px;background:#F0F5F7;border-radius:6px;overflow:hidden}
+.bar{position:absolute;top:3px;height:20px;border-radius:5px;display:flex;align-items:center;
+  padding:0 7px;font-size:11px;color:#fff;white-space:nowrap;overflow:hidden}
+.bar.wf{background:var(--tide)}
+.bar.mech{background:var(--warm)}
+.bar.content{background:#6C8EBF}
+.bar.ui{background:#9B7FBF}
+.bar.meta{background:#3FA796}
+.bar.verify{background:var(--danger)}
+.bar.ms{background:var(--deep)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 2px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* 架构 */
+.arch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.layer{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#FBFDFD}
+.layer .lt{font-size:13px;font-weight:700;color:var(--deep);margin-bottom:6px}
+.layer .lb{font-size:13px;color:var(--muted)}
+.layer.l1{border-left:4px solid #9B7FBF}
+.layer.l2{border-left:4px solid var(--warm)}
+.layer.l3{border-left:4px solid var(--tide)}
+.layer.l4{border-left:4px solid #6C8EBF}
+.layer.l5{border-left:4px solid var(--deep)}
+.arrow{text-align:center;color:var(--muted);font-size:13px;margin:2px 0}
+/* WBS */
+.wf-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:8px;background:#EAF0F2;border-radius:99px;overflow:hidden;min-width:160px;flex:0 0 180px}
+.progress i{display:block;height:100%;background:var(--ok);width:0}
+.task{display:grid;grid-template-columns:24px 1fr 62px;gap:9px;align-items:start;padding:7px 0;border-bottom:1px dashed var(--line)}
+.task:last-child{border-bottom:0}
+.task input{margin-top:4px;width:16px;height:16px;accent-color:var(--tide);cursor:pointer}
+.task .t{font-size:14px}
+.task .t small{display:block;color:var(--muted);font-size:12px}
+.task.done .t{color:var(--muted);text-decoration:line-through}
+.task .h{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.decision{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.decision:last-child{border-bottom:0}
+.decision select{font-family:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+footer{max-width:1240px;margin:0 auto;padding:18px 24px 40px;color:var(--muted);font-size:12px}
+@media (max-width:640px){
+  main{padding:14px 14px 40px}
+  .stat .v{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-wrap">
+    <h1>《汐翼》开发计划看板</h1>
+    <span class="tag">方案 v1.14</span>
+    <span class="tag">GDD v1.2</span>
+    <span class="tag">首发：抖音小游戏</span>
+    <span class="tag">Cocos Creator 3.8.8</span>
+    <span class="tag" style="background:#E7F5F2;color:#22705F">美术线已收口</span>
+    <span class="tag" style="background:#E7F5F2;color:#22705F">最小可玩循环已跑通</span>
+  </div>
+  <nav class="tabs">
+    <button class="on" data-v="overview">总览</button>
+    <button data-v="art">美术优先</button>
+    <button data-v="probe">技术验证</button>
+    <button data-v="next">下一步</button>
+    <button data-v="gantt">排期</button>
+    <button data-v="wbs">任务清单</button>
+    <button data-v="arch">技术架构</button>
+    <button data-v="verify">验证与验收</button>
+    <button data-v="risk">风险</button>
+    <button data-v="decision">待拍板</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ===== 视图：总览 ===== -->
+<section class="view on" id="overview">
+  <h2>核心结论</h2>
+  <div class="note ok"><strong>v1.14 现状：局内成长与精英 / Boss 已落地。</strong> 升级三选一（26 技能 / 17 组觉醒 / 槽位 2→6）、潮孽 5 种、潮主 5 个（16 种招式 + 预警系统 + 阶段转换）全部接入领域层与表现层；层末改为击杀潮主通关。单测 <strong>74 / 74</strong>、全链路自测 <strong>51 / 51</strong>、正式包冒烟无异常。<strong>难度待重标定</strong>（无头 bot 不躲预警，1 层通关率 0–1/3）。</div>
+  <div class="note ok"><strong>v1.13 现状：最小可玩循环已跑通。</strong> 领域层（core / data / domain，零 cc 依赖）写完并有 16 项单测；表现层 + 摇杆输入接上，正式入口 <code>Game.ts</code> 与 dev 自检 / 调试桥已拆开。真运行时自测（<code>npm run game:verify:slice</code>）<strong>16 / 16 通过</strong>：一屏内玩家能动、自动攻击、杀敌、捡经验升级，全部用真图，战斗场景 <strong>DrawCall 53</strong>（验收项 ≤ 300）。</div>
+  <div class="note ok"><strong>v1.11 现状：美术线已收口，技术路线已验证。</strong> GDD 15.2 的美术清单全部出完——<strong>501 个资产 / 1145 帧 / 13 张图集</strong>，<code>art:check --strict</code> 为 <strong>0 FAIL / 16 WARN</strong>（全是抽奖动画 750×1334 单帧 2.1–2.35MB 的体积提示，属预期）。「代码优先 + 美术管线直出资产」路线经三个实验验证成立（见「技术验证」页签）。</div>
+  <div class="note ok"><strong>v1.1 调整：美术先行、玩法并行。</strong> 约 65–70% 的美术资产与玩法无关（角色/敌人/底图/通用特效/HUD），且美术是唯一不可压缩的长周期项——所以美术先开工，玩法边做边调。详见「美术优先」页签。</div>
+  <div class="note"><strong>玩法验证仍然要做，只是不再阻塞美术。</strong> GDD 17.5 的 10 个假设中，「潮汐被感知」「翼能有决策感」「治疗够不够」仍需验证；美术已按三批次全部交付（原批次 C 的品质/抽奖/成就/活动资产也已出完，等系统范围决策后直接启用）。</div>
+
+  <div class="grid g4">
+    <div class="stat"><div class="k">美术资产</div><div class="v">501</div><div class="s">1145 帧 / 13 图集</div></div>
+    <div class="stat"><div class="k">美术校验</div><div class="v">0 FAIL</div><div class="s">16 WARN（体积提示）</div></div>
+    <div class="stat"><div class="k">技术验证</div><div class="v">3 / 3 通过</div><div class="s">meta / build / 运行时渲染</div></div>
+    <div class="stat"><div class="k">可玩切片自测</div><div class="v">16 / 16</div><div class="s">领域单测 16/16 · DrawCall 53</div></div>
+    <div class="stat"><div class="k">P0 标准档工时</div><div class="v">566 h</div><div class="s">含 15% 缓冲约 650 h</div></div>
+  </div>
+
+  <h2>三档立项范围</h2>
+  <table>
+    <tr><th>档位</th><th>范围</th><th class="num">工时</th><th class="num">8h/周</th><th class="num">15h/周</th><th class="num">30h/周</th></tr>
+    <tr><td><span class="pill g">S 验证档</span></td><td>垂直切片：地基 + 战斗内核 + 双机制 + 1 房间 + HUD + 埋点 + 模拟器</td><td class="num">~320 h</td><td class="num">约 40 周</td><td class="num">约 21 周</td><td class="num">约 11 周</td></tr>
+    <tr><td><span class="pill">M 标准档</span></td><td>GDD 17.1 的 P0 全量</td><td class="num">~650 h</td><td class="num">约 81 周</td><td class="num">约 43 周</td><td class="num">约 22 周</td></tr>
+    <tr><td><span class="pill w">L 完整档</span></td><td>P0 + P1 核心（抽奖 / 成就 / 品质打造 / 5 层）</td><td class="num">~1000 h</td><td class="num">约 125 周</td><td class="num">约 67 周</td><td class="num">约 33 周</td></tr>
+  </table>
+  <div class="note"><strong>建议按 S 档立项。</strong> 最坏情况的沉没成本是 320 h 而不是 650 h。</div>
+
+  <h2>工作流工时分布</h2>
+  <table>
+    <tr><th>工作流</th><th>内容</th><th class="num">工时</th><th class="num">占比</th></tr>
+    <tr><td>A 地基与工程</td><td>表驱动 / 存档 / 平台适配 / 埋点 / CI / 无头入口</td><td class="num">92</td><td class="num">16%</td></tr>
+    <tr><td>B 战斗内核</td><td>实体 / 30Hz / 碰撞 / 伤害 / 状态 / 预警 / 掉落</td><td class="num">112</td><td class="num">20%</td></tr>
+    <tr><td>C 双机制</td><td>潮汐 + 翼能（差异化核心）</td><td class="num">68</td><td class="num">12%</td></tr>
+    <tr><td>D 内容系统</td><td>技能框架 / 敌人 AI / 潮主 / 地图 / 房间</td><td class="num">122</td><td class="num">22%</td></tr>
+    <tr><td>E UI</td><td>UIManager + 14 个 P0 界面</td><td class="num">72</td><td class="num">13%</td></tr>
+    <tr><td>F 局外与经济</td><td>结算 / 天赋 / AdService 抽象 / P1 结构占位</td><td class="num">40</td><td class="num">7%</td></tr>
+    <tr><td>G 验证与工具</td><td>无头模拟器 / bot / 报告 / 真机基线 / 校准</td><td class="num">60</td><td class="num">11%</td></tr>
+  </table>
+</section>
+
+<!-- ===== 视图：美术优先 ===== -->
+<section class="view" id="art">
+  <h2>交付现状（2026-12-10 收口）</h2>
+  <div class="note ok"><strong>GDD 15.2 美术清单全部出完。</strong> 501 个资产 / 1145 帧 / 13 张图集，<code>art:check --strict</code> → <strong>0 FAIL / 16 WARN</strong>。交付层 <code>art/game</code> 121MB（13 张图集 + 场景底图/遮罩/水面 + <code>manifest.json</code> 全量索引），原始层 <code>art/src</code> 122MB + <code>art-draft</code> 700MB 两层都长期保留。</div>
+  <table>
+    <tr><th>批次</th><th>内容</th><th>状态</th><th>实出</th></tr>
+    <tr><td><strong>A</strong></td><td>风格稿 + 色板 / 角色 8 套 + 立绘 + 头像 / 小兵 7 + 潮孽 5 + 潮主 5 / 底图 5 + 遮罩 5 + 水面 3 / 装饰 30 + 障碍 2 / 通用特效 / 弹体 5 / HUD 12 / 主页场景</td><td><span class="pill g">已交付</span></td><td>120 资产 / 505 帧</td></tr>
+    <tr><td><strong>B</strong></td><td>技能图标 26 + 觉醒图标 17 + 主动技能特效 17 + 觉醒特效 17 + 召唤物 4 套</td><td><span class="pill g">已交付</span></td><td>技能表未冻结也先出了（按 GDD 6.3–6.5 现行版本）</td></tr>
+    <tr><td><strong>C</strong></td><td>品质边框 20 / 成就徽章 60 + 等级 10 + 底框 5 / 称号框 6 / 货币材料 6 / 活动 26 / 装备图标 20 / 抽奖动画 2 套 / 图鉴 25 / 事件插画 6 / UI 组件 85</td><td><span class="pill g">已交付</span></td><td>等系统范围决策后直接启用</td></tr>
+  </table>
+  <div class="note"><strong>与 GDD 15.2 的差异（按契约执行）：</strong>精灵帧数按「关键帧 + 代码补间」执行，低于 GDD 标称帧数（角色 8 帧/套 vs 20、小兵 6 vs 12、潮孽 7 vs 16、潮主 9 vs 24）——实测观感不足时按「追加帧」补，不重画。皮肤不走精确色槽替换（精灵是水彩连续色，实测不可行），改为表现层按色相区间整体换色。</div>
+
+  <h2>为什么美术先行成立</h2>
+  <div class="note ok"><strong>美术资产跨玩法迭代可复用，玩法数值可以边做边调；而美术是唯一不可压缩的长周期项。</strong> 把美术提到最前面，玩法开发并行但不阻塞——两条线只在「试产」一处交汇。</div>
+  <div class="arch">
+    <div class="layer l3"><div class="lt">美术线</div><div class="lb">风格稿 → 规格契约 → 试产 → 批次 A 铺量 → 批次 B → 批次 C</div></div>
+    <div class="arrow">↓ 试产资产直接可用（此后美术不再阻塞开发）</div>
+    <div class="layer l2"><div class="lt">开发线</div><div class="lb">地基 A → 战斗内核 B → 双机制 C → 垂直切片 → 内容 D / UI E</div></div>
+  </div>
+
+  <h2>复用性分析：哪些美术不会因玩法调整作废</h2>
+  <table>
+    <tr><th>资产类别</th><th>玩法调整时是否作废</th><th>复用度</th><th>批次</th></tr>
+    <tr><td>风格稿、色板</td><td>只有换风格才作废</td><td><span class="pill g">极高</span></td><td>A</td></tr>
+    <tr><td>角色精灵 8 套 / 立绘 / 头像</td><td>形象稳定；动作帧可追加</td><td><span class="pill g">高</span></td><td>A</td></tr>
+    <tr><td>小兵 7 / 潮孽 5 / 潮主 5 精灵</td><td>形象稳定；招式变化只影响特效</td><td><span class="pill g">高</span></td><td>A</td></tr>
+    <tr><td>战场底图 / 低洼遮罩 / 水面贴图</td><td>战场固定 750×800；潮汐削弱为纯视觉也仍用</td><td><span class="pill g">高</span></td><td>A</td></tr>
+    <tr><td>房间装饰 / 障碍物 / 通用特效 32 组</td><td>与具体技能无关</td><td><span class="pill g">高</span></td><td>A</td></tr>
+    <tr><td>HUD 组件 12（潮位条 / 翼能格等）</td><td>机制改数值也仍用</td><td><span class="pill g">高</span></td><td>A</td></tr>
+    <tr><td>潮汐 / 翼能表现</td><td>机制削弱仍用；仅参数变</td><td><span class="pill">中高</span></td><td>B</td></tr>
+    <tr><td>技能图标 26 / 觉醒图标 17 / 特效 34 组</td><td>技能表若改则作废</td><td><span class="pill w">中</span></td><td>B（技能表冻结后）</td></tr>
+    <tr><td>品质边框 5 套 / 抽奖动画 2 套</td><td>依赖抽奖与品质保留</td><td><span class="pill">中高</span></td><td>C</td></tr>
+    <tr><td>成就徽章 / 等级图标 / 称号框</td><td>依赖成就条目数量</td><td><span class="pill w">中</span></td><td>C</td></tr>
+    <tr><td>活动 Banner / 入口 / 代币 / 奖励</td><td>依赖活动内容（P2）</td><td><span class="pill d">低</span></td><td>C（最后）</td></tr>
+    <tr><td>剩余 UI 面板 / 图鉴 / 事件插画 / 装备图标</td><td>系统被砍则作废</td><td><span class="pill w">中低</span></td><td>C</td></tr>
+  </table>
+  <div class="note"><strong>结论：约 65–70% 的美术资产与玩法无关，可立即开工。</strong> 这正是美术先行成立的依据。</div>
+
+  <h2>三批次（均已交付）</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>批次 A · 零玩法依赖 <span class="pill g">已交付</span></h3>
+      <p>风格稿 + 6 色色板</p>
+      <p>角色精灵 8 套 / 立绘 8 / 头像 24</p>
+      <p>小兵 7 / 潮孽 5 / 潮主 5</p>
+      <p>战场底图 5 + 低洼遮罩 5 + 水面贴图 3</p>
+      <p>房间装饰 30 / 障碍物 2 / 弹体 5</p>
+      <p>通用特效（预警 / 飘字 / 拾取 / 升级 / 治疗 / 暴击 等）</p>
+      <p>货币材料图标 6 / HUD 组件 12 / 主页场景 1</p>
+      <p style="color:var(--muted);font-size:13px">实出 120 资产 / 505 帧 / 10 图集</p>
+    </div>
+    <div class="card">
+      <h3>批次 B · 机制方向已定 <span class="pill g">已交付</span></h3>
+      <p>潮汐表现：水面遮罩动画 / 浪花描边 / 屏幕边缘水纹 / 潮位预警</p>
+      <p>翼能表现：羽翼展开 / 振羽冲击波 / 满格微光 / 翼能格图标</p>
+      <p>技能图标 26 + 觉醒图标 17</p>
+      <p>技能特效 17 组 + 觉醒特效 17 组</p>
+      <p>召唤物 4 套（含 2 个觉醒形态）</p>
+      <p style="color:var(--muted);font-size:13px">技能表若改动，这批资产按「改图标 / 追加」处理，不整体重画</p>
+    </div>
+    <div class="card">
+      <h3>批次 C · 等系统范围决策 <span class="pill g">已交付</span></h3>
+      <p>品质边框 5 套 ×4 件 / 强化标识 10</p>
+      <p>抽奖动画 2 套 + 传说金光演出</p>
+      <p>成就徽章 60 / 等级图标 10 / 底框 5 / 称号框 6</p>
+      <p>活动 Banner 8 / 入口 8 / 代币 4 / 奖励 6</p>
+      <p>图鉴插画 25 / 事件插画 6 / 装备图标 20 / UI 组件 85</p>
+      <p style="color:var(--muted);font-size:13px">已出完，等系统范围决策后直接启用；系统被砍则作废（沉没成本已付）</p>
+    </div>
+  </div>
+
+  <h2>美术规格契约（可复用的真正前提）</h2>
+  <div class="note"><strong>风格决定好不好看，契约决定能不能复用。</strong> 玩法可以改，但只要锚点、帧集、命名、图集划分不变，美术就能「追加」而不是「重画」。</div>
+  <table>
+    <tr><th>#</th><th>契约项</th><th>规定</th><th>为什么</th></tr>
+    <tr><td>1</td><td>战场坐标系</td><td>可视区 750×800；逻辑与像素 1:1；原点在战场中心</td><td>与领域层坐标一致</td></tr>
+    <tr><td>2</td><td>锚点</td><td><strong>所有精灵以「脚底中心」为锚点</strong></td><td>不同体型共用一套碰撞圆</td></tr>
+    <tr><td>3</td><td>帧规格</td><td>角色 96×96×20；小兵 64×64×12；潮孽 128×128×16；潮主 256×256×24；<strong>统一 12fps</strong></td><td>表现层按固定帧率播放</td></tr>
+    <tr><td>4</td><td>动作状态集</td><td>固定 5 个：待机 / 移动 / 攻击 / 受击 / 死亡（潮主加阶段形态）</td><td>新增动作走「追加帧」，旧资源不废</td></tr>
+    <tr><td>5</td><td>特效规格</td><td>128–256px，6–12 帧，12fps，中心锚点，加法混合友好</td><td>叠加发光不出黑边</td></tr>
+    <tr><td>6</td><td>预警形状</td><td>程序绘制为主，贴图只给 3 种基础形状（圈 / 扇形 / 长条）</td><td>预警尺寸随时可变</td></tr>
+    <tr><td>7</td><td>命名</td><td><code>char_&lt;id&gt;_&lt;action&gt;_&lt;frame&gt;.png</code> / <code>enemy_…</code> / <code>fx_…</code> / <code>ui_…</code> / <code>bg_&lt;layer&gt;</code> / <code>mask_&lt;layer&gt;</code></td><td>自动化合图与校验</td></tr>
+    <tr><td>8</td><td>交付格式</td><td>PNG（透明）+ <strong>JSON 帧清单</strong>（文件名/帧数/帧率/锚点/尺寸）+ 色板文件</td><td>无清单无法自动合图</td></tr>
+    <tr><td>9</td><td>色彩契约</td><td>6 个主色写入色板文件；皮肤 = 色板替换，不重画</td><td>24 套皮肤零额外成本</td></tr>
+    <tr><td>10</td><td>图集划分</td><td>敌人 / 子弹 / 特效 / 拾取物 / UI 各一图集；单图集 ≤ 2048²；留 2px 透明边</td><td>DrawCall ≤ 300 的前提</td></tr>
+    <tr><td>11</td><td>校验脚本</td><td><code>npm run art:check</code>：尺寸 / 帧数 / 命名 / 透明边 / 图集溢出 / 清单完整</td><td>交付即校验</td></tr>
+    <tr><td>12</td><td>版本管理</td><td>资源与代码同仓库（或 Git LFS）；替换保留旧版</td><td>玩法改了能回滚</td></tr>
+  </table>
+
+  <h2>美术里程碑（全部达成）</h2>
+  <table>
+    <tr><th>里程碑</th><th>原计划（30h/周口径）</th><th>交付</th><th>状态</th></tr>
+    <tr><td><strong>M-A 风格稿冻结</strong></td><td>第 1 周</td><td>主视觉 + 战斗场景 + 6 色色板</td><td><span class="pill g">达成</span> 风格稿 2 张 + 试产 3 张后冻结</td></tr>
+    <tr><td><strong>M-B 契约 + 试产通过</strong></td><td>第 3 周</td><td>契约文档 + <code>art:check</code> + 试产</td><td><span class="pill g">达成</span> 《汐翼-美术规格契约.md》v1.4 + <code>art/spec/*.json</code></td></tr>
+    <tr><td><strong>M-C 批次 A 交付</strong></td><td>第 8–10 周</td><td>角色 / 敌人 / 底图 / 通用特效 / HUD / 主页</td><td><span class="pill g">达成</span> 120 资产 / 505 帧</td></tr>
+    <tr><td><strong>M-D 批次 B 交付</strong></td><td>第 12–14 周</td><td>潮汐 / 翼能表现 + 技能图标与特效</td><td><span class="pill g">达成</span> 图标 43 + 特效 34 + 召唤物 4</td></tr>
+    <tr><td><strong>M-E 批次 C 交付</strong></td><td>P1 期间</td><td>品质 / 抽奖 / 成就 / 活动 / 剩余 UI</td><td><span class="pill g">达成</span> 提前出完，含 UI 组件 85</td></tr>
+  </table>
+
+  <h2>美术先行的风险</h2>
+  <table>
+    <tr><th>#</th><th>风险</th><th>等级</th><th>对策</th></tr>
+    <tr><td>A1</td><td>为不存在的玩法做美术</td><td><span class="pill d">高</span></td><td>严格分批；批次 C 等系统范围决策</td></tr>
+    <tr><td>A2</td><td>风格不统一（多外包 / AI 混用）</td><td><span class="pill d">高</span></td><td>风格稿 + 色板先行；首批小批量试产审核；统一描边规范</td></tr>
+    <tr><td>A3</td><td>包体超限（主包 4MB）</td><td><span class="pill w">中</span></td><td>图集合并 + 分包 + 音频压缩；每批跑 <code>pack:check</code></td></tr>
+    <tr><td>A4</td><td>动作帧集与玩法需求不匹配</td><td><span class="pill w">中</span></td><td>契约预留动作位；追加帧而非改帧</td></tr>
+    <tr><td>A5</td><td>AI 生成素材的授权与平台审核风险</td><td><span class="pill w">中</span></td><td>保留生成记录与商用授权；不生成已有 IP 形象；必须人工修整到风格稿标准</td></tr>
+    <tr><td>A6</td><td>外包交付延期</td><td><span class="pill w">中</span></td><td>分批交付 + 里程碑付款；首批小批量验证再铺量</td></tr>
+    <tr><td>A7</td><td>美术先行导致玩法验证延后</td><td><span class="pill w">中</span></td><td>明确「美术不阻塞开发」；试产资产 + 白盒并行</td></tr>
+    <tr><td>A8</td><td>技能表未冻结就做图标特效</td><td><span class="pill w">中</span></td><td>批次 B 的技能资产必须等技能表冻结</td></tr>
+  </table>
+
+  <h2>美术验收标准（当前结果）</h2>
+  <div class="card">
+    <p>1. <code>node tools/art-check.mjs --strict</code> → <strong>0 FAIL / 16 WARN</strong>（16 条全是抽奖动画 750×1334 单帧 2.1–2.35MB 的 R8 体积提示，属预期）。</p>
+    <p>2. 每批交付含 JSON 帧清单 + 色板文件 → <span class="pill g">达成</span> <code>art/game/manifest.json</code>（501 资产全量索引，每帧带图集 rect）+ <code>art/spec/palette.json</code>。</p>
+    <p>3. 战斗场景拼装后（60 敌人 + 150 子弹 + 特效）DrawCall ≤ 300 → <span class="pill w">待实测</span> 需进工程后拼装验证。</p>
+    <p>4. 图集无溢出、无串色 → <span class="pill g">达成</span> 13 张图集全部 ≤ 2048²，间距检查通过。</p>
+    <p>5. 风格一致性评审通过 → <span class="pill g">达成</span> 风格冻结（Q 版三头身 / 手绘水彩 + 深色闭合描边 / 6 色色板）。</p>
+    <p>6. 主包 ≤ 4MB，其余进分包 → <span class="pill w">后置</span> 用户已拍板「本阶段不考虑包体，后面统一处理」；当前交付态 121MB。</p>
+  </div>
+</section>
+
+<!-- ===== 视图：技术验证 ===== -->
+<section class="view" id="probe">
+  <h2>三个实验（2026-12-10 全部通过）</h2>
+  <div class="note ok"><strong>结论：「代码优先 + 美术管线直出资产」路线成立。</strong> 场景、脚本、meta、构建、运行时验证全链路都能脚本化，不需要打开编辑器 GUI。</div>
+  <table>
+    <tr><th>实验</th><th>问题</th><th>做法</th><th>结论</th></tr>
+    <tr><td><strong>① meta</strong></td><td>脚本生成的 <code>.meta</code> 能否被 CLI build 接受</td><td>清空 <code>library/ temp/ build/ local/</code>，只用 <code>tools/cocos-meta.mjs</code> 写 9 个 meta，跑 CLI build</td><td><span class="pill g">成立</span> uuid 保持脚本指定值，<code>subMetas</code> / <code>userData</code> 由导入器自动补全</td></tr>
+    <tr><td><strong>② build</strong></td><td>CLI build 是否自动触发 import（不开 GUI）</td><td>只给场景写 meta，图片 / JSON / TS / 目录一个 meta 都不给</td><td><span class="pill g">成立</span> 编辑器自动补 9 个 meta、写 <code>library/</code>、出包；冷启动 69s / 热启动 6–7s</td></tr>
+    <tr><td><strong>③ 运行时</strong></td><td>运行时用代码建节点能否渲染</td><td>无头 Chrome 跑产物，用图集 JSON 的 rect 运行时 <code>new SpriteFrame()</code> + <code>new Node()</code></td><td><span class="pill g">成立</span> 12 个图集精灵 + 2 个单图 + Label 全部正确渲染，零异常</td></tr>
+  </table>
+  <div class="note"><strong>对照实验（同图双 meta）：</strong>同一张 PNG 一份用脚本写 meta、一份让编辑器自己生成，两者在 bundle <code>config.json</code> 的 paths 结构、类型、运行时加载行为<strong>完全一致</strong>——脚本 meta 与编辑器 meta 等价。</div>
+
+  <h2>固化的工程口径（踩坑）</h2>
+  <table>
+    <tr><th>#</th><th>口径</th><th>说明</th></tr>
+    <tr><td>1</td><td>按路径加载必须带子资源后缀</td><td><code>&lt;path&gt;</code> 只有 <code>cc.ImageAsset</code>；<code>&lt;path&gt;/texture</code> → Texture2D；<code>&lt;path&gt;/spriteFrame</code> → SpriteFrame。<code>resources.load(path, SpriteFrame)</code> 会报 <code>doesn't contain</code></td></tr>
+    <tr><td>2</td><td>同名不同扩展名会撞 resources 路径</td><td><code>atlas.png</code> + <code>atlas.json</code> 都注册成同一路径，后者覆盖前者。<strong>图集 JSON 不要与 PNG 同名</strong>——现有管线 <code>&lt;组&gt;.png</code> + <code>&lt;组&gt;.atlas.json</code> 已合规</td></tr>
+    <tr><td>3</td><td>脚本 meta 不要写 <code>redirect</code></td><td>编辑器自己生成的 image meta 里 redirect 指向 texture（<code>@6c48a</code>）；只给 <code>uuid</code> + <code>importer</code> + <code>ver</code> + <code>userData.type</code>，其余交给导入器</td></tr>
+    <tr><td>4</td><td>meta 的 <code>ver</code> 用 3.8.8 实测值</td><td>image <code>1.0.27</code> / json <code>2.0.1</code> / typescript <code>4.0.24</code> / scene <code>1.1.35</code> / directory <code>1.1.0</code></td></tr>
+    <tr><td>5</td><td>场景文件三条硬约束</td><td>① <code>cc.Scene._id</code> 必须等于场景 meta 的 uuid；② 脚本组件 <code>__type__</code> 用压缩 uuid（23 字符）；③ 节点 / 组件 <code>_id</code> 用最小压缩 uuid（22 字符）</td></tr>
+    <tr><td>6</td><td>2D 节点必须带 <code>UITransform</code></td><td>只挂脚本组件时 <code>getComponent(UITransform)</code> 为空</td></tr>
+    <tr><td>7</td><td>图集 rect 坐标不用翻转</td><td>本项目图集 JSON 是左上角原点，与引擎 <code>SpriteFrame.rect</code> 一致，实测对位正确</td></tr>
+  </table>
+  <div class="note"><strong>已知噪音（不影响构建）：</strong>build 进程退出码是 <strong>36</strong>，日志末尾是联网 OTA 登录检查 406 失败——<strong>判断 build 成功要看日志里的 <code>build Task (web-mobile) Finished</code>，不要只看退出码</strong>。另有 <code>mainBundleCompressionType</code> 回退提示与浏览器 <code>404 /favicon.ico</code>。</div>
+
+  <h2>最小可玩循环（v1.13）</h2>
+  <div class="note ok"><strong>一屏内可玩：能动、自动攻击、杀敌、捡经验升级，全部真图。</strong> 领域层（core / data / domain）零 cc 依赖，用 Cocos 自带 typescript 编成 CommonJS 在 Node 里跑；表现层只读领域状态 + 订阅事件。</div>
+  <table>
+    <tr><th>层</th><th>命令</th><th>结果</th></tr>
+    <tr><td>领域层单测</td><td><code>npm test</code></td><td><span class="pill g">16 / 16</span> 伤害结算 8 步 / 掉落拾取 / 升级 / 生命周期</td></tr>
+    <tr><td>无头模拟</td><td><code>npm run headless:run -- --seconds 60 --runs 5 --bot kite</code></td><td>5 局：2 局存活 60s、3 局约 40s 阵亡；平均击杀 36 · 等级 4.4 · 命中率 100%</td></tr>
+    <tr><td>可玩切片（真运行时）</td><td><code>npm run game:build:dev &amp;&amp; npm run game:verify:slice</code></td><td><span class="pill g">16 / 16</span> 真实鼠标事件拖摇杆 + 逐项断言 + 3 张截图</td></tr>
+    <tr><td>正式包冒烟</td><td><code>npm run game:build</code> + <code>cocos-runtime-check --wait-ms 9000</code></td><td>日志「就绪：清单 v1.0.0，501 资产，逻辑 30Hz」，无异常</td></tr>
+  </table>
+  <div class="note"><strong>正式入口与 dev 入口已拆开：</strong><code>scenes/game.scene</code> 挂 <code>Game.ts</code>（正式）；<code>scenes/dev.scene</code> 挂 <code>dev/DevEntry.ts</code>，默认跑 Game + 调试桥（<code>window.__xiyi</code>），<code>?mode=selfcheck</code> 跑资源自检画廊。dev 代码<strong>不进</strong>正式入口的引用链。</div>
+
+  <h2>v1.13 新增踩坑</h2>
+  <table>
+    <tr><th>#</th><th>口径</th><th>说明</th></tr>
+    <tr><td>8</td><td><strong>清单锚点是图像坐标（y 向下）</strong></td><td><code>Res.sprite()</code> 直接把 <code>[0.5, 1]</code> 透给 <code>anchorPoint</code> 会让精灵整体挂在节点下方（脚底中心变头顶）。必须 <code>new Vec2(ax, 1 - ay)</code>。影响 char / enemy_* / deco / proj / prop / summon 全部精灵类资产</td></tr>
+    <tr><td>9</td><td>飘字不要手动 <code>setContentSize</code></td><td><code>Label</code>（overflow=NONE）自己算尺寸，设完 <code>string</code> 再把宽度清零，伤害数字会渲染成一堆白条</td></tr>
+    <tr><td>10</td><td>CLI <code>--build</code> 只认 <code>key=value;key=value</code></td><td>传 JSON 字符串会被当成一个 key，平台回退成 <code>web-desktop</code>。正确：<code>--build "platform=web-mobile;startScene=&lt;场景 uuid&gt;"</code>（收 uuid，不收 <code>db://</code>）</td></tr>
+    <tr><td>11</td><td>默认启动场景 = 场景列表第一个</td><td><code>dev.scene</code> 排在 <code>game.scene</code> 前，不显式传 <code>startScene</code> 正式包会跑 dev 入口</td></tr>
+    <tr><td>12</td><td>脚本节点 <code>_lpos</code> 必须是 Canvas-local <code>(0,0)</code></td><td>画布靠 Widget 贴屏，脚本节点在画布原点 = 屏幕中心；写成 <code>(W/2, H/2)</code> 内容会跑到右上角</td></tr>
+    <tr><td>13</td><td>无头自测按游戏时间收尾</td><td>无头 Chrome 走 SwiftShader 软件渲染，帧率低；按墙上时间判定会提前收尾</td></tr>
+  </table>
+
+  <h2>工具链</h2>
+  <div class="card">
+    <p><code>npm run game:scene</code>　生成 <code>scenes/game.scene</code>（挂 Game.ts）+ <code>scenes/dev.scene</code>（挂 dev/DevEntry.ts）</p>
+    <p><code>node tools/cocos-meta.mjs --project &lt;工程&gt; [--force]</code>　写 / 同步 <code>.meta</code>（按路径确定性派生 uuid）</p>
+    <p><code>npm run game:build</code> / <code>npm run game:build:dev</code>　无 GUI 构建 web-mobile（正式场景 / dev 场景）</p>
+    <p><code>npm run game:verify</code>　无头浏览器跑自检画廊（<code>?mode=selfcheck</code>），读 <code>#probe-result</code> + 截图</p>
+    <p><code>npm run game:verify:slice</code>　可玩切片自测：真实鼠标拖摇杆 + 16 项断言 + 3 张截图</p>
+    <p><code>npm test</code> / <code>npm run headless:build</code> / <code>npm run headless:run</code>　领域层单测与无头模拟</p>
+  </div>
+  <div class="note"><strong>这套工具链就是「无头模拟器 / 自动化自测」的浏览器端底座</strong>（WBS G1–G2），后面做回归验证直接复用。</div>
+</section>
+
+<!-- ===== 视图：下一步 ===== -->
+<section class="view" id="next">
+  <div class="note ok"><strong>v1.13：地基 A + 战斗最小链路 + 表现层与输入已完成，垂直切片进行中。</strong> 下面是当前真实的推进顺序。</div>
+  <h2>按优先级排序的 8 件事（当前路径）</h2>
+  <table>
+    <tr><th>#</th><th>事项</th><th>状态</th><th>为什么是现在</th></tr>
+    <tr><td>1</td><td><strong>工程骨架</strong>（清单 / 资源层 / meta / 场景 / 无 GUI 构建 / 无头验证）</td><td><span class="pill g">已完成</span></td><td>—</td></tr>
+    <tr><td>2</td><td>启动主体资质与合规前置</td><td><span class="pill w">未启动</span></td><td><strong>周期 4–12 周</strong>，唯一比开发更长的关键路径</td></tr>
+    <tr><td>3</td><td>地基 A（表驱动 / 对象池 / 事件总线 / 随机 / 时间服务）</td><td><span class="pill g">已完成</span></td><td>存档 / 平台适配 / 埋点仍是空白，见任务清单</td></tr>
+    <tr><td>4</td><td>战斗最小链路（实体 / 30Hz / 伤害 8 步 / 敌人 AI / 武器 / 掉落 / 升级）</td><td><span class="pill g">已完成</span></td><td>领域层零 cc 依赖，16 项单测 + 无头模拟有数值</td></tr>
+    <tr><td>5</td><td>表现层与输入（实体池化同步 / HUD / 摇杆 / 特效 / 飘字）</td><td><span class="pill g">已完成</span></td><td>切片自测 16/16，DrawCall 53</td></tr>
+    <tr><td>6</td><td><strong>垂直切片补齐：潮汐 + 翼能 + 埋点</strong></td><td><span class="pill">进行中</span></td><td><strong>验证假设 1、2、4，项目生死点</strong>；底图 / 遮罩 / 水面贴图已就位</td></tr>
+    <tr><td>7</td><td>包体压缩与分包方案</td><td><span class="pill w">后置</span></td><td>切片已加载 18.31MB 贴图（<code>fx_c.png</code> 一张占 43%）；交付态 121MB 远超 20MB 上限，P0 结束前必须落地</td></tr>
+    <tr><td>8</td><td>P0 内容铺开 → 验收与数值校准</td><td><span class="pill w">未开始</span></td><td>切片验证通过后才有意义</td></tr>
+  </table>
+
+  <h2>当前进度与下一步</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>已经跑通（2026-12-10）</h3>
+      <p><strong>资源层</strong>　清单 501 资产 / 1145 帧 / 13 图集按需加载，运行时切帧渲染。</p>
+      <p><strong>领域层</strong>　配置表 7 张（core / player / enemy / bullet / drop / level / run）+ schema 校验；World 固定步长 30Hz；伤害结算 8 步；16 项单测全绿。</p>
+      <p><strong>表现层</strong>　实体视图池化 + alpha 插值 + y 排序；HUD 血条 / 经验条用真底框 + 真填充贴图；摇杆走真实触摸事件；命中 / 死亡 / 升级特效 + 飘字。</p>
+      <p><strong>工程</strong>　正式入口 <code>Game.ts</code> 与 dev 自检 / 调试桥拆开；<code>npm run game:verify:slice</code> 一条命令完成真运行时自测。</p>
+    </div>
+    <div class="card">
+      <h3>下一步（按顺序）</h3>
+      <p><strong>1. 潮汐</strong>　潮汐状态机 + 水域判定 + 潮位条 HUD（底图 / 遮罩 / 水面贴图已就位）——第一个差异化机制可见。</p>
+      <p><strong>2. 翼能</strong>　翼能槽 + 主动技能释放（配置表里还没有 <code>wing</code> / <code>skill</code>）。</p>
+      <p><strong>3. 埋点</strong>　事件总线已就位，缺 <code>TrackService</code> 抽象 + Mock。</p>
+      <p><strong>4. 存档 / 平台适配</strong>　地基 A 里还没做的两块。</p>
+      <p><strong>5. 结算与暂停</strong>　结算面板只有「再来一次」，暂停按钮还是纯贴图。</p>
+    </div>
+  </div>
+  <div class="note"><strong>并行任务（当天启动）：</strong>软著 / 主体资质咨询（<strong>最长的关键路径，至今未启动</strong>）；抖音小游戏开发者账号注册与主体认证；包体压缩方案调研。</div>
+
+  <h2>现在不要做的事</h2>
+  <table>
+    <tr><th>不要做</th><th>原因</th></tr>
+    <tr><td>重跑 <code>npm run art:all</code></td><td>会重新随机生成已验收的遮罩；管线正确顺序是 <code>atlas.mjs → manifest.mjs → pack-game.mjs → art-check.mjs --strict</code></td></tr>
+    <tr><td>把图集 JSON 改名成与 PNG 同名</td><td>会撞 <code>resources</code> 路径，导致贴图按路径加载不到（技术验证已踩）</td></tr>
+    <tr><td>先接三方广告 SDK</td><td>P0 只需 AdService 抽象 + Mock，提前接会锁死平台</td></tr>
+    <tr><td>在旧工程上继续堆代码</td><td>硬编码数值 + 逻辑渲染耦合 + 无存档版本，结构性冲突</td></tr>
+    <tr><td>跳过埋点直接调数值</td><td>14.8.12 的 11 项全部依赖实测数据</td></tr>
+    <tr><td>用 Math.random 做概率判定</td><td>抽奖合规要求，且无法复现 bug</td></tr>
+    <tr><td>把数值写进代码常量</td><td>14.8 的校对结论依赖倍率可调</td></tr>
+  </table>
+</section>
+
+<!-- ===== 视图：排期 ===== -->
+<section class="view" id="gantt">
+  <h2>排期（30h/周 · M 标准档 · 22 周）</h2>
+  <p style="font-size:13px;color:var(--muted)">按单人 30h/周折算。若实际投入是 8h/周，请把 GDD 的 16 周排期视为「2 人全职」参考，而不是承诺。</p>
+  <div class="gantt">
+    <div class="gantt-head">
+      <div></div>
+      <div class="weeks">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+        <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+      </div>
+    </div>
+    <div id="ganttRows"></div>
+    <div class="legend">
+      <span><i style="background:var(--tide)"></i>地基</span>
+      <span><i style="background:var(--warm)"></i>双机制</span>
+      <span><i style="background:#6C8EBF"></i>内容</span>
+      <span><i style="background:#9B7FBF"></i>UI</span>
+      <span><i style="background:#3FA796"></i>局外/经济</span>
+      <span><i style="background:var(--danger)"></i>验证/校准</span>
+      <span><i style="background:var(--deep)"></i>里程碑</span>
+    </div>
+  </div>
+
+  <h2>里程碑</h2>
+  <table>
+    <tr><th>里程碑</th><th>交付</th><th>验收</th></tr>
+    <tr><td><strong>M0 地基就绪</strong></td><td>工程骨架 + 表驱动 + 存档 + 埋点 + CI + 无头入口</td><td>ci.sh 全绿；无头能跑「1 玩家 vs 1 敌人」</td></tr>
+    <tr><td><strong>M1 垂直切片</strong></td><td>1 房间 + 1 敌人 + 潮汐 + 翼能 + 潮位条/翼能格 HUD + 埋点</td><td>抖音真机可玩；试玩者能说出「涨潮站干地」「要一直动」</td></tr>
+    <tr><td><strong>M2 P0 白盒可玩</strong></td><td>GDD 17.1 全量（白盒美术）</td><td>第 1 层 7 节点可走完；单局 3–4 分钟无卡顿</td></tr>
+    <tr><td><strong>M3 P0 封版</strong></td><td>数值校准 + 模拟报告 + 试玩记录</td><td>17.1 五条验收全通过（生存比 0.6–0.85、翼能占比 40–70%）</td></tr>
+    <tr><td><strong>M4 P1 内容封版</strong></td><td>8 角色 / 26 技能 / 17 敌人 / 5 层 / 抽奖 / 成就 / 品质打造 / 活动框架</td><td>17.2 五条验收全通过（含 100 万次抽奖自检）</td></tr>
+    <tr><td><strong>M5 合规自检</strong></td><td>概率自检报告 + 公示截图 + 内容审核自查 + 资质齐备</td><td>无 P0/P1 级合规问题</td></tr>
+    <tr><td><strong>M6 提审上线</strong></td><td>抖音小游戏提审</td><td>审核通过</td></tr>
+  </table>
+
+  <h2>落后时的取舍顺序</h2>
+  <table>
+    <tr><th>顺序</th><th>可砍项</th><th class="num">节省</th><th>影响</th></tr>
+    <tr><td>1</td><td>事件 3 个 → 1 个</td><td class="num">5 h</td><td>低</td></tr>
+    <tr><td>2</td><td>精英「铁甲巨鳌」延后</td><td class="num">8 h</td><td>低</td></tr>
+    <tr><td>3</td><td>休息房简化为固定回血</td><td class="num">6 h</td><td>低（但失去潮汐软取舍验证）</td></tr>
+    <tr><td>4</td><td>天赋 3 项 → 1 项</td><td class="num">5 h</td><td>低</td></tr>
+    <tr><td>5</td><td>新手引导 7 步 → 3 步</td><td class="num">4 h</td><td>中</td></tr>
+    <tr><td>6</td><td>三选一刷新 / 跳过</td><td class="num">4 h</td><td>中</td></tr>
+    <tr><td><span class="pill d">不可砍</span></td><td>潮汐、翼能、埋点、模拟器、预警系统</td><td class="num">—</td><td>砍了就失去验证能力</td></tr>
+  </table>
+</section>
+
+<!-- ===== 视图：任务清单 ===== -->
+<section class="view" id="wbs">
+  <h2>P0 任务清单（可勾选，进度自动保存）</h2>
+  <div class="card">
+    <div class="wf-title">
+      <div><strong>总进度</strong> <span id="totalTxt" style="color:var(--muted);font-size:13px"></span></div>
+      <div class="progress"><i id="totalBar"></i></div>
+    </div>
+  </div>
+  <div id="wbsBox"></div>
+</section>
+
+<!-- ===== 视图：技术架构 ===== -->
+<section class="view" id="arch">
+  <h2>五层架构</h2>
+  <div class="arch">
+    <div class="layer l1">
+      <div class="lt">表现层 View（可依赖 cc）</div>
+      <div class="lb">EntityView / HUD / 特效 / 音频 / 相机 / UI 面板　—　只读领域状态 + 订阅事件，不修改领域数据</div>
+    </div>
+    <div class="arrow">▲ 事件 EventBus　｜　命令 Command ▼</div>
+    <div class="layer l2">
+      <div class="lt">领域层 Domain（★ 禁止 import 'cc'，可在 Node 无头运行）</div>
+      <div class="lb">Battle / Tide / Wing / Skill / Enemy / Run / Meta / Gacha / Task / Economy / Activity / Ad</div>
+    </div>
+    <div class="arrow">▲</div>
+    <div class="grid g2" style="margin:8px 0">
+      <div class="layer l3">
+        <div class="lt">基础层 Core</div>
+        <div class="lb">EventBus / ObjectPool / Random / Time / Log</div>
+      </div>
+      <div class="layer l4">
+        <div class="lt">数据层 Data</div>
+        <div class="lb">ConfigManager（表加载 + 索引） / SaveManager（版本迁移 + 原子写）</div>
+      </div>
+    </div>
+    <div class="arrow">▲</div>
+    <div class="layer l5">
+      <div class="lt">平台适配层 Platform（tt / wx / web / mock 四实现）</div>
+      <div class="lb">存储 / 安全随机 / 音频 / 激励视频 / 登录 / 分享 / 服务器时间 / 震动</div>
+    </div>
+  </div>
+
+  <h2>六条硬约束（建议 CI 强制）</h2>
+  <table>
+    <tr><th>#</th><th>规则</th><th>为什么</th></tr>
+    <tr><td>R1</td><td>domain/** 不得 import 'cc'</td><td>决定能不能无头模拟</td></tr>
+    <tr><td>R2</td><td>数值倍率不得硬编码，必须来自配置表</td><td>决定 14.8 的校对能不能落地</td></tr>
+    <tr><td>R3</td><td>概率判定不得用 Math.random()</td><td>抽奖合规 + bug 可复现</td></tr>
+    <tr><td>R4</td><td>表现层不得直接改领域状态</td><td>避免逻辑与渲染重新耦合</td></tr>
+    <tr><td>R5</td><td>存档写入必须经 SaveManager</td><td>避免存档损坏与漏写</td></tr>
+    <tr><td>R6</td><td>跨天/活动/广告次数不得用裸 Date.now()</td><td>防改系统时间刷奖励</td></tr>
+  </table>
+
+  <h2>关键技术决策</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>1. 逻辑 / 渲染彻底分离 + 30Hz 固定步长</h3>
+      <p>领域层零 cc 依赖，可在 Node 里跑 1000 局。这是把 GDD 14.8 的 19 项纸面校对变成自动化回归的前提。</p>
+    </div>
+    <div class="card">
+      <h3>2. 技能数据驱动，不写 52 个类</h3>
+      <p>26 主动 + 9 被动 + 17 觉醒 = 「效果组件库 + 配置组合」。P0 只做 5 个技能，但框架按 26 个的规模设计。</p>
+    </div>
+    <div class="card">
+      <h3>3. 潮汐用修正器表，不用散落 if</h3>
+      <p>各系统通过 <code>tide.get(key, entity)</code> 取修正值。若验证失败要「削弱为纯视觉」，只需把修正表全置 0。</p>
+    </div>
+    <div class="card">
+      <h3>4. 预警做成集中系统 + 抛错约束</h3>
+      <p>敌人的 ATTACK 结算必须持有 TelegraphHandle；无 handle 或时长 &lt; 0.4s 在开发构建下直接抛错。漏一个立刻发现。</p>
+    </div>
+    <div class="card">
+      <h3>5. 逻辑实体不用 Cocos 节点</h3>
+      <p>实体是纯数据结构，World 持有 + System 遍历；表现层用 EntityView 按 id 同步池化节点。60 敌人 + 230 子弹才可控。</p>
+    </div>
+    <div class="card">
+      <h3>6. 双随机通道</h3>
+      <p>战斗 / 地图用 seeded RNG（可复现、可回归）；抽奖用平台安全随机（不可预测、合规）。混用会两头不讨好。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：验证与验收 ===== -->
+<section class="view" id="verify">
+  <h2>把 14.8.12 的 11 项待实测变成可执行用例</h2>
+  <table>
+    <tr><th>#</th><th>待验证项</th><th>验证方式</th><th>模拟器可验</th><th>判定阈值</th></tr>
+    <tr><td>1</td><td>受击频率（0.08–0.15 次/s）</td><td>埋点 + bot 失误率</td><td><span class="pill g">可</span></td><td>0.08–0.15</td></tr>
+    <tr><td>2</td><td>治疗需求 vs 可得（第 2–5 层缺口 16–47%）</td><td>统计每层掉血/回血</td><td><span class="pill g">可</span></td><td><strong>每层 ≤ 0.85</strong></td></tr>
+    <tr><td>3</td><td>AoE 系数 2.0</td><td>群体战斗实际 DPS 倍率</td><td><span class="pill g">可</span></td><td>1.8–2.2</td></tr>
+    <tr><td>4</td><td>翼能充能 4s</td><td>满格时间占比</td><td><span class="pill g">可</span></td><td><strong>40–70%</strong></td></tr>
+    <tr><td>5</td><td>技能系数表</td><td>分技能伤害贡献</td><td><span class="pill g">可</span></td><td>偏差 ≤ ±25%</td></tr>
+    <tr><td>6</td><td>第 3 层潮祭司 HP</td><td>—</td><td>—</td><td>v1.2 已调整 400→500</td></tr>
+    <tr><td>7</td><td>潮汐是否被感知</td><td>水中/干地击杀比 + 访谈</td><td><span class="pill w">部分</span></td><td>水中击杀 ≥ 35% 且试玩者能说出</td></tr>
+    <tr><td>8</td><td>白板能否通关第 5 层</td><td>白板模拟 + 内部测试</td><td><span class="pill g">可</span></td><td>白板潮主战 ≤ 110s</td></tr>
+    <tr><td>9</td><td>广告日均触发与评分</td><td>上线后埋点</td><td><span class="pill d">上线后</span></td><td>≤ 12 次/日且评分不降</td></tr>
+    <tr><td>10</td><td>广告券是否造成囤积</td><td>抽奖券库存中位数</td><td><span class="pill d">上线后</span></td><td>中位数 ≤ 20 张</td></tr>
+    <tr><td>11</td><td>活动是否造成依赖</td><td>活动期 vs 非活动期日均局数</td><td><span class="pill d">上线后</span></td><td>活动后回落 ≤ 30%</td></tr>
+  </table>
+
+  <h2>P0 验收清单</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>玩法定（GDD 17.1）</h3>
+      <p>1. 第 1 层单局 3–4 分钟，无卡顿。</p>
+      <p>2. 试玩者能说出「涨潮站干地」或「要一直动」。</p>
+      <p>3. 3 局后 60% 以上愿意再开一局。</p>
+      <p>4. 生存校对：第 1 层掉血/回血比 0.6–0.85。</p>
+      <p>5. 翼能校对：满格时间占比 40–70%。</p>
+    </div>
+    <div class="card">
+      <h3>工程定（本方案新增）</h3>
+      <p>6. ci.sh 全绿（R1–R6 无违反）。</p>
+      <p>7. 模拟器 1000 局无异常、无死锁，14 项报告齐全。</p>
+      <p>8. 真机 60fps、DrawCall ≤ 300、主包 ≤ 4MB、首屏 ≤ 3s。</p>
+      <p>9. 所有敌人攻击均经 TelegraphSystem（开发构建无抛错）。</p>
+      <p>10. 存档跨天重置正确；损坏有兜底并上报。</p>
+      <p>11. AdService Mock：未看完不发奖不扣次数、无填充置灰、10s 超时视为失败。</p>
+    </div>
+  </div>
+
+  <h2>数值校准循环</h2>
+  <div class="note"><strong>改表（不改代码）→ validate → sim（固定种子）→ 看报告 → 调整 → 记录到 docs/数值校准记录.md。</strong> 每轮必须固定随机种子，否则改前改后不可比。调整优先级：降受击频率 → 增治疗来源 → 降伤害系数。</div>
+</section>
+
+<!-- ===== 视图：风险 ===== -->
+<section class="view" id="risk">
+  <h2>技术侧风险登记册</h2>
+  <table>
+    <tr><th>#</th><th>风险</th><th>等级</th><th>对策</th></tr>
+    <tr><td>T1</td><td>逻辑/渲染分离的初期成本被低估</td><td><span class="pill d">高</span></td><td>先跑通最小链路（1 玩家+1 敌人+1 子弹+1 飘字）再铺开</td></tr>
+    <tr><td>T2</td><td>模拟器与真实手感不一致</td><td><span class="pill d">高</span></td><td>模拟器只验数值；bot 带失误率；每里程碑必须人工试玩</td></tr>
+    <tr><td>T3</td><td>领域层与 Node 双环境兼容问题</td><td><span class="pill w">中</span></td><td>R1 lint 强制；domain 只用标准 ES2020；tsx 直接跑</td></tr>
+    <tr><td>T4</td><td>旧工程踩坑复现（对象池不渲染）</td><td><span class="pill w">中</span></td><td>预创建 + 直挂 Canvas + 屏幕外隐藏；渲染检查清单</td></tr>
+    <tr><td>T5</td><td>主包 4MB / DrawCall 300 超限</td><td><span class="pill w">中</span></td><td>分包清单前置；图集合并；每版本 pack:check</td></tr>
+    <tr><td>T6</td><td>抖音与微信差异导致 P2 复用成本高</td><td><span class="pill w">中</span></td><td>严格走 Platform 接口；P0 就在抖音真机测</td></tr>
+    <tr><td>T7</td><td>抽奖合规落地不到位</td><td><span class="pill d">高</span></td><td>纯函数 GachaSystem + 100 万次自检 + 构建期禁潮晶 + 记录 200 条</td></tr>
+    <tr><td>T8</td><td>主体资质 / 版号周期超预期</td><td><span class="pill d">高</span></td><td>第 1 周启动；内购做成配置开关，无资质也能上纯广告版</td></tr>
+    <tr><td>T9</td><td>单人开发的排期风险</td><td><span class="pill d">高</span></td><td>每周可玩版本；按取舍顺序砍范围；S 档立项</td></tr>
+    <tr><td>T10</td><td>美术外包风格不一致 / 延期</td><td><span class="pill w">中</span></td><td>风格稿 + 色板先行；先小批量验证再铺量</td></tr>
+    <tr><td>T11</td><td>数值校准反复拖长周期</td><td><span class="pill w">中</span></td><td>预留 2 轮缓冲；只改配置不改代码；固定种子</td></tr>
+    <tr><td>T12</td><td>60 敌人 + 230 子弹性能不达标</td><td><span class="pill w">中</span></td><td>空间网格、AI 降频、池规模降档、画质降级</td></tr>
+    <tr><td>T13</td><td>34 个界面 UI 工作量被低估</td><td><span class="pill w">中</span></td><td>虚拟滚动 + 组件模板；P0 只做 14 个界面</td></tr>
+    <tr><td>T14</td><td>bot 策略过于理想</td><td><span class="pill w">中</span></td><td>失误率可配；用真人数据反推 bot 参数</td></tr>
+  </table>
+
+  <h2>抖音小游戏合规要点（已核实）</h2>
+  <table>
+    <tr><th>事项</th><th>平台要求</th><th>对本项目的影响</th></tr>
+    <tr><td>软著</td><td>必需；名称须与小游戏名称一致；著作权人须与主体一致</td><td>游戏名先定死再办软著</td></tr>
+    <tr><td>版号</td><td>开通内购的重要凭证；中宣部备案识别码需绑定指定主体</td><td>付费角色 + 皮肤内购需要版号；无版号只能纯广告</td></tr>
+    <tr><td>改名</td><td>名称/软著/版号每年各改 2 次；改名需重新备案</td><td>名称必须一次定准</td></tr>
+    <tr><td>抽奖</td><td>不得未明示规则以随机抽取诱导投入法定货币；建议公示概率 + 明确几次内必得；未公示属三级违规</td><td>概率公示与保底可见是硬要求</td></tr>
+    <tr><td>随机抽取四要件</td><td>① 投入不得为法定货币或虚拟货币 ② 公示全部可抽取内容 ③ 公示概率 ④ <strong>提供其他获取途径</strong></td><td>「打造」系统是合规要件，不可砍</td></tr>
+    <tr><td>开始画面</td><td>显著位置标明批准文号、出版号、著作权登记号 + 《健康游戏忠告》</td><td>P0 就要留位置</td></tr>
+    <tr><td>激励视频</td><td><code>tt.createRewardedVideoAd</code> 全局单例；<code>onClose</code> 用 <code>isEnded</code>/<code>count</code> 判定；错误码 1004 = 无广告</td><td>决定 AdService 适配层形态</td></tr>
+    <tr><td>包体</td><td>主包 ≤ 4MB；整体 ≤ 20MB（开通虚拟支付后 ≤ 30MB）；单分包 ≤ 20MB</td><td>P1 资源必须走分包 + 合图</td></tr>
+    <tr><td>虚拟支付</td><td>支持道具直购与游戏币支付；<strong>游戏币汇率提交后不可更改</strong></td><td>定价与汇率必须先在测试版验证</td></tr>
+  </table>
+</section>
+
+<!-- ===== 视图：待拍板 ===== -->
+<section class="view" id="decision">
+  <h2>待拍板决策（选择会保存在本机）</h2>
+  <div class="note"><strong>✅ = 已拍板（记录在案，仍可改）；⚠️ = 美术线收口后新增的待确认项；其余为仍未定的原有决策。</strong></div>
+  <div class="card" id="decisionBox"></div>
+  <div class="note"><strong>最关键的三个：</strong>① 每周可投入工时（决定全部排期）；② 主体资质（决定内购与付费角色能否上线，且周期 4–12 周、至今未启动）；③ 立项档位（决定沉没成本上限）。</div>
+</section>
+
+</main>
+
+<footer>
+  《汐翼》开发计划看板 v1.3 · 配套《汐翼-开发计划与技术方案.md》v1.13 与《汐翼-游戏设计手册.md》(GDD v1.2) · 2026-12-10
+</footer>
+
+<script>
+// ===== 视图切换 =====
+document.querySelectorAll('nav.tabs button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('on')});
+    document.querySelectorAll('section.view').forEach(function(v){v.classList.remove('on')});
+    btn.classList.add('on');
+    document.getElementById(btn.dataset.v).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// ===== 甘特数据（30h/周，22 周）=====
+var GANTT = [
+  {name:'A 地基与工程', cls:'wf',   bars:[[0,3,'92h']]},
+  {name:'B 战斗内核',   cls:'content', bars:[[3,4,'112h']]},
+  {name:'C 双机制',     cls:'mech', bars:[[5,3,'68h']]},
+  {name:'D 内容系统',   cls:'content', bars:[[8,8,'122h']]},
+  {name:'E UI',         cls:'ui',   bars:[[4,7,'72h']]},
+  {name:'F 局外与经济', cls:'meta', bars:[[13,3,'40h']]},
+  {name:'G 验证与校准', cls:'verify', bars:[[6,2,'模拟器'],[19,3,'校准 60h']]},
+  {name:'里程碑',       cls:'ms',   bars:[[3,0,'M0'],[8,0,'M1'],[16,0,'M2'],[21,0,'M3']]}
+];
+var TOTAL_WEEKS = 22;
+(function renderGantt(){
+  var box = document.getElementById('ganttRows');
+  GANTT.forEach(function(row){
+    var wrap = document.createElement('div');
+    wrap.className = 'gantt-row';
+    var label = document.createElement('div');
+    label.style.fontSize = '13px';
+    label.style.fontWeight = '600';
+    label.innerHTML = '<span>' + row.name + '</span>';
+    var track = document.createElement('div');
+    track.className = 'track';
+    row.bars.forEach(function(b){
+      var bar = document.createElement('div');
+      bar.className = 'bar ' + row.cls;
+      var span = Math.max(b[1], 1);
+      bar.style.left = (b[0] / TOTAL_WEEKS * 100) + '%';
+      bar.style.width = (span / TOTAL_WEEKS * 100) + '%';
+      bar.innerHTML = '<span>' + b[2] + '</span>';
+      track.appendChild(bar);
+    });
+    wrap.appendChild(label);
+    wrap.appendChild(track);
+    box.appendChild(wrap);
+  });
+})();
+
+// ===== WBS 数据 =====
+var WBS = [
+  {wf:'A 地基与工程', h:92, tasks:[
+    ['A1','新工程骨架 + 目录 + tsconfig + ESLint（含 R1–R6）',6],
+    ['A2','Platform 接口 + web / mock / 抖音 tt 实现',10],
+    ['A3','ConfigManager：加载 / 索引 / schema 校验',10],
+    ['A4','构建期表校验脚本（引用完整性 / 概率和 / 禁潮晶 / 活动上限）',8],
+    ['A5','SaveManager：结构 / 版本迁移 / 原子写 / 损坏兜底 / 跨天',12],
+    ['A6','TimeService（服务器时间偏移）',4],
+    ['A7','RandomService（seeded + 安全随机）',4],
+    ['A8','EventBus + 命令 / 事件约定',6],
+    ['A9','ObjectPool（预创建 + 屏幕外隐藏 + 规模配置）',8],
+    ['A10','AnalyticsService（事件 + 本地落盘 + 上报预留）',6],
+    ['A11','无头入口（Node 跑 domain）+ 单元测试脚手架',8],
+    ['A12','Git / CI / 构建脚本 / 周版本流程',10]
+  ]},
+  {wf:'B 战斗内核', h:112, tasks:[
+    ['B1','World / Entity / System + 30Hz 固定步长 + 渲染插值',12],
+    ['B2','空间网格 + 圆碰撞 + 最近目标查询',8],
+    ['B3','玩家移动 + 摇杆输入（移植旧代码）+ 边界 / 障碍',8],
+    ['B4','自动攻击（索敌 / 攻速 / 武器）',8],
+    ['B5','子弹系统（直线 / 穿透 / 分裂 / 弹射 / 追踪）',14],
+    ['B6','DamageSystem（暴击 / 背击 / 破绽 / 潮位 / 减伤 + 飘字）',10],
+    ['B7','StatusSystem（9 种状态 + 叠加规则 + 破绽判定）',12],
+    ['B8','TelegraphSystem（7 类预警 + 强制校验抛错）',10],
+    ['B9','掉落与拾取（磁力 / 经验 / 潮币 / 治疗鱼）',8],
+    ['B10','表现层同步：EntityView 池 / 动画帧 / HP 条 / 朝向',12],
+    ['B11','战斗内埋点（受击 / 掉血 / 回血 / 击杀 / 技能贡献）',10]
+  ]},
+  {wf:'C 双机制', h:68, tasks:[
+    ['C1','潮汐状态机 + 周期配置 + 3s 预警',8],
+    ['C2','水域地形（圆 / 椭圆）+ 判定 + 房间模板',10],
+    ['C3','TideModifiers 修正器 + 联动钩子表',10],
+    ['C4','水域表现（遮罩 / 水面 / 浪花描边 / 涨落补间）',12],
+    ['C5','潮位条 HUD + 预警表现 + 音效',8],
+    ['C6','翼能：充能 / 格数 / 冷却 / 受击锁 / 满格增益',8],
+    ['C7','振羽效果链 + 角色差异钩子',6],
+    ['C8','翼能 HUD（格 / 充能环 / 冷却态）',6]
+  ]},
+  {wf:'D 内容系统', h:122, tasks:[
+    ['D1','技能系统框架（数据驱动 + 效果组件库）',20],
+    ['D2','5 个 P0 技能（潮环 / 分羽箭 / 潮池 + 潮力 / 潮甲）',20],
+    ['D3','敌人 AI 框架 + 3 种小兵',18],
+    ['D4','潮主「潮蚀巨鳌」多阶段 + 招式',16],
+    ['D5','地图生成 + 路线图数据 + 房间流转',14],
+    ['D6','第 1 层房间模板（战斗 / 精英 / 事件 / 休息 / 潮主）',12],
+    ['D7','3 个事件',8],
+    ['D8','休息房（篝火 + 潮位倒计时）',6],
+    ['D9','精英「铁甲巨鳌」（正面减伤 + 背击）',8]
+  ]},
+  {wf:'E UI', h:72, tasks:[
+    ['E1','UIManager（层级 / 栈 / 缓存 / 遮罩 / 动效 / 安全区）',12],
+    ['E2','战斗 HUD（潮位条 / 翼能格 / HP / EXP / 潮币 / 技能栏）',10],
+    ['E3','三选一卡牌（3 卡 / 刷新 / 跳过 / 稀有度边框）',10],
+    ['E4','路线图（7 节点 / 连线 / 状态）',8],
+    ['E5','主菜单 + 角色选择（先 2 角色）',10],
+    ['E6','死亡结算 + 通关结算',8],
+    ['E7','天赋页（3 项）',6],
+    ['E8','暂停 / 设置 / 新手引导 7 步',8]
+  ]},
+  {wf:'F 局外与经济', h:40, tasks:[
+    ['F1','结算与潮币产出（结算系数 / 掉落汇总）',6],
+    ['F2','天赋 3 项（潮力 / 潮甲 / 拾贝）',8],
+    ['F3','角色解锁（阿汐 + 溯光）',4],
+    ['F4','AdService 抽象 + Mock + 次数控制 + 置灰',10],
+    ['F5','抽奖 / 活动 / 成就的 P0 结构占位（存档字段 + 表结构）',8],
+    ['F6','每日任务兜底发券（广告未接入期间补偿）',4]
+  ]},
+  {wf:'G 验证与工具', h:60, tasks:[
+    ['G1','无头模拟器：bot 玩家（走位 / 选卡 / 路线 / 失误率）',16],
+    ['G2','模拟报告（对照 14.8 的 14 项输出）',10],
+    ['G3','埋点报表（本地汇总 + 导出）',8],
+    ['G4','抖音真机冒烟 + 性能基线（fps / DrawCall / 内存）',12],
+    ['G5','P0 数值校准第 1 轮（改表 → 重跑 → 重算 → 记录）',14]
+  ]}
+];
+
+var STORE_KEY = 'xiyi_wbs_done_v1';
+var done = {};
+try { done = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch(e) { done = {}; }
+
+function saveDone(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch(e) {}
+}
+
+function updateTotal(){
+  var totalH = 0, doneH = 0;
+  WBS.forEach(function(w){
+    w.tasks.forEach(function(t){
+      totalH += t[2];
+      if (done[t[0]]) doneH += t[2];
+    });
+  });
+  var pct = totalH ? Math.round(doneH / totalH * 100) : 0;
+  document.getElementById('totalTxt').textContent = '　已完成 ' + doneH + ' / ' + totalH + ' h（' + pct + '%）';
+  document.getElementById('totalBar').style.width = pct + '%';
+}
+
+function renderWBS(){
+  var box = document.getElementById('wbsBox');
+  box.innerHTML = '';
+  WBS.forEach(function(w){
+    var doneH = 0;
+    w.tasks.forEach(function(t){ if (done[t[0]]) doneH += t[2]; });
+    var pct = Math.round(doneH / w.h * 100);
+    var card = document.createElement('div');
+    card.className = 'card';
+    var head = document.createElement('div');
+    head.className = 'wf-title';
+    head.innerHTML = '<div><strong>' + w.wf + '</strong> <span style="color:var(--muted);font-size:13px">' +
+      doneH + ' / ' + w.h + ' h</span></div><div class="progress"><i style="width:' + pct + '%"></i></div>';
+    card.appendChild(head);
+    w.tasks.forEach(function(t){
+      var row = document.createElement('label');
+      row.className = 'task' + (done[t[0]] ? ' done' : '');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!done[t[0]];
+      cb.addEventListener('change', function(){
+        done[t[0]] = cb.checked;
+        saveDone();
+        renderWBS();
+        updateTotal();
+      });
+      var txt = document.createElement('div');
+      txt.className = 't';
+      txt.innerHTML = '<span>' + t[0] + '　' + t[1] + '</span>';
+      var hrs = document.createElement('div');
+      hrs.className = 'h';
+      hrs.innerHTML = '<span>' + t[2] + ' h</span>';
+      row.appendChild(cb);
+      row.appendChild(txt);
+      row.appendChild(hrs);
+      card.appendChild(row);
+    });
+    box.appendChild(card);
+  });
+}
+renderWBS();
+updateTotal();
+
+// ===== 待拍板决策 =====
+// [label, options, 默认选中（null = 未定）]
+var DECISIONS = [
+  ['每周可投入工时', ['未定','8h/周','15h/周','30h/周'], null],
+  ['立项档位', ['未定','S 验证档 320h','M 标准档 650h','L 完整档 1000h'], null],
+  ['主体资质', ['未定','个人','企业/个体工商户'], null],
+  ['游戏名是否锁定「汐翼」', ['未定','锁定','再议'], null],
+  ['是否现在就办软著', ['未定','现在','上线前'], null],
+  ['抽奖是否保留', ['未定','保留（纯游戏内货币）','砍掉'], null],
+  ['P0 是否保留精英房', ['未定','保留','砍掉'], null],
+  ['内购是否做成配置开关', ['未定','是（建议）','否'], null],
+  ['是否投入无头模拟器', ['未定','接受（60h）','只做人工试玩'], null],
+  ['包体压缩与分包何时做', ['未定','P0 结束前','P1 期间','上线前'], null],
+  ['✅ 美术来源', ['未定','外包','自研','AI 生成 + 人工修整','混合'], 'AI 生成 + 人工修整'],
+  ['✅ 美术范围', ['未定','仅批次 A','批次 A + B','全量含 C'], '全量含 C'],
+  ['✅ 风格方向', ['未定','锁定 GDD 15.1 水彩手绘','改扁平矢量 + 描边','先出风格稿再定'], '锁定 GDD 15.1 水彩手绘'],
+  ['✅ 角色范围', ['未定','8 个形象一起定稿','先 2 个 + 6 个后补'], '8 个形象一起定稿'],
+  ['✅ 成就徽章数量', ['未定','15 套（5 类 × 3 档）','60 个'], '60 个'],
+  ['✅ 是否新建工程', ['未定','新建','改造旧工程'], '新建'],
+  ['⚠️ 皮肤换色方案（实测后修正）', ['未定','精确色槽替换（已实测不可行）','表现层按色相区间整体换色（建议）','重画'], '表现层按色相区间整体换色（建议）'],
+  ['⚠️ UI 组件 85 个是脚本绘制，质感与 AI 绘制的 ui/hud 有差异', ['未定','接受','重画成 AI 风格','混用（按钮脚本、面板 AI）'], null],
+  ['⚠️ 精灵帧数低于 GDD 15.2（keyframe 模式）', ['未定','按现状先上，实测不足再追加帧','现在就补帧','提高补间质量替代'], null],
+  ['⚠️ 潮位条镂空只有 6×85px，涨落不够明显', ['未定','接受','加宽潮位条','加水面遮罩动画强化'], null],
+  ['⚠️ 引导「手指指示」已改为「点击光圈」uic_guide_tap', ['未定','接受','改回手指'], null],
+  ['⚠️ 文字方案：系统字体栈 vs 内嵌中文字体子集', ['未定','系统字体栈（现状，中文已实测能出字）','内嵌子集字体（风格统一，占包体）'], null],
+  ['⚠️ dev 代码（自检画廊 / 调试桥）发正式包前怎么处理', ['未定','发包前把 dev/ 挪出 assets','给 dev 目录单独打 bundle','接受打进主包'], null],
+  ['⚠️ 是否搭 git 仓库（.gitignore + LFS + git init）', ['未定','现在搭','P0 结束前','不搭'], null],
+  ['⚠️ 看板线上链接（任何人可读）是否覆盖为最新版', ['未定','覆盖','先不覆盖'], null]
+];
+var DKEY = 'xiyi_decisions_v2';
+var dsel = {};
+try { dsel = JSON.parse(localStorage.getItem(DKEY) || '{}'); } catch(e) { dsel = {}; }
+(function renderDecisions(){
+  var box = document.getElementById('decisionBox');
+  DECISIONS.forEach(function(d, i){
+    var row = document.createElement('div');
+    row.className = 'decision';
+    var label = document.createElement('div');
+    label.innerHTML = '<span><strong>' + (i+1) + '.</strong> ' + d[0] + '</span>';
+    var sel = document.createElement('select');
+    var cur = dsel[d[0]] !== undefined ? dsel[d[0]] : (d[2] || d[1][0]);
+    d[1].forEach(function(opt){
+      var o = document.createElement('option');
+      o.value = opt;
+      o.textContent = opt;
+      if (cur === opt) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function(){
+      dsel[d[0]] = sel.value;
+      try { localStorage.setItem(DKEY, JSON.stringify(dsel)); } catch(e) {}
+    });
+    row.appendChild(label);
+    row.appendChild(sel);
+    box.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>

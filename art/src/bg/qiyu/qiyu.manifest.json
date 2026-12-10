@@ -1,0 +1,22 @@
+{
+  "id": "qiyu",
+  "tier": "bg",
+  "layer": "栖屿主页",
+  "size": [
+    750,
+    1334
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/71_栖屿主页场景.png",
+    "date": "2026-12-09",
+    "note": "AI 生成后由 tools/bg.mjs 规格化（1151×2048 → 750×1334，cover 裁切，去 alpha，索引色 256 色）"
+  },
+  "file": "bg_qiyu.png",
+  "note": "底图为退潮状态的干燥地面；低洼水域由遮罩 + 水面贴图在运行时叠加。"
+}

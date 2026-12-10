@@ -1,0 +1,630 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-09",
+  "note": "机器可读的美术规格契约。人类可读版本见《汐翼-美术规格契约.md》，来源为 GDD 15.1/15.2 与开发计划 12.3。",
+  "design": {
+    "screen": [
+      750,
+      1334
+    ],
+    "battlefield": [
+      750,
+      800
+    ],
+    "origin": "battlefield-center",
+    "pixelPerLogicUnit": 1
+  },
+  "fps": 12,
+  "anchors": {
+    "sprite": [
+      0.5,
+      1.0
+    ],
+    "fx": [
+      0.5,
+      0.5
+    ],
+    "ui": [
+      0.5,
+      0.5
+    ]
+  },
+  "paletteFile": "palette.json",
+  "paletteTolerance": 40,
+  "paletteFamilyTolerance": 45,
+  "paletteWarnBelowPct": 30,
+  "paletteSets": {
+    "note": "色系统计用哪几组颜色。精灵 / 图标 / 立绘 / UI 用 default；特效额外允许系统色（预警红 / 毒绿 / 预警白）。",
+    "default": [
+      "colors",
+      "auxiliary"
+    ],
+    "fx": [
+      "colors",
+      "auxiliary",
+      "systemColors"
+    ]
+  },
+  "atlas": {
+    "maxSize": [
+      2048,
+      2048
+    ],
+    "minGap": 2
+  },
+  "atlasGroups": {
+    "note": "tier → 图集分组。未列出的 tier（底图 / 遮罩 / 立绘 / 水面贴图）是单帧大图，不进图集。潮主（enemy_b）单独成组：只有关卡 Boss 房需要，可按需加载 / 放分包。 弹体（proj）并入 deco 图集（体积极小，避免多绑一张纹理）；HUD（hud）单独成 ui 图集。 UI 组件（uic）单独成组：尺寸大（面板 640×360 / 结算 640×480），与图标 / HUD 分开，按需加载。",
+    "char": "char",
+    "enemy_s": "enemy",
+    "enemy_e": "enemy",
+    "enemy_b": "boss",
+    "fx": "fx",
+    "icon": "ui",
+    "ui": "ui",
+    "deco": "deco",
+    "prop": "deco",
+    "proj": "deco",
+    "hud": "ui",
+    "summon": "char",
+    "uic": "uic"
+  },
+  "assetAtlasGroup": {
+    "note": "按资产 id 覆盖图集分组（默认按 tier）。留空：tools/atlas.mjs 会在分组超过 maxSize 时自动拆成 <组>_a / <组>_b … 分片。"
+  },
+  "fxHueTolerance": 30,
+  "fxMinTransparentPct": 1,
+  "budget": {
+    "mainPackageMB": 4,
+    "totalMB": 20
+  },
+  "tiers": {
+    "char": {
+      "label": "角色精灵",
+      "prefix": "char",
+      "sizes": [
+        [
+          96,
+          96
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": true,
+      "strict": {
+        "idle": 4,
+        "move": 6,
+        "attack": 4,
+        "hit": 2,
+        "death": 4
+      },
+      "key": {
+        "idle": 1,
+        "move": 2,
+        "attack": 2,
+        "hit": 1,
+        "death": 2
+      }
+    },
+    "enemy_s": {
+      "label": "小兵精灵",
+      "prefix": "enemy",
+      "sizes": [
+        [
+          64,
+          64
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": true,
+      "strict": {
+        "idle": 4,
+        "move": 4,
+        "attack": 2,
+        "death": 2
+      },
+      "key": {
+        "idle": 1,
+        "move": 2,
+        "attack": 1,
+        "death": 2
+      }
+    },
+    "enemy_e": {
+      "label": "潮孽精灵",
+      "prefix": "enemy",
+      "sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": true,
+      "strict": {
+        "idle": 4,
+        "move": 4,
+        "attack": 4,
+        "death": 4
+      },
+      "key": {
+        "idle": 1,
+        "move": 2,
+        "attack": 2,
+        "death": 2
+      },
+      "todo": "GDD 15.2 只给了 16 帧总数，未给动作拆分，此处为拟定值，待确认"
+    },
+    "enemy_b": {
+      "label": "潮主精灵",
+      "prefix": "enemy",
+      "sizes": [
+        [
+          256,
+          256
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": true,
+      "strict": {
+        "idle": 4,
+        "move": 4,
+        "attack": 6,
+        "hit": 2,
+        "death": 4,
+        "phase": 4
+      },
+      "key": {
+        "idle": 1,
+        "move": 2,
+        "attack": 2,
+        "hit": 1,
+        "death": 2,
+        "phase": 1
+      },
+      "todo": "GDD 15.2 只给了 24 帧总数（含阶段变化形态），此处为拟定值，待确认"
+    },
+    "fx": {
+      "label": "特效",
+      "prefix": "fx",
+      "sizes": [
+        [
+          128,
+          128
+        ],
+        [
+          192,
+          192
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "alpha": true,
+      "anchor": "fx",
+      "animated": true,
+      "flatFrames": true,
+      "frameRange": [
+        6,
+        12
+      ],
+      "note": " 技能 / 觉醒特效用 192×192（环绕物与小范围）、256×256（地面大范围）、256×128（横向光束 / 风痕）。"
+    },
+    "icon": {
+      "label": "图标",
+      "prefix": "icon",
+      "sizes": [
+        [
+          96,
+          96
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "alpha": true,
+      "anchor": "ui",
+      "animated": false
+    },
+    "deco": {
+      "label": "房间装饰",
+      "prefix": "deco",
+      "sizes": [
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": false
+    },
+    "prop": {
+      "label": "障碍物",
+      "prefix": "prop",
+      "sizes": [
+        [
+          96,
+          96
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": false
+    },
+    "proj": {
+      "label": "弹体",
+      "prefix": "proj",
+      "sizes": [
+        [
+          64,
+          64
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": false
+    },
+    "hud": {
+      "label": "HUD 组件",
+      "prefix": "hud",
+      "sizes": [
+        [
+          64,
+          192
+        ],
+        [
+          320,
+          32
+        ],
+        [
+          480,
+          32
+        ],
+        [
+          440,
+          60
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "alpha": true,
+      "anchor": "ui",
+      "animated": false,
+      "note": "尺寸为拟定值（GDD 未定义），按生成图的实际比例对齐，避免拉伸变形。"
+    },
+    "ui": {
+      "label": "UI 组件",
+      "prefix": "ui",
+      "sizes": [
+        [
+          96,
+          96
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          320,
+          64
+        ]
+      ],
+      "alpha": true,
+      "anchor": "ui",
+      "animated": false,
+      "note": "品质边框（卡牌框 / 图标框 / 列表框 96×96、角标 32×32）与称号框（320×64）。空心组件的内部镂空写进清单 inner。"
+    },
+    "ill": {
+      "label": "立绘 / 插画",
+      "prefix": "ill",
+      "sizes": [
+        [
+          600,
+          900
+        ],
+        [
+          600,
+          400
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          750,
+          300
+        ]
+      ],
+      "alpha": true,
+      "anchor": "ui",
+      "animated": false
+    },
+    "bg": {
+      "label": "战场底图 / 主页场景",
+      "prefix": "bg",
+      "sizes": [
+        [
+          750,
+          800
+        ],
+        [
+          750,
+          1334
+        ]
+      ],
+      "alpha": false,
+      "anchor": "ui",
+      "animated": false
+    },
+    "mask": {
+      "label": "低洼遮罩",
+      "prefix": "mask",
+      "sizes": [
+        [
+          750,
+          800
+        ]
+      ],
+      "alpha": true,
+      "anchor": "ui",
+      "animated": false,
+      "note": "白色不透明 = 水域，透明 = 陆地，边缘羽化。由 tools/gen-mask.mjs 按 GDD 8.5 的块数与占比生成，basins 几何写在清单里。"
+    },
+    "water": {
+      "label": "水面贴图",
+      "prefix": "water",
+      "sizes": [
+        [
+          512,
+          512
+        ]
+      ],
+      "alpha": false,
+      "anchor": "ui",
+      "animated": false,
+      "tileable": true,
+      "note": "可平铺纹理，不带 alpha；透明度由引擎材质控制（浅水 / 深水 / 黑水）。由 tools/gen-water.mjs 用周期噪声生成。"
+    },
+    "summon": {
+      "label": "召唤物",
+      "prefix": "sum",
+      "sizes": [
+        [
+          128,
+          128
+        ]
+      ],
+      "alpha": true,
+      "anchor": "sprite",
+      "animated": true,
+      "flatFrames": true,
+      "frameRange": [
+        6,
+        12
+      ],
+      "note": "召唤物精灵（潮灵 / 鸦灵）。普通 alpha、不是加法混合（深色描边不能被黑底吃掉），脚底对齐。8 帧循环。"
+    },
+    "illf": {
+      "label": "满版插画",
+      "prefix": "illf",
+      "sizes": [
+        [
+          750,
+          300
+        ],
+        [
+          600,
+          400
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "alpha": false,
+      "anchor": "ui",
+      "animated": false,
+      "note": "活动 Banner（750×300）/ 事件插画（600×400）/ 图鉴插画（256×256）/ 角色头像（128×128）：满版图，不抠图，不进图集。由 tools/fullbleed.mjs 裁切缩放。"
+    },
+    "gacha": {
+      "label": "抽奖动画",
+      "prefix": "gacha",
+      "sizes": [
+        [
+          750,
+          1334
+        ]
+      ],
+      "alpha": false,
+      "anchor": "ui",
+      "animated": true,
+      "flatFrames": true,
+      "frameRange": [
+        6,
+        12
+      ],
+      "note": "开匣动画 8 帧，满版竖屏画面，不抠图，不进图集。单抽 / 10 连排布由代码决定，传说金光演出另出 fx。"
+    },
+    "uic": {
+      "label": "UI 组件",
+      "prefix": "uic",
+      "sizes": [
+        [
+          240,
+          80
+        ],
+        [
+          180,
+          64
+        ],
+        [
+          120,
+          56
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          640,
+          360
+        ],
+        [
+          560,
+          320
+        ],
+        [
+          480,
+          400
+        ],
+        [
+          560,
+          96
+        ],
+        [
+          480,
+          64
+        ],
+        [
+          480,
+          32
+        ],
+        [
+          160,
+          56
+        ],
+        [
+          560,
+          72
+        ],
+        [
+          200,
+          280
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          560,
+          8
+        ],
+        [
+          560,
+          64
+        ],
+        [
+          480,
+          96
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          640,
+          480
+        ],
+        [
+          640,
+          80
+        ],
+        [
+          128,
+          72
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          64,
+          32
+        ],
+        [
+          320,
+          8
+        ],
+        [
+          320,
+          64
+        ],
+        [
+          96,
+          320
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          480,
+          72
+        ],
+        [
+          320,
+          96
+        ]
+      ],
+      "alpha": true,
+      "anchor": "ui",
+      "animated": false,
+      "minTransparentPct": 0,
+      "allowOpaqueCorners": true,
+      "allowEdgeTouch": true,
+      "note": "GDD 15.2「UI 组件 85 个」：按钮 3 态 / 面板 / 进度条 / 页签 / 卡牌框 / 图标按钮 / 列表项等。由 tools/gen-ui.mjs 按色板程序化绘制（要求像素级对齐与三态一致，不走 AI 生图）。组件是整块圆角矩形，四角与透明占比不适用精灵的 R3 判据，故本 tier 关闭四角不透明 / 透明占比 / 贴边三项检查。 色板检查同样关闭：UI 组件按设计使用系统色（危险红 / 品质色），这些色不参与精灵色板统计。",
+      "skipPaletteCheck": true
+    }
+  }
+}

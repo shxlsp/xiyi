@@ -1,0 +1,23 @@
+{
+  "id": "skill_zhuiyu",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "坠羽",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/101_技能图标B.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 1 格，4×2）"
+  },
+  "file": "icon_skill_zhuiyu.png"
+}

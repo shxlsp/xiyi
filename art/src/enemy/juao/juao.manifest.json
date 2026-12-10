@@ -1,0 +1,46 @@
+{
+  "id": "juao",
+  "tier": "enemy_b",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    256,
+    256
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/08b_巨鳌精灵图v2.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 9 帧"
+  },
+  "actions": {
+    "idle": [
+      "enemy_juao_idle_00.png"
+    ],
+    "move": [
+      "enemy_juao_move_00.png",
+      "enemy_juao_move_01.png"
+    ],
+    "attack": [
+      "enemy_juao_attack_00.png",
+      "enemy_juao_attack_01.png"
+    ],
+    "hit": [
+      "enemy_juao_hit_00.png"
+    ],
+    "death": [
+      "enemy_juao_death_00.png",
+      "enemy_juao_death_01.png"
+    ],
+    "phase": [
+      "enemy_juao_phase_00.png"
+    ]
+  }
+}

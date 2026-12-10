@@ -1,0 +1,23 @@
+{
+  "id": "event_shuiyu",
+  "tier": "illf",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    600,
+    400
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/175_事件_遗骸水域裂隙.png",
+    "date": "2026-12-09",
+    "note": "由满版图裁切生成，共 1 帧，不抠图（满版画面）"
+  },
+  "file": "illf_event_shuiyu.png"
+}

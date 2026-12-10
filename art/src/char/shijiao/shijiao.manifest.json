@@ -1,0 +1,43 @@
+{
+  "id": "shijiao",
+  "tier": "char",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/35_石礁精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 8 帧"
+  },
+  "actions": {
+    "idle": [
+      "char_shijiao_idle_00.png"
+    ],
+    "move": [
+      "char_shijiao_move_00.png",
+      "char_shijiao_move_01.png"
+    ],
+    "attack": [
+      "char_shijiao_attack_00.png",
+      "char_shijiao_attack_01.png"
+    ],
+    "hit": [
+      "char_shijiao_hit_00.png"
+    ],
+    "death": [
+      "char_shijiao_death_00.png",
+      "char_shijiao_death_01.png"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "note": "障碍物 2 种（GDD 15.2：桅杆、礁石，96×96px）。",
+  "grid": "2x1",
+  "draft": "art-draft/85_障碍物.png",
+  "items": [
+    {
+      "id": "weigan",
+      "label": "桅杆",
+      "cell": 0,
+      "size": 96,
+      "tier": "prop"
+    },
+    {
+      "id": "jiaoshi",
+      "label": "礁石",
+      "cell": 1,
+      "size": 96,
+      "tier": "prop"
+    }
+  ]
+}

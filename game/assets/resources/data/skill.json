@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "chaohuan",
+  "name": "潮环",
+  "kind": "active",
+  "behavior": "orbit",
+  "rarity": "common",
+  "pool": "initial",
+  "icon": "icon:skill_chaohuan",
+  "desc": "水环环绕自身，贴身敌人持续受击并减速",
+  "fx": "fx:chaohuan",
+  "levels": [
+   {
+    "count": 2,
+    "radius": 90,
+    "degPerSec": 180,
+    "hitCd": 0.5,
+    "dmg": 0.85,
+    "slowPct": 0.1,
+    "slowTime": 1
+   },
+   {
+    "count": 2,
+    "radius": 90,
+    "degPerSec": 180,
+    "hitCd": 0.5,
+    "dmg": 1.05,
+    "slowPct": 0.1,
+    "slowTime": 1
+   },
+   {
+    "count": 3,
+    "radius": 90,
+    "degPerSec": 180,
+    "hitCd": 0.5,
+    "dmg": 1.05,
+    "slowPct": 0.1,
+    "slowTime": 1
+   },
+   {
+    "count": 3,
+    "radius": 115,
+    "degPerSec": 180,
+    "hitCd": 0.5,
+    "dmg": 1.05,
+    "slowPct": 0.2,
+    "slowTime": 1
+   },
+   {
+    "count": 4,
+    "radius": 115,
+    "degPerSec": 180,
+    "hitCd": 0.5,
+    "dmg": 1.3,
+    "slowPct": 0.2,
+    "slowTime": 1
+   }
+  ],
+  "awake": {
+   "name": "环潮·永动",
+   "needs": "chaoxilvdong",
+   "icon": "icon:awake_huanchao_yongdong",
+   "desc": "环数 6、转速翻倍、命中冷却减半",
+   "params": {
+    "count": 6,
+    "degPerSec": 360,
+    "hitCd": 0.25
+   }
+  }
+ },
+ {
+  "id": "yurenzhen",
+  "name": "羽刃阵",
+  "kind": "active",
+  "behavior": "orbit",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:skill_yurenzhen",
+  "desc": "羽刃高速环绕，命中概率流血",
+  "fx": "fx:yurenzhen",
+  "levels": [
+   {
+    "count": 3,
+    "radius": 120,
+    "degPerSec": 300,
+    "hitCd": 0.6,
+    "dmg": 1.1,
+    "bleedChance": 0.2,
+    "bleedDps": 0.2,
+    "bleedTime": 3
+   },
+   {
+    "count": 3,
+    "radius": 120,
+    "degPerSec": 300,
+    "hitCd": 0.6,
+    "dmg": 1.35,
+    "bleedChance": 0.2,
+    "bleedDps": 0.2,
+    "bleedTime": 3
+   },
+   {
+    "count": 4,
+    "radius": 120,
+    "degPerSec": 300,
+    "hitCd": 0.6,
+    "dmg": 1.35,
+    "bleedChance": 0.2,
+    "bleedDps": 0.2,
+    "bleedTime": 3
+   },
+   {
+    "count": 4,
+    "radius": 150,
+    "degPerSec": 300,
+    "hitCd": 0.6,
+    "dmg": 1.35,
+    "bleedChance": 0.2,
+    "bleedDps": 0.2,
+    "bleedTime": 3
+   },
+   {
+    "count": 5,
+    "radius": 150,
+    "degPerSec": 300,
+    "hitCd": 0.6,
+    "dmg": 1.6,
+    "bleedChance": 0.2,
+    "bleedDps": 0.2,
+    "bleedTime": 3
+   }
+  ],
+  "awake": {
+   "name": "刃风暴",
+   "needs": "jifeng",
+   "icon": "icon:awake_renfengbao",
+   "desc": "数量 8、转速 ×1.5",
+   "params": {
+    "count": 8,
+    "degPerSec": 450
+   }
+  }
+ },
+ {
+  "id": "shichaoqiu",
+  "name": "蚀潮球",
+  "kind": "active",
+  "behavior": "orbit",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:skill_shichaoqiu",
+  "desc": "暗潮球缓慢环绕，命中叠蚀（持续伤害）",
+  "fx": "fx:shichaoqiu",
+  "levels": [
+   {
+    "count": 2,
+    "radius": 100,
+    "degPerSec": 120,
+    "hitCd": 0.6,
+    "dmg": 0.7,
+    "erosionDps": 0.15,
+    "erosionTime": 3,
+    "erosionMax": 5
+   },
+   {
+    "count": 2,
+    "radius": 100,
+    "degPerSec": 120,
+    "hitCd": 0.6,
+    "dmg": 0.7,
+    "erosionDps": 0.22,
+    "erosionTime": 3,
+    "erosionMax": 5
+   },
+   {
+    "count": 3,
+    "radius": 100,
+    "degPerSec": 120,
+    "hitCd": 0.6,
+    "dmg": 0.7,
+    "erosionDps": 0.22,
+    "erosionTime": 3,
+    "erosionMax": 5
+   },
+   {
+    "count": 3,
+    "radius": 100,
+    "degPerSec": 120,
+    "hitCd": 0.6,
+    "dmg": 0.7,
+    "erosionDps": 0.22,
+    "erosionTime": 5,
+    "erosionMax": 5
+   },
+   {
+    "count": 4,
+    "radius": 100,
+    "degPerSec": 120,
+    "hitCd": 0.6,
+    "dmg": 0.7,
+    "erosionDps": 0.3,
+    "erosionTime": 5,
+    "erosionMax": 5
+   }
+  ],
+  "awake": {
+   "name": "蚀日",
+   "needs": "guangyu",
+   "icon": "icon:awake_shiri",
+   "desc": "数量 6、蚀可无限叠层",
+   "params": {
+    "count": 6,
+    "erosionMax": 99
+   }
+  }
+ },
+ {
+  "id": "fenyujian",
+  "name": "分羽箭",
+  "kind": "active",
+  "behavior": "shoot",
+  "rarity": "common",
+  "pool": "initial",
+  "icon": "icon:skill_fenyujian",
+  "desc": "定期射出羽箭，命中后分裂成小箭",
+  "fx": "fx:fenyujian",
+  "levels": [
+   {
+    "cd": 1.1,
+    "dmg": 0.9,
+    "splitCount": 3,
+    "splitMult": 0.45,
+    "splitPierce": 0,
+    "splitCrit": false,
+    "bulletId": "feather_dart"
+   },
+   {
+    "cd": 1.1,
+    "dmg": 0.9,
+    "splitCount": 4,
+    "splitMult": 0.45,
+    "splitPierce": 0,
+    "splitCrit": false,
+    "bulletId": "feather_dart"
+   },
+   {
+    "cd": 1.1,
+    "dmg": 1.15,
+    "splitCount": 4,
+    "splitMult": 0.45,
+    "splitPierce": 0,
+    "splitCrit": false,
+    "bulletId": "feather_dart"
+   },
+   {
+    "cd": 1.1,
+    "dmg": 1.15,
+    "splitCount": 4,
+    "splitMult": 0.45,
+    "splitPierce": 1,
+    "splitCrit": false,
+    "bulletId": "feather_dart"
+   },
+   {
+    "cd": 1.1,
+    "dmg": 1.4,
+    "splitCount": 6,
+    "splitMult": 0.45,
+    "splitPierce": 1,
+    "splitCrit": false,
+    "bulletId": "feather_dart"
+   }
+  ],
+  "awake": {
+   "name": "千羽",
+   "needs": "ruiyu",
+   "icon": "icon:awake_qianyu",
+   "desc": "分裂 12 支，分裂箭可暴击并穿透 2",
+   "params": {
+    "splitCount": 12,
+    "splitPierce": 2,
+    "splitCrit": true
+   }
+  }
+ },
+ {
+  "id": "danchaodan",
+  "name": "弹潮弹",
+  "kind": "active",
+  "behavior": "bounce",
+  "rarity": "epic",
+  "pool": "gacha",
+  "icon": "icon:skill_danchaodan",
+  "desc": "潮弹命中后在敌人之间弹射，每次衰减",
+  "fx": "fx:danchaodan",
+  "levels": [
+   {
+    "cd": 2.5,
+    "dmg": 1.0,
+    "bounces": 4,
+    "decay": 0.2,
+    "bulletId": "tide_orb"
+   },
+   {
+    "cd": 2.5,
+    "dmg": 1.0,
+    "bounces": 5,
+    "decay": 0.2,
+    "bulletId": "tide_orb"
+   },
+   {
+    "cd": 2.5,
+    "dmg": 1.25,
+    "bounces": 5,
+    "decay": 0.2,
+    "bulletId": "tide_orb"
+   },
+   {
+    "cd": 2.5,
+    "dmg": 1.25,
+    "bounces": 5,
+    "decay": 0.12,
+    "bulletId": "tide_orb"
+   },
+   {
+    "cd": 2.5,
+    "dmg": 1.5,
+    "bounces": 7,
+    "decay": 0.12,
+    "bulletId": "tide_orb"
+   }
+  ],
+  "awake": {
+   "name": "无限弹射",
+   "needs": "chaoli",
+   "icon": "icon:awake_wuxiantanshe",
+   "desc": "弹射 12 次且不衰减",
+   "params": {
+    "bounces": 12,
+    "decay": 0
+   }
+  }
+ },
+ {
+  "id": "guanchaoguangshu",
+  "name": "贯潮光束",
+  "kind": "active",
+  "behavior": "beam",
+  "rarity": "epic",
+  "pool": "gacha",
+  "icon": "icon:skill_guanchaoguangshu",
+  "desc": "朝最近敌人发射直线光束，穿透路径上所有敌人",
+  "fx": "fx:guanchao",
+  "levels": [
+   {
+    "cd": 5,
+    "length": 600,
+    "width": 40,
+    "dmg": 1.6,
+    "beams": 1,
+    "spreadDeg": 0
+   },
+   {
+    "cd": 5,
+    "length": 600,
+    "width": 60,
+    "dmg": 1.6,
+    "beams": 1,
+    "spreadDeg": 0
+   },
+   {
+    "cd": 5,
+    "length": 600,
+    "width": 60,
+    "dmg": 2.0,
+    "beams": 1,
+    "spreadDeg": 0
+   },
+   {
+    "cd": 4,
+    "length": 600,
+    "width": 60,
+    "dmg": 2.0,
+    "beams": 1,
+    "spreadDeg": 0
+   },
+   {
+    "cd": 4,
+    "length": 800,
+    "width": 60,
+    "dmg": 2.4,
+    "beams": 1,
+    "spreadDeg": 0
+   }
+  ],
+  "awake": {
+   "name": "裂空光束",
+   "needs": "ruiyu",
+   "icon": "icon:awake_liekongguangshu",
+   "desc": "光束分裂为 3 道（扇形 ±20°）",
+   "params": {
+    "beams": 3,
+    "spreadDeg": 20
+   }
+  }
+ },
+ {
+  "id": "duzaoyun",
+  "name": "毒藻云",
+  "kind": "active",
+  "behavior": "zoneKill",
+  "rarity": "common",
+  "pool": "initial",
+  "icon": "icon:skill_duzaoyun",
+  "desc": "击杀敌人时概率在尸体处留下毒云",
+  "fx": "fx:duzaoyun",
+  "levels": [
+   {
+    "chance": 0.2,
+    "radius": 70,
+    "duration": 3,
+    "dps": 0.35,
+    "expandAt": 0,
+    "expandMult": 1,
+    "erosionDps": 0,
+    "erosionTime": 0
+   },
+   {
+    "chance": 0.3,
+    "radius": 70,
+    "duration": 3,
+    "dps": 0.35,
+    "expandAt": 0,
+    "expandMult": 1,
+    "erosionDps": 0,
+    "erosionTime": 0
+   },
+   {
+    "chance": 0.3,
+    "radius": 90,
+    "duration": 3,
+    "dps": 0.35,
+    "expandAt": 0,
+    "expandMult": 1,
+    "erosionDps": 0,
+    "erosionTime": 0
+   },
+   {
+    "chance": 0.3,
+    "radius": 90,
+    "duration": 3,
+    "dps": 0.5,
+    "expandAt": 0,
+    "expandMult": 1,
+    "erosionDps": 0,
+    "erosionTime": 0
+   },
+   {
+    "chance": 0.4,
+    "radius": 90,
+    "duration": 4,
+    "dps": 0.5,
+    "expandAt": 0,
+    "expandMult": 1,
+    "erosionDps": 0,
+    "erosionTime": 0
+   }
+  ],
+  "awake": {
+   "name": "蚀骨藻海",
+   "needs": "guangyu",
+   "icon": "icon:awake_shiguzaohai",
+   "desc": "100% 触发，1.5s 后扩散至 1.6 倍并附加蚀",
+   "params": {
+    "chance": 1.0,
+    "expandAt": 1.5,
+    "expandMult": 1.6,
+    "erosionDps": 0.15,
+    "erosionTime": 3
+   }
+  }
+ },
+ {
+  "id": "chaochi",
+  "name": "潮池",
+  "kind": "active",
+  "behavior": "zoneFeet",
+  "rarity": "rare",
+  "pool": "initial",
+  "icon": "icon:skill_chaochi",
+  "desc": "定期在脚下生成潮池，范围内敌人减速并持续受伤",
+  "fx": "fx:chaochi",
+  "levels": [
+   {
+    "cd": 7,
+    "radius": 110,
+    "duration": 5,
+    "slowPct": 0.4,
+    "dps": 0.4,
+    "follow": false
+   },
+   {
+    "cd": 7,
+    "radius": 110,
+    "duration": 5,
+    "slowPct": 0.4,
+    "dps": 0.55,
+    "follow": false
+   },
+   {
+    "cd": 7,
+    "radius": 140,
+    "duration": 5,
+    "slowPct": 0.4,
+    "dps": 0.55,
+    "follow": false
+   },
+   {
+    "cd": 7,
+    "radius": 140,
+    "duration": 7,
+    "slowPct": 0.4,
+    "dps": 0.55,
+    "follow": false
+   },
+   {
+    "cd": 7,
+    "radius": 140,
+    "duration": 7,
+    "slowPct": 0.5,
+    "dps": 0.7,
+    "follow": false
+   }
+  ],
+  "awake": {
+   "name": "归墟潮池",
+   "needs": "chaoxilvdong",
+   "icon": "icon:awake_guixuchaochi",
+   "desc": "潮池跟随玩家移动",
+   "params": {
+    "follow": true
+   }
+  }
+ },
+ {
+  "id": "zhuiyu",
+  "name": "坠羽",
+  "kind": "active",
+  "behavior": "zoneFall",
+  "rarity": "epic",
+  "pool": "gacha",
+  "icon": "icon:skill_zhuiyu",
+  "desc": "羽刃从天而降，红圈预警后造成范围伤害并眩晕",
+  "fx": "fx:zhuiyu",
+  "levels": [
+   {
+    "cd": 6,
+    "count": 1,
+    "radius": 100,
+    "delay": 0.8,
+    "dmg": 1.8,
+    "stun": 0.5
+   },
+   {
+    "cd": 6,
+    "count": 1,
+    "radius": 100,
+    "delay": 0.8,
+    "dmg": 2.2,
+    "stun": 0.5
+   },
+   {
+    "cd": 6,
+    "count": 2,
+    "radius": 100,
+    "delay": 0.8,
+    "dmg": 2.2,
+    "stun": 0.5
+   },
+   {
+    "cd": 6,
+    "count": 2,
+    "radius": 130,
+    "delay": 0.8,
+    "dmg": 2.2,
+    "stun": 0.5
+   },
+   {
+    "cd": 6,
+    "count": 3,
+    "radius": 130,
+    "delay": 0.8,
+    "dmg": 2.6,
+    "stun": 0.5
+   }
+  ],
+  "awake": {
+   "name": "羽陨",
+   "needs": "guangyu",
+   "icon": "icon:awake_yuyun",
+   "desc": "数量 6、半径 +30%",
+   "params": {
+    "count": 6,
+    "radius": 169
+   }
+  }
+ },
+ {
+  "id": "woyuan",
+  "name": "涡渊",
+  "kind": "active",
+  "behavior": "vortex",
+  "rarity": "legend",
+  "pool": "gacha",
+  "icon": "icon:skill_woyuan",
+  "desc": "在最远敌人处生成漩涡，把敌人拉向中心后爆炸",
+  "fx": "fx:woyuan",
+  "levels": [
+   {
+    "cd": 8,
+    "radius": 160,
+    "pullTime": 2,
+    "pull": 1.0,
+    "dmg": 2.2,
+    "fieldTime": 0,
+    "fieldDps": 0
+   },
+   {
+    "cd": 8,
+    "radius": 200,
+    "pullTime": 2,
+    "pull": 1.0,
+    "dmg": 2.2,
+    "fieldTime": 0,
+    "fieldDps": 0
+   },
+   {
+    "cd": 8,
+    "radius": 200,
+    "pullTime": 2,
+    "pull": 1.0,
+    "dmg": 2.8,
+    "fieldTime": 0,
+    "fieldDps": 0
+   },
+   {
+    "cd": 7,
+    "radius": 200,
+    "pullTime": 2,
+    "pull": 1.0,
+    "dmg": 2.8,
+    "fieldTime": 0,
+    "fieldDps": 0
+   },
+   {
+    "cd": 7,
+    "radius": 200,
+    "pullTime": 2,
+    "pull": 1.3,
+    "dmg": 3.4,
+    "fieldTime": 0,
+    "fieldDps": 0
+   }
+  ],
+  "awake": {
+   "name": "归墟之眼",
+   "needs": "guangyu",
+   "icon": "icon:awake_guixuzhiyan",
+   "desc": "半径 +40%，爆炸后留下 3s 引力场",
+   "params": {
+    "radius": 280,
+    "fieldTime": 3,
+    "fieldDps": 0.5
+   }
+  }
+ },
+ {
+  "id": "chaolei",
+  "name": "潮雷",
+  "kind": "active",
+  "behavior": "strike",
+  "rarity": "rare",
+  "pool": "initial",
+  "icon": "icon:skill_chaolei",
+  "desc": "定期劈雷，优先命中当前血量最高的敌人",
+  "fx": "fx:chaolei",
+  "levels": [
+   {
+    "cd": 3,
+    "count": 1,
+    "dmg": 1.2,
+    "split": 0,
+    "splitMult": 0
+   },
+   {
+    "cd": 3,
+    "count": 1,
+    "dmg": 1.5,
+    "split": 0,
+    "splitMult": 0
+   },
+   {
+    "cd": 3,
+    "count": 2,
+    "dmg": 1.5,
+    "split": 0,
+    "splitMult": 0
+   },
+   {
+    "cd": 2.5,
+    "count": 2,
+    "dmg": 1.5,
+    "split": 0,
+    "splitMult": 0
+   },
+   {
+    "cd": 2.5,
+    "count": 3,
+    "dmg": 1.8,
+    "split": 0,
+    "splitMult": 0
+   }
+  ],
+  "awake": {
+   "name": "雷潮",
+   "needs": "chaoli",
+   "icon": "icon:awake_leichao",
+   "desc": "每道雷分裂为 3 道小雷",
+   "params": {
+    "split": 3,
+    "splitMult": 0.6
+   }
+  }
+ },
+ {
+  "id": "ningchao",
+  "name": "凝潮",
+  "kind": "active",
+  "behavior": "freeze",
+  "rarity": "rare",
+  "pool": "initial",
+  "icon": "icon:skill_ningchao",
+  "desc": "定期冻结周围敌人",
+  "fx": "fx:ningchao",
+  "levels": [
+   {
+    "cd": 7,
+    "radius": 150,
+    "freeze": 1.5,
+    "vulnPct": 0
+   },
+   {
+    "cd": 7,
+    "radius": 150,
+    "freeze": 2.0,
+    "vulnPct": 0
+   },
+   {
+    "cd": 7,
+    "radius": 190,
+    "freeze": 2.0,
+    "vulnPct": 0
+   },
+   {
+    "cd": 6,
+    "radius": 190,
+    "freeze": 2.0,
+    "vulnPct": 0
+   },
+   {
+    "cd": 6,
+    "radius": 230,
+    "freeze": 2.5,
+    "vulnPct": 0
+   }
+  ],
+  "awake": {
+   "name": "永冻之潮",
+   "needs": "fengyu",
+   "icon": "icon:awake_yongdongzhichao",
+   "desc": "冻结 +1.5s，冻结期间受伤害 +30%",
+   "params": {
+    "freeze": 4.0,
+    "vulnPct": 0.3
+   }
+  }
+ },
+ {
+  "id": "chaolingzhaohuan",
+  "name": "潮灵召唤",
+  "kind": "active",
+  "behavior": "summonFollow",
+  "rarity": "epic",
+  "pool": "gacha",
+  "icon": "icon:skill_chaolingzhaohuan",
+  "desc": "召唤潮灵跟随玩家，自动撕咬最近敌人",
+  "fx": "fx:yuling",
+  "levels": [
+   {
+    "count": 1,
+    "dmg": 0.6,
+    "interval": 1.0,
+    "crit": false
+   },
+   {
+    "count": 1,
+    "dmg": 0.8,
+    "interval": 1.0,
+    "crit": false
+   },
+   {
+    "count": 2,
+    "dmg": 0.8,
+    "interval": 1.0,
+    "crit": false
+   },
+   {
+    "count": 2,
+    "dmg": 0.8,
+    "interval": 0.8,
+    "crit": false
+   },
+   {
+    "count": 3,
+    "dmg": 1.0,
+    "interval": 0.8,
+    "crit": false
+   }
+  ],
+  "awake": {
+   "name": "潮灵王",
+   "needs": "chaoli",
+   "icon": "icon:awake_chaolingwang",
+   "desc": "数量 5、伤害 ×1.5、攻击可暴击",
+   "params": {
+    "count": 5,
+    "dmg": 1.5,
+    "crit": true
+   }
+  }
+ },
+ {
+  "id": "yaqun",
+  "name": "鸦群",
+  "kind": "active",
+  "behavior": "summonDash",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:skill_yaqun",
+  "desc": "定期召唤鸦灵冲刺攻击后消失",
+  "fx": "icon:skill_yaqun",
+  "levels": [
+   {
+    "cd": 10,
+    "count": 3,
+    "dmg": 0.7,
+    "persist": 0
+   },
+   {
+    "cd": 10,
+    "count": 4,
+    "dmg": 0.7,
+    "persist": 0
+   },
+   {
+    "cd": 10,
+    "count": 4,
+    "dmg": 0.9,
+    "persist": 0
+   },
+   {
+    "cd": 8,
+    "count": 4,
+    "dmg": 0.9,
+    "persist": 0
+   },
+   {
+    "cd": 8,
+    "count": 6,
+    "dmg": 0.9,
+    "persist": 0
+   }
+  ],
+  "awake": {
+   "name": "鸦潮",
+   "needs": "fengyu",
+   "icon": "icon:awake_yachao",
+   "desc": "数量 12 且攻击后不消失（6s）",
+   "params": {
+    "count": 12,
+    "persist": 6
+   }
+  }
+ },
+ {
+  "id": "zhangluochaoyong",
+  "name": "涨落潮涌",
+  "kind": "active",
+  "behavior": "tide",
+  "rarity": "legend",
+  "pool": "gacha",
+  "icon": "icon:skill_zhangluochaoyong",
+  "desc": "全屏潮涌：推开所有敌人并造成伤害",
+  "fx": "fx:chaoyong",
+  "levels": [
+   {
+    "cd": 25,
+    "dmg": 1.5,
+    "knock": 220,
+    "slowPct": 0,
+    "slowTime": 0,
+    "second": false,
+    "secondDmg": 0
+   },
+   {
+    "cd": 25,
+    "dmg": 1.9,
+    "knock": 220,
+    "slowPct": 0,
+    "slowTime": 0,
+    "second": false,
+    "secondDmg": 0
+   },
+   {
+    "cd": 22,
+    "dmg": 1.9,
+    "knock": 220,
+    "slowPct": 0,
+    "slowTime": 0,
+    "second": false,
+    "secondDmg": 0
+   },
+   {
+    "cd": 22,
+    "dmg": 2.3,
+    "knock": 220,
+    "slowPct": 0.3,
+    "slowTime": 2,
+    "second": false,
+    "secondDmg": 0
+   },
+   {
+    "cd": 18,
+    "dmg": 2.8,
+    "knock": 220,
+    "slowPct": 0.3,
+    "slowTime": 2,
+    "second": false,
+    "secondDmg": 0
+   }
+  ],
+  "awake": {
+   "name": "大潮",
+   "needs": "jifeng",
+   "icon": "icon:awake_dachao",
+   "desc": "潮涌后 1.5s 二次回卷，拉回敌人再造成伤害",
+   "params": {
+    "second": true,
+    "secondDmg": 1.5
+   }
+  }
+ },
+ {
+  "id": "shunfengyi",
+  "name": "顺风翼",
+  "kind": "active",
+  "behavior": "dash",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:skill_shunfengyi",
+  "desc": "朝移动方向冲刺，对路径上敌人造成伤害并留下风痕",
+  "fx": "fx:shunfeng",
+  "levels": [
+   {
+    "cd": 4,
+    "distance": 160,
+    "dmg": 0.8,
+    "slowPct": 0.25,
+    "slowTime": 2,
+    "times": 1
+   },
+   {
+    "cd": 4,
+    "distance": 160,
+    "dmg": 1.0,
+    "slowPct": 0.25,
+    "slowTime": 2,
+    "times": 1
+   },
+   {
+    "cd": 4,
+    "distance": 200,
+    "dmg": 1.0,
+    "slowPct": 0.25,
+    "slowTime": 2,
+    "times": 1
+   },
+   {
+    "cd": 3.2,
+    "distance": 200,
+    "dmg": 1.0,
+    "slowPct": 0.25,
+    "slowTime": 2,
+    "times": 1
+   },
+   {
+    "cd": 3.2,
+    "distance": 200,
+    "dmg": 1.3,
+    "slowPct": 0.4,
+    "slowTime": 2,
+    "times": 1
+   }
+  ],
+  "awake": {
+   "name": "瞬羽",
+   "needs": "jifeng",
+   "icon": "icon:awake_shunyu",
+   "desc": "每次触发连续冲刺 2 次，冷却减半",
+   "params": {
+    "times": 2,
+    "cd": 1.6
+   }
+  }
+ },
+ {
+  "id": "huishengchao",
+  "name": "回声潮",
+  "kind": "active",
+  "behavior": "echo",
+  "rarity": "epic",
+  "pool": "gacha",
+  "icon": "icon:skill_huishengchao",
+  "desc": "定期复制你最近一次释放的其他主动技能",
+  "fx": "fx:huisheng",
+  "levels": [
+   {
+    "cd": 12,
+    "power": 1.0,
+    "times": 1
+   },
+   {
+    "cd": 10,
+    "power": 1.0,
+    "times": 1
+   },
+   {
+    "cd": 10,
+    "power": 1.25,
+    "times": 1
+   },
+   {
+    "cd": 8,
+    "power": 1.25,
+    "times": 1
+   },
+   {
+    "cd": 8,
+    "power": 1.5,
+    "times": 1
+   }
+  ],
+  "awake": {
+   "name": "双重回声",
+   "needs": "chaoxilvdong",
+   "icon": "icon:awake_shuangchonghuisheng",
+   "desc": "一次复制 2 个技能效果",
+   "params": {
+    "times": 2
+   }
+  }
+ },
+ {
+  "id": "chaoli",
+  "name": "潮力",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "common",
+  "pool": "initial",
+  "icon": "icon:passive_chaoli",
+  "desc": "全攻击 +12%",
+  "effect": {
+   "dmgPct": 0.12
+  },
+  "maxLevel": 5
+ },
+ {
+  "id": "chaojia",
+  "name": "潮甲",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "common",
+  "pool": "initial",
+  "icon": "icon:passive_chaojia",
+  "desc": "最大生命 +25，并立即回复 25",
+  "effect": {
+   "maxHpAdd": 25,
+   "healFlat": 25
+  },
+  "maxLevel": 5
+ },
+ {
+  "id": "yinchaoshiqu",
+  "name": "引潮拾取",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "common",
+  "pool": "initial",
+  "icon": "icon:passive_yinchaoshiqu",
+  "desc": "拾取范围与磁力范围 +50%",
+  "effect": {
+   "pickupPct": 0.5
+  },
+  "maxLevel": 3
+ },
+ {
+  "id": "jifeng",
+  "name": "疾风",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "common",
+  "pool": "initial",
+  "icon": "icon:passive_jifeng",
+  "desc": "移动速度 +8%",
+  "effect": {
+   "moveSpeedPct": 0.08
+  },
+  "maxLevel": 5
+ },
+ {
+  "id": "ruiyu",
+  "name": "锐羽",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:passive_ruiyu",
+  "desc": "暴击率 +10%，暴击伤害 +15%",
+  "effect": {
+   "critRateAdd": 0.1,
+   "critMultAdd": 0.15
+  },
+  "maxLevel": 3
+ },
+ {
+  "id": "chaoxilvdong",
+  "name": "潮汐律动",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:passive_chaoxilvdong",
+  "desc": "技能冷却 −10%",
+  "effect": {
+   "cdrPct": 0.1
+  },
+  "maxLevel": 3
+ },
+ {
+  "id": "guangyu",
+  "name": "广域",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:passive_guangyu",
+  "desc": "范围技能半径 ×1.1",
+  "effect": {
+   "radiusPct": 0.1
+  },
+  "maxLevel": 3
+ },
+ {
+  "id": "fengyu",
+  "name": "丰羽",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "rare",
+  "pool": "gacha",
+  "icon": "icon:passive_fengyu",
+  "desc": "翼能上限 +1，充能速度 +30%",
+  "effect": {
+   "wingMaxAdd": 1,
+   "wingChargePct": 0.3
+  },
+  "maxLevel": 3
+ },
+ {
+  "id": "shibei",
+  "name": "拾贝",
+  "kind": "passive",
+  "behavior": "stat",
+  "rarity": "common",
+  "pool": "gacha",
+  "icon": "icon:passive_shibei",
+  "desc": "潮币获取 +20%",
+  "effect": {
+   "coinPct": 0.2
+  },
+  "maxLevel": 3
+ }
+]

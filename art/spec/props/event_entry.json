@@ -1,0 +1,63 @@
+{
+  "note": "活动入口图标 8（GDD 15.2，与 Banner 一一对应）。96×96。",
+  "grid": "4x2",
+  "draft": "art-draft/116_活动入口图标.png",
+  "items": [
+    {
+      "id": "event_entry_kaifu",
+      "label": "开服庆典",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "event_entry_chunjie",
+      "label": "春节",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "event_entry_zhongqiu",
+      "label": "中秋",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "event_entry_zhounian",
+      "label": "周年庆",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "event_entry_saiji1",
+      "label": "赛季一",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "event_entry_saiji2",
+      "label": "赛季二",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "event_entry_saiji3",
+      "label": "赛季三",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "event_entry_tongyong",
+      "label": "通用活动",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

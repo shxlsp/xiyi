@@ -1,0 +1,21 @@
+{
+  "note": "被动技能图标 8–9（GDD 6.4）。96×96。",
+  "grid": "2x1",
+  "draft": "art-draft/103_技能图标D.png",
+  "items": [
+    {
+      "id": "passive_fengyu",
+      "label": "丰羽",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "passive_shibei",
+      "label": "拾贝",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

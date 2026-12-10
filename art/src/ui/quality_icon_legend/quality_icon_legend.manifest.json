@@ -1,0 +1,29 @@
+{
+  "id": "quality_icon_legend",
+  "tier": "ui",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "inner": [
+    17,
+    16,
+    61,
+    60
+  ],
+  "palette": "default",
+  "label": "传说品质图标框",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/110_品质边框A.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 9 格，5×2）"
+  },
+  "file": "ui_quality_icon_legend.png"
+}

@@ -1,0 +1,107 @@
+{
+  "note": "品质边框 5 套之列表框 + 角标（GDD 15.2）。列表框空心，角标实心。",
+  "grid": "5x2",
+  "draft": "art-draft/111_品质边框B.png",
+  "items": [
+    {
+      "id": "quality_list_common",
+      "label": "普通品质列表框",
+      "cell": 0,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_list_fine",
+      "label": "精良品质列表框",
+      "cell": 1,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_list_rare",
+      "label": "稀有品质列表框",
+      "cell": 2,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_list_epic",
+      "label": "史诗品质列表框",
+      "cell": 3,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_list_legend",
+      "label": "传说品质列表框",
+      "cell": 4,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_badge_common",
+      "label": "普通品质角标",
+      "cell": 5,
+      "size": [
+        32,
+        32
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_badge_fine",
+      "label": "精良品质角标",
+      "cell": 6,
+      "size": [
+        32,
+        32
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_badge_rare",
+      "label": "稀有品质角标",
+      "cell": 7,
+      "size": [
+        32,
+        32
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_badge_epic",
+      "label": "史诗品质角标",
+      "cell": 8,
+      "size": [
+        32,
+        32
+      ],
+      "tier": "ui"
+    },
+    {
+      "id": "quality_badge_legend",
+      "label": "传说品质角标",
+      "cell": 9,
+      "size": [
+        32,
+        32
+      ],
+      "tier": "ui"
+    }
+  ]
+}

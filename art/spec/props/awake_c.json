@@ -1,0 +1,14 @@
+{
+  "note": "觉醒图标 17（双重回声，GDD 6.5）。96×96。",
+  "grid": "1x1",
+  "draft": "art-draft/106_觉醒图标C.png",
+  "items": [
+    {
+      "id": "awake_shuangchonghuisheng",
+      "label": "双重回声",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

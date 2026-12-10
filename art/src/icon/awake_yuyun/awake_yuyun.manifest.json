@@ -1,0 +1,23 @@
+{
+  "id": "awake_yuyun",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "羽陨",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/105_觉醒图标B.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 3 格，4×2）"
+  },
+  "file": "icon_awake_yuyun.png"
+}

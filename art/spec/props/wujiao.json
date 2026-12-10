@@ -1,0 +1,49 @@
+{
+  "note": "雾礁层房间装饰 6 件（GDD 15.2：每层 6 件，64–256px）。cell 为行优先序号。",
+  "grid": "3x2",
+  "draft": "art-draft/82_装饰_雾礁.png",
+  "items": [
+    {
+      "id": "wujiao_jiaoshizhu",
+      "label": "礁石柱",
+      "cell": 0,
+      "size": 256,
+      "tier": "deco"
+    },
+    {
+      "id": "wujiao_wudeng",
+      "label": "雾灯",
+      "cell": 1,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "wujiao_jiaoshidui",
+      "label": "礁石堆",
+      "cell": 2,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "wujiao_haizaocong",
+      "label": "海藻丛",
+      "cell": 3,
+      "size": 64,
+      "tier": "deco"
+    },
+    {
+      "id": "wujiao_piaoliumu",
+      "label": "漂流木",
+      "cell": 4,
+      "size": 64,
+      "tier": "deco"
+    },
+    {
+      "id": "wujiao_suigudui",
+      "label": "碎骨堆",
+      "cell": 5,
+      "size": 64,
+      "tier": "deco"
+    }
+  ]
+}

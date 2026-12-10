@@ -1,0 +1,29 @@
+{
+  "note": "HUD 组件之竖条 / 方框类 2 个（潮位条 / 翼能格空槽）。技能栏格子已移到 hud_slot.json（重画为 128×128 细边框）。",
+  "grid": "3x2",
+  "draft": "art-draft/91_HUD_条框.png",
+  "items": [
+    {
+      "id": "tide_gauge",
+      "label": "潮位条",
+      "cell": 0,
+      "size": [
+        64,
+        192
+      ],
+      "tier": "hud",
+      "comp": 0
+    },
+    {
+      "id": "wing_cell_empty",
+      "label": "翼能格空槽",
+      "cell": 5,
+      "size": [
+        48,
+        48
+      ],
+      "tier": "hud",
+      "comp": 5
+    }
+  ]
+}

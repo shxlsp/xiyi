@@ -1,0 +1,43 @@
+{
+  "id": "shigu",
+  "tier": "char",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/33_拾骨精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 8 帧"
+  },
+  "actions": {
+    "idle": [
+      "char_shigu_idle_00.png"
+    ],
+    "move": [
+      "char_shigu_move_00.png",
+      "char_shigu_move_01.png"
+    ],
+    "attack": [
+      "char_shigu_attack_00.png",
+      "char_shigu_attack_01.png"
+    ],
+    "hit": [
+      "char_shigu_hit_00.png"
+    ],
+    "death": [
+      "char_shigu_death_00.png",
+      "char_shigu_death_01.png"
+    ]
+  }
+}

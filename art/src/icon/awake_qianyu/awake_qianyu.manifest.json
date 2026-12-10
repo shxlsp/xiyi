@@ -1,0 +1,23 @@
+{
+  "id": "awake_qianyu",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "千羽",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/104_觉醒图标A.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 1 格，4×2）"
+  },
+  "file": "icon_awake_qianyu.png"
+}

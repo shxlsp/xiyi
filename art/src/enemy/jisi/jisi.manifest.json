@@ -1,0 +1,40 @@
+{
+  "id": "jisi",
+  "tier": "enemy_e",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    128,
+    128
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/17_潮祭司精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 7 帧"
+  },
+  "actions": {
+    "idle": [
+      "enemy_jisi_idle_00.png"
+    ],
+    "move": [
+      "enemy_jisi_move_00.png",
+      "enemy_jisi_move_01.png"
+    ],
+    "attack": [
+      "enemy_jisi_attack_00.png",
+      "enemy_jisi_attack_01.png"
+    ],
+    "death": [
+      "enemy_jisi_death_00.png",
+      "enemy_jisi_death_01.png"
+    ]
+  }
+}

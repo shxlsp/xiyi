@@ -1,0 +1,23 @@
+{
+  "id": "suguang",
+  "tier": "ill",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    600,
+    900
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/180_立绘_suguang.png",
+    "date": "2026-12-09",
+    "note": "由精灵图网格切分生成，共 1 帧"
+  },
+  "file": "ill_suguang.png"
+}

@@ -1,0 +1,681 @@
+{
+  "image": "char.png",
+  "size": [
+    2022,
+    682
+  ],
+  "frames": [
+    {
+      "name": "sum_awake_chaoling_00",
+      "x": 0,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_chaoling_01",
+      "x": 130,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_chaoling_02",
+      "x": 260,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_chaoling_03",
+      "x": 390,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_chaoling_04",
+      "x": 520,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_chaoling_05",
+      "x": 650,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_chaoling_06",
+      "x": 780,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_chaoling_07",
+      "x": 910,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_00",
+      "x": 1040,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_01",
+      "x": 1170,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_02",
+      "x": 1300,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_03",
+      "x": 1430,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_04",
+      "x": 1560,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_05",
+      "x": 1690,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_06",
+      "x": 1820,
+      "y": 0,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_awake_yaqun_07",
+      "x": 0,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_00",
+      "x": 130,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_01",
+      "x": 260,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_02",
+      "x": 390,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_03",
+      "x": 520,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_04",
+      "x": 650,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_05",
+      "x": 780,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_06",
+      "x": 910,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_chaoling_07",
+      "x": 1040,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_00",
+      "x": 1170,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_01",
+      "x": 1300,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_02",
+      "x": 1430,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_03",
+      "x": 1560,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_04",
+      "x": 1690,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_05",
+      "x": 1820,
+      "y": 130,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_06",
+      "x": 0,
+      "y": 260,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "sum_yaqun_07",
+      "x": 130,
+      "y": 260,
+      "w": 128,
+      "h": 128
+    },
+    {
+      "name": "char_axi_attack_00",
+      "x": 260,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_axi_attack_01",
+      "x": 358,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_axi_death_00",
+      "x": 456,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_axi_death_01",
+      "x": 554,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_axi_hit_00",
+      "x": 652,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_axi_idle_00",
+      "x": 750,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_axi_move_00",
+      "x": 848,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_axi_move_01",
+      "x": 946,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_attack_00",
+      "x": 1044,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_attack_01",
+      "x": 1142,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_death_00",
+      "x": 1240,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_death_01",
+      "x": 1338,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_hit_00",
+      "x": 1436,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_idle_00",
+      "x": 1534,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_move_00",
+      "x": 1632,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_beiming_move_01",
+      "x": 1730,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_attack_00",
+      "x": 1828,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_attack_01",
+      "x": 1926,
+      "y": 260,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_death_00",
+      "x": 0,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_death_01",
+      "x": 98,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_hit_00",
+      "x": 196,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_idle_00",
+      "x": 294,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_move_00",
+      "x": 392,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_chenchao_move_01",
+      "x": 490,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_attack_00",
+      "x": 588,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_attack_01",
+      "x": 686,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_death_00",
+      "x": 784,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_death_01",
+      "x": 882,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_hit_00",
+      "x": 980,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_idle_00",
+      "x": 1078,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_move_00",
+      "x": 1176,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_lingxi_move_01",
+      "x": 1274,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_attack_00",
+      "x": 1372,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_attack_01",
+      "x": 1470,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_death_00",
+      "x": 1568,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_death_01",
+      "x": 1666,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_hit_00",
+      "x": 1764,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_idle_00",
+      "x": 1862,
+      "y": 390,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_move_00",
+      "x": 0,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shigu_move_01",
+      "x": 98,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_attack_00",
+      "x": 196,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_attack_01",
+      "x": 294,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_death_00",
+      "x": 392,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_death_01",
+      "x": 490,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_hit_00",
+      "x": 588,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_idle_00",
+      "x": 686,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_move_00",
+      "x": 784,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_shijiao_move_01",
+      "x": 882,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_attack_00",
+      "x": 980,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_attack_01",
+      "x": 1078,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_death_00",
+      "x": 1176,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_death_01",
+      "x": 1274,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_hit_00",
+      "x": 1372,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_idle_00",
+      "x": 1470,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_move_00",
+      "x": 1568,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_suguang_move_01",
+      "x": 1666,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_attack_00",
+      "x": 1764,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_attack_01",
+      "x": 1862,
+      "y": 488,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_death_00",
+      "x": 0,
+      "y": 586,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_death_01",
+      "x": 98,
+      "y": 586,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_hit_00",
+      "x": 196,
+      "y": 586,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_idle_00",
+      "x": 294,
+      "y": 586,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_move_00",
+      "x": 392,
+      "y": 586,
+      "w": 96,
+      "h": 96
+    },
+    {
+      "name": "char_xianshuang_move_01",
+      "x": 490,
+      "y": 586,
+      "w": 96,
+      "h": 96
+    }
+  ]
+}

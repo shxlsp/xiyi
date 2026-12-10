@@ -1,0 +1,39 @@
+{
+  "id": "qiantan",
+  "tier": "mask",
+  "layer": "浅滩",
+  "size": [
+    750,
+    800
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "source": {
+    "method": "manual",
+    "note": "tools/gen-mask.mjs 按 GDD 8.5 生成（块数 2，目标占比 30%，seed 20261209）",
+    "date": "2026-12-09"
+  },
+  "file": "mask_qiantan.png",
+  "water": "shallow",
+  "coveragePct": 30.19,
+  "basins": [
+    {
+      "cx": -107.1,
+      "cy": -108.7,
+      "rx": 189.5,
+      "ry": 172.3,
+      "rot": 1.617
+    },
+    {
+      "cx": 58.4,
+      "cy": 70.5,
+      "rx": 217.9,
+      "ry": 149.9,
+      "rot": 0.638
+    }
+  ],
+  "coords": "basins 使用战场中心坐标系（原点 = 战场中心，x 向右，y 向下）；像素坐标 = (cx + 375, cy + 400)。",
+  "note": "渲染用遮罩 alpha，判定可用 basins 椭圆近似（边界另有约 ±20% 的不规则起伏）。；同一张遮罩可做镜像 / 旋转 / 平移得到多个房间模板变体，无需额外美术。"
+}

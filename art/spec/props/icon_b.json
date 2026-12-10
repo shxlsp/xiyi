@@ -1,0 +1,63 @@
+{
+  "note": "主动技能图标 9–16（GDD 6.3）。96×96，只画主体，无边框无底板。",
+  "grid": "4x2",
+  "draft": "art-draft/101_技能图标B.png",
+  "items": [
+    {
+      "id": "skill_woyuan",
+      "label": "涡渊",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "skill_zhuiyu",
+      "label": "坠羽",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "skill_chaolei",
+      "label": "潮雷",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "skill_ningchao",
+      "label": "凝潮",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "skill_chaolingzhaohuan",
+      "label": "潮灵召唤",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "skill_yaqun",
+      "label": "鸦群",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "skill_zhangluochaoyong",
+      "label": "涨落潮涌",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "skill_shunfengyi",
+      "label": "顺风翼",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

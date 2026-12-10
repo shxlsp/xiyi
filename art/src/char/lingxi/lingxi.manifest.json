@@ -1,0 +1,43 @@
+{
+  "id": "lingxi",
+  "tier": "char",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/36_聆汐精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 8 帧"
+  },
+  "actions": {
+    "idle": [
+      "char_lingxi_idle_00.png"
+    ],
+    "move": [
+      "char_lingxi_move_00.png",
+      "char_lingxi_move_01.png"
+    ],
+    "attack": [
+      "char_lingxi_attack_00.png",
+      "char_lingxi_attack_01.png"
+    ],
+    "hit": [
+      "char_lingxi_hit_00.png"
+    ],
+    "death": [
+      "char_lingxi_death_00.png",
+      "char_lingxi_death_01.png"
+    ]
+  }
+}

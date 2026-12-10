@@ -1,0 +1,352 @@
+[
+  {
+    "id": "layer1",
+    "index": 1,
+    "name": "浅滩",
+    "desc": "搁浅渔村 · 暖灰沙地与破败渔船",
+    "bg": "bg:qiantan",
+    "duration": 90,
+    "arena": {
+      "w": 750,
+      "h": 800
+    },
+    "spawn": {
+      "interval": 4,
+      "batch": 2,
+      "maxAlive": 8,
+      "ringMin": 300,
+      "ringMax": 380,
+      "minPlayerDist": 200
+    },
+    "hpMult": 1,
+    "dmgMult": 1,
+    "speedMult": 1,
+    "xpMult": 1,
+    "startLevel": 1,
+    "reward": {
+      "clearCoins": 120,
+      "clearXiyu": 1,
+      "killCoins": 2
+    },
+    "unlock": {
+      "type": "default"
+    },
+    "enemies": [
+      {
+        "id": "chaochong",
+        "weight": 50
+      },
+      {
+        "id": "nishi",
+        "weight": 30
+      },
+      {
+        "id": "ciyao",
+        "weight": 20
+      }
+    ],
+    "elites": [
+      {
+        "at": 30,
+        "id": "tiejiaojuao"
+      }
+    ],
+    "boss": "juao"
+  },
+  {
+    "id": "layer2",
+    "index": 2,
+    "name": "沉船林",
+    "desc": "珊瑚化船骸 · 桅杆如枯树",
+    "bg": "bg:chenchuanlin",
+    "duration": 120,
+    "arena": {
+      "w": 750,
+      "h": 800
+    },
+    "spawn": {
+      "interval": 6,
+      "batch": 1,
+      "maxAlive": 6,
+      "ringMin": 300,
+      "ringMax": 380,
+      "minPlayerDist": 200
+    },
+    "hpMult": 2,
+    "dmgMult": 1.2,
+    "speedMult": 1.03,
+    "xpMult": 1.5,
+    "startLevel": 7,
+    "reward": {
+      "clearCoins": 180,
+      "clearXiyu": 2,
+      "killCoins": 3
+    },
+    "unlock": {
+      "type": "clear",
+      "layer": 1
+    },
+    "enemies": [
+      {
+        "id": "chaochong",
+        "weight": 25
+      },
+      {
+        "id": "nishi",
+        "weight": 20
+      },
+      {
+        "id": "ciyao",
+        "weight": 15
+      },
+      {
+        "id": "jiaogongshou",
+        "weight": 25
+      },
+      {
+        "id": "dunang",
+        "weight": 15
+      }
+    ],
+    "elites": [
+      {
+        "at": 40,
+        "id": "jisi"
+      },
+      {
+        "at": 85,
+        "id": "chongzhuang"
+      }
+    ],
+    "boss": "jinggujisi"
+  },
+  {
+    "id": "layer3",
+    "index": 3,
+    "name": "雾礁",
+    "desc": "浓雾不散 · 礁石林立",
+    "bg": "bg:wujiao",
+    "duration": 150,
+    "arena": {
+      "w": 750,
+      "h": 800
+    },
+    "spawn": {
+      "interval": 7,
+      "batch": 1,
+      "maxAlive": 5,
+      "ringMin": 300,
+      "ringMax": 380,
+      "minPlayerDist": 200
+    },
+    "hpMult": 2.9,
+    "dmgMult": 1.4,
+    "speedMult": 1.06,
+    "xpMult": 2.5,
+    "startLevel": 11,
+    "reward": {
+      "clearCoins": 260,
+      "clearXiyu": 3,
+      "killCoins": 4
+    },
+    "unlock": {
+      "type": "clear",
+      "layer": 2
+    },
+    "enemies": [
+      {
+        "id": "nishi",
+        "weight": 15
+      },
+      {
+        "id": "ciyao",
+        "weight": 15
+      },
+      {
+        "id": "jiaogongshou",
+        "weight": 20
+      },
+      {
+        "id": "dunang",
+        "weight": 15
+      },
+      {
+        "id": "tiejiaoxie",
+        "weight": 20
+      },
+      {
+        "id": "wuyao",
+        "weight": 15
+      }
+    ],
+    "elites": [
+      {
+        "at": 45,
+        "id": "chongzhuang"
+      },
+      {
+        "at": 100,
+        "id": "shuangsheng"
+      }
+    ],
+    "boss": "wumushuimu"
+  },
+  {
+    "id": "layer4",
+    "index": 4,
+    "name": "归墟裂谷",
+    "desc": "深渊裂隙 · 黑水渗出",
+    "bg": "bg:guixu",
+    "duration": 180,
+    "arena": {
+      "w": 750,
+      "h": 800
+    },
+    "spawn": {
+      "interval": 8,
+      "batch": 1,
+      "maxAlive": 5,
+      "ringMin": 300,
+      "ringMax": 380,
+      "minPlayerDist": 200
+    },
+    "hpMult": 4,
+    "dmgMult": 1.6,
+    "speedMult": 1.09,
+    "xpMult": 3.5,
+    "startLevel": 15,
+    "reward": {
+      "clearCoins": 360,
+      "clearXiyu": 4,
+      "killCoins": 5
+    },
+    "unlock": {
+      "type": "clear",
+      "layer": 3
+    },
+    "enemies": [
+      {
+        "id": "chaochong",
+        "weight": 14
+      },
+      {
+        "id": "nishi",
+        "weight": 14
+      },
+      {
+        "id": "ciyao",
+        "weight": 14
+      },
+      {
+        "id": "jiaogongshou",
+        "weight": 14
+      },
+      {
+        "id": "dunang",
+        "weight": 14
+      },
+      {
+        "id": "tiejiaoxie",
+        "weight": 15
+      },
+      {
+        "id": "wuyao",
+        "weight": 15
+      }
+    ],
+    "elites": [
+      {
+        "at": 50,
+        "id": "jisi"
+      },
+      {
+        "at": 110,
+        "id": "shuangsheng"
+      },
+      {
+        "at": 150,
+        "id": "chaojian"
+      }
+    ],
+    "boss": "shenyuanhailong"
+  },
+  {
+    "id": "layer5",
+    "index": 5,
+    "name": "汐母遗骸",
+    "desc": "巨鸟骨架 · 发光水域",
+    "bg": "bg:ximu",
+    "duration": 210,
+    "arena": {
+      "w": 750,
+      "h": 800
+    },
+    "spawn": {
+      "interval": 9,
+      "batch": 1,
+      "maxAlive": 5,
+      "ringMin": 300,
+      "ringMax": 380,
+      "minPlayerDist": 200
+    },
+    "hpMult": 5.3,
+    "dmgMult": 1.8,
+    "speedMult": 1.12,
+    "xpMult": 4.5,
+    "startLevel": 19,
+    "reward": {
+      "clearCoins": 500,
+      "clearXiyu": 6,
+      "killCoins": 6
+    },
+    "unlock": {
+      "type": "clear",
+      "layer": 4
+    },
+    "enemies": [
+      {
+        "id": "chaochong",
+        "weight": 14
+      },
+      {
+        "id": "nishi",
+        "weight": 14
+      },
+      {
+        "id": "ciyao",
+        "weight": 14
+      },
+      {
+        "id": "jiaogongshou",
+        "weight": 14
+      },
+      {
+        "id": "dunang",
+        "weight": 14
+      },
+      {
+        "id": "tiejiaoxie",
+        "weight": 15
+      },
+      {
+        "id": "wuyao",
+        "weight": 15
+      }
+    ],
+    "elites": [
+      {
+        "at": 50,
+        "id": "chaojian"
+      },
+      {
+        "at": 110,
+        "id": "chongzhuang"
+      },
+      {
+        "at": 160,
+        "id": "shuangsheng"
+      }
+    ],
+    "boss": "shichaozhiying"
+  }
+]

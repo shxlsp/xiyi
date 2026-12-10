@@ -1,0 +1,23 @@
+{
+  "id": "guixu_lieguyanzhu",
+  "tier": "deco",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    256,
+    256
+  ],
+  "palette": "default",
+  "label": "裂谷岩柱",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/83_装饰_归墟.png",
+    "date": "2026-12-09",
+    "note": "由装饰精灵图网格切分生成（第 0 格，3×2）"
+  },
+  "file": "deco_guixu_lieguyanzhu.png"
+}

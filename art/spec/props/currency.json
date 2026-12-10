@@ -1,0 +1,77 @@
+{
+  "note": "货币 / 材料图标 6 + 活动代币 4（GDD 15.2）。64×64。",
+  "grid": "5x2",
+  "draft": "art-draft/114_货币材料图标.png",
+  "items": [
+    {
+      "id": "currency_chaobi",
+      "label": "潮币",
+      "cell": 0,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "currency_xiyu",
+      "label": "汐羽",
+      "cell": 1,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "currency_chaojing",
+      "label": "潮晶",
+      "cell": 2,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "currency_chaosha",
+      "label": "潮砂",
+      "cell": 3,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "currency_jinengcanye",
+      "label": "技能残页",
+      "cell": 4,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "currency_choujiangquan",
+      "label": "抽奖券",
+      "cell": 5,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "token_chunjie",
+      "label": "春节代币",
+      "cell": 6,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "token_zhongqiu",
+      "label": "中秋代币",
+      "cell": 7,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "token_zhounian",
+      "label": "周年代币",
+      "cell": 8,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "token_saiji",
+      "label": "赛季代币",
+      "cell": 9,
+      "size": 64,
+      "tier": "icon"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "note": "成就徽章 31–40（技能 31–38 + 收集 39–40）。GDD 10.6.3，96×96，只画主体不画底板（底板见 ach_base）。",
+  "grid": "5x2",
+  "draft": "art-draft/123_成就徽章D.png",
+  "items": [
+    {
+      "id": "ach_skill_31",
+      "label": "满载（GDD #31）",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_skill_32",
+      "label": "博学（GDD #32）",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_skill_33",
+      "label": "专精（GDD #33）",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_skill_34",
+      "label": "极简（GDD #34）",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_skill_35",
+      "label": "技能收藏家（GDD #35）",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_skill_36",
+      "label": "羽库圆满（GDD #36）",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_skill_37",
+      "label": "传说之证（GDD #37）",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_skill_38",
+      "label": "神装（GDD #38）",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_collect_39",
+      "label": "双翼（GDD #39）",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_collect_40",
+      "label": "七翼齐聚（GDD #40）",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

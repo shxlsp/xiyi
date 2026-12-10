@@ -1,0 +1,63 @@
+{
+  "note": "觉醒图标 9–16（GDD 6.5）。96×96，统一金色调点缀。",
+  "grid": "4x2",
+  "draft": "art-draft/105_觉醒图标B.png",
+  "items": [
+    {
+      "id": "awake_wuxiantanshe",
+      "label": "无限弹射",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_liekongguangshu",
+      "label": "裂空光束",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_guixuzhiyan",
+      "label": "归墟之眼",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_yuyun",
+      "label": "羽陨",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_chaolingwang",
+      "label": "潮灵王",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_yachao",
+      "label": "鸦潮",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_dachao",
+      "label": "大潮",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "awake_shunyu",
+      "label": "瞬羽",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

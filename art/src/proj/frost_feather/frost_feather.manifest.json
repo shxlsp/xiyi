@@ -1,0 +1,23 @@
+{
+  "id": "frost_feather",
+  "tier": "proj",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    64,
+    64
+  ],
+  "palette": "default",
+  "label": "霜羽",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/90_弹体.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 3 格，5×1）"
+  },
+  "file": "proj_frost_feather.png"
+}

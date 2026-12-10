@@ -1,0 +1,23 @@
+{
+  "id": "chenchuanlin_duanweigan",
+  "tier": "deco",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    256,
+    256
+  ],
+  "palette": "default",
+  "label": "断桅杆",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/81_装饰_沉船林.png",
+    "date": "2026-12-09",
+    "note": "由装饰精灵图网格切分生成（第 0 格，3×2）"
+  },
+  "file": "deco_chenchuanlin_duanweigan.png"
+}

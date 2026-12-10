@@ -1,0 +1,77 @@
+{
+  "note": "成就徽章 01–10（战斗类）。GDD 10.6.3，96×96，只画主体不画底板（底板见 ach_base）。",
+  "grid": "5x2",
+  "draft": "art-draft/120_成就徽章A.png",
+  "items": [
+    {
+      "id": "ach_battle_01",
+      "label": "初次交锋（GDD #1）",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_02",
+      "label": "清道夫（GDD #2）",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_03",
+      "label": "潮生终结者（GDD #3）",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_04",
+      "label": "沉域猎手（GDD #4）",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_05",
+      "label": "一骑当千（GDD #5）",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_06",
+      "label": "千军辟易（GDD #6）",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_07",
+      "label": "潮孽克星（GDD #7）",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_08",
+      "label": "潮孽猎杀者（GDD #8）",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_09",
+      "label": "背击大师（GDD #9）",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_10",
+      "label": "破绽利用（GDD #10）",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

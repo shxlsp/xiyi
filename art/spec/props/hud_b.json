@@ -1,0 +1,67 @@
+{
+  "note": "HUD 组件 12 个之圆钮 / 图标类 6 个。尺寸为拟定值（GDD 未定义）。",
+  "grid": "3x2",
+  "draft": "art-draft/92_HUD_圆钮.png",
+  "items": [
+    {
+      "id": "joystick_base",
+      "label": "摇杆底盘",
+      "cell": 0,
+      "size": [
+        200,
+        200
+      ],
+      "tier": "hud"
+    },
+    {
+      "id": "joystick_knob",
+      "label": "摇杆手柄",
+      "cell": 1,
+      "size": [
+        96,
+        96
+      ],
+      "tier": "hud"
+    },
+    {
+      "id": "btn_pause",
+      "label": "暂停按钮",
+      "cell": 2,
+      "size": [
+        64,
+        64
+      ],
+      "tier": "hud"
+    },
+    {
+      "id": "icon_tide",
+      "label": "潮位图标",
+      "cell": 3,
+      "size": [
+        64,
+        64
+      ],
+      "tier": "hud"
+    },
+    {
+      "id": "icon_wing",
+      "label": "翼能图标",
+      "cell": 4,
+      "size": [
+        64,
+        64
+      ],
+      "tier": "hud"
+    },
+    {
+      "id": "wing_cell_full",
+      "label": "翼能格满槽",
+      "cell": 5,
+      "size": [
+        48,
+        48
+      ],
+      "tier": "hud"
+    }
+  ]
+}

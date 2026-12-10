@@ -1,0 +1,29 @@
+{
+  "id": "boss_bar",
+  "tier": "hud",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    440,
+    60
+  ],
+  "inner": [
+    56,
+    18,
+    327,
+    20
+  ],
+  "palette": "default",
+  "label": "Boss 血条",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/93_HUD_细长条.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 2 格，1×3）"
+  },
+  "file": "hud_boss_bar.png"
+}

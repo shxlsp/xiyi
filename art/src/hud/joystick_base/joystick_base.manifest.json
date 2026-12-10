@@ -1,0 +1,23 @@
+{
+  "id": "joystick_base",
+  "tier": "hud",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    200,
+    200
+  ],
+  "palette": "default",
+  "label": "摇杆底盘",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/92_HUD_圆钮.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 0 格，3×2）"
+  },
+  "file": "hud_joystick_base.png"
+}

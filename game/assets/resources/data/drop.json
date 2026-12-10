@@ -1,0 +1,25 @@
+[
+  {
+    "id": "xp_small",
+    "kind": "xp",
+    "skin": "icon:currency_chaojing",
+    "radius": 12,
+    "scale": 0.3
+  },
+  {
+    "id": "heal_fish",
+    "kind": "heal",
+    "skin": "fx:zhiliao",
+    "radius": 14,
+    "scale": 0.3,
+    "value": 0.25
+  },
+  {
+    "id": "coin",
+    "kind": "coin",
+    "skin": "icon:currency_chaobi",
+    "radius": 12,
+    "scale": 0.3,
+    "value": 5
+  }
+]

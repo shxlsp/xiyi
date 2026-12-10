@@ -1,0 +1,29 @@
+# ===== 系统与编辑器 =====
+.DS_Store
+*.log
+
+# ===== Node =====
+node_modules/
+
+# ===== Cocos 生成物（game/ 和 cocos-probe/ 都适用）=====
+**/library/
+**/temp/
+**/build/
+game/profiles/
+
+# ===== 管线生成物（能由脚本重新生成，不进仓库）=====
+# sync-assets 同步进来的美术资源，但保留手写的配置表
+game/assets/resources/*
+!game/assets/resources/data/
+!game/assets/resources/data/**
+# pack-game 生成的交付层
+art/game/
+art/atlas/
+art/manifest.json
+
+# ===== 验证截图 =====
+game/verify-*.png
+
+# ===== 美术原始层（体积太大，单独备份，不进 git）=====
+art-draft/
+art-draft.zip

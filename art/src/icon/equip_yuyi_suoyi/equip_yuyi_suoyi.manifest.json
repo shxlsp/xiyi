@@ -1,0 +1,23 @@
+{
+  "id": "equip_yuyi_suoyi",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "蓑衣",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/112_装备图标A.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 5 格，5×2）"
+  },
+  "file": "icon_equip_yuyi_suoyi.png"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "wuzhongxingzhe",
+    "name": "雾中行者",
+    "desc": "通关第 3 层",
+    "cond": {
+      "type": "clear",
+      "layer": 3
+    },
+    "rewardCrystal": 40
+  },
+  {
+    "id": "yongyexingzhe",
+    "name": "永夜行者",
+    "desc": "无尽模式存活 30 波",
+    "cond": {
+      "type": "endlessWaves",
+      "waves": 30
+    },
+    "rewardCrystal": 100
+  }
+]

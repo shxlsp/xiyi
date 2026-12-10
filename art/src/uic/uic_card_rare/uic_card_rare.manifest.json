@@ -1,0 +1,29 @@
+{
+  "id": "uic_card_rare",
+  "tier": "uic",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    200,
+    280
+  ],
+  "palette": "default",
+  "source": {
+    "method": "manual",
+    "model": "tools/gen-ui.mjs",
+    "draft": "tools/gen-ui.mjs",
+    "date": "2026-12-09",
+    "note": "脚本程序化绘制（技能卡牌框·稀有）。UI 组件要求像素级对齐与三态一致，不走 AI 生图。"
+  },
+  "file": "uic_uic_card_rare.png",
+  "inner": [
+    14,
+    14,
+    172,
+    252
+  ]
+}

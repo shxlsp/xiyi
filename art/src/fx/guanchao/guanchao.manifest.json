@@ -1,0 +1,32 @@
+{
+  "id": "guanchao",
+  "tier": "fx",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    256,
+    128
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/135_特效_guanchao.png",
+    "date": "2026-12-09",
+    "note": "由精灵图网格切分生成，共 8 帧，黑底转透明（加法混合友好）"
+  },
+  "frames": [
+    "fx_guanchao_00.png",
+    "fx_guanchao_01.png",
+    "fx_guanchao_02.png",
+    "fx_guanchao_03.png",
+    "fx_guanchao_04.png",
+    "fx_guanchao_05.png",
+    "fx_guanchao_06.png",
+    "fx_guanchao_07.png"
+  ]
+}

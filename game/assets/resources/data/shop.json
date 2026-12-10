@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ex_chaobi_chaosha",
+    "name": "潮币 → 潮砂",
+    "from": "chaobi",
+    "fromAmount": 1000,
+    "to": "chaosha",
+    "toAmount": 100,
+    "dailyCap": 150
+  },
+  {
+    "id": "ex_chaobi_canye",
+    "name": "潮币 → 技能残页",
+    "from": "chaobi",
+    "fromAmount": 1000,
+    "to": "jinengcanye",
+    "toAmount": 50,
+    "dailyCap": 80
+  },
+  {
+    "id": "ex_chaojing_chaobi",
+    "name": "潮晶 → 潮币",
+    "from": "chaojing",
+    "fromAmount": 1,
+    "to": "chaobi",
+    "toAmount": 20,
+    "dailyCap": 200
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "name": "xiyi-art-pipeline",
+  "private": true,
+  "type": "module",
+  "description": "《汐翼》美术资产管线 + Cocos 工程骨架：规格校验 / 抠图 / 合图 / 清单 / 同步 / meta / 无 GUI 构建 / 无头运行时验证。零第三方依赖。",
+  "scripts": {
+    "art:check": "node tools/art-check.mjs",
+    "art:check:strict": "node tools/art-check.mjs --strict",
+    "art:check:draft": "node tools/art-check.mjs --dir art-draft --loose",
+    "art:cutout": "node tools/cutout.mjs",
+    "art:resize": "node tools/resize.mjs",
+    "art:bg": "node tools/bg.mjs",
+    "art:mask": "node tools/gen-mask.mjs",
+    "art:water": "node tools/gen-water.mjs",
+    "art:scene": "node tools/preview-scene.mjs",
+    "art:atlas": "node tools/atlas.mjs",
+    "art:manifest": "node tools/manifest.mjs",
+    "art:contact": "node tools/contact.mjs",
+    "art:pack": "node tools/pack-game.mjs",
+    "art:all": "node tools/gen-mask.mjs && node tools/gen-water.mjs && node tools/atlas.mjs && node tools/manifest.mjs && node tools/art-check.mjs --strict && node tools/pack-game.mjs",
+    "game:sync": "node tools/sync-assets.mjs --clean",
+    "game:meta": "node tools/cocos-meta.mjs --project game --force",
+    "game:scene": "node tools/cocos-scene.mjs --assets game/assets --out scenes/game.scene --script scripts/Game.ts --node Game --name game --size 750x1334 && node tools/cocos-scene.mjs --assets game/assets --out scenes/dev.scene --script scripts/dev/DevEntry.ts --node DevEntry --name dev --size 750x1334",
+    "game:build": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator --project \"/Volumes/T7/myP/roguelike-xiyi/game\" --build \"platform=web-mobile;startScene=413fbe2e-63e6-47df-8bd7-c3662ccf0a52\" --headless",
+    "game:build:dev": "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/MacOS/CocosCreator --project \"/Volumes/T7/myP/roguelike-xiyi/game\" --build \"platform=web-mobile;startScene=86fe16b0-7200-406c-9507-6763cf859d91\" --headless",
+    "game:verify": "node tools/cocos-runtime-check.mjs --url \"http://127.0.0.1:8766/index.html?mode=selfcheck\" --out game/verify-res.png --wait \"#probe-result\" --timeout 60000",
+    "game:verify:prod": "node tools/cocos-runtime-check.mjs --url http://127.0.0.1:8766/index.html --out game/verify-prod.png --wait-ms 9000",
+    "game:verify:slice": "node tools/dev/play-slice.mjs",
+    "headless:build": "node tools/headless/build.mjs",
+    "headless:run": "node tools/headless/run.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

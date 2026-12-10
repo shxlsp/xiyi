@@ -1,0 +1,36 @@
+{
+  "id": "beike",
+  "tier": "gacha",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    750,
+    1334
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/250_抽奖_贝壳匣_前四帧.png",
+    "drafts": [
+      "art-draft/250_抽奖_贝壳匣_前四帧.png",
+      "art-draft/251_抽奖_贝壳匣_后四帧.png"
+    ],
+    "date": "2026-12-09",
+    "note": "由满版图网格 4×1 切分生成，共 8 帧，不抠图（满版画面）"
+  },
+  "frames": [
+    "gacha_beike_00.png",
+    "gacha_beike_01.png",
+    "gacha_beike_02.png",
+    "gacha_beike_03.png",
+    "gacha_beike_04.png",
+    "gacha_beike_05.png",
+    "gacha_beike_06.png",
+    "gacha_beike_07.png"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "chaoling",
+  "tier": "summon",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    128,
+    128
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/147_召唤_chaoling.png",
+    "date": "2026-12-09",
+    "note": "由精灵图网格切分生成，共 8 帧"
+  },
+  "frames": [
+    "sum_chaoling_00.png",
+    "sum_chaoling_01.png",
+    "sum_chaoling_02.png",
+    "sum_chaoling_03.png",
+    "sum_chaoling_04.png",
+    "sum_chaoling_05.png",
+    "sum_chaoling_06.png",
+    "sum_chaoling_07.png"
+  ]
+}

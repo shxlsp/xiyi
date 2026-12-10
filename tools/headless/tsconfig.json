@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "rootDir": "../../game/assets/scripts",
+    "outDir": "../../.tmp/headless",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true,
+    "declaration": false,
+    "sourceMap": false,
+    "types": []
+  },
+  "include": [
+    "../../game/assets/scripts/core/EventBus.ts",
+    "../../game/assets/scripts/core/ObjectPool.ts",
+    "../../game/assets/scripts/core/Random.ts",
+    "../../game/assets/scripts/core/Time.ts",
+    "../../game/assets/scripts/core/Log.ts",
+    "../../game/assets/scripts/data/**/*.ts",
+    "../../game/assets/scripts/domain/**/*.ts",
+    "../../game/assets/scripts/meta/**/*.ts"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "note": "成就等级图标 10（GDD 10.6.1，Lv1–Lv10）。64×64，不写数字（代码渲染）。",
+  "grid": "5x2",
+  "draft": "art-draft/117_成就等级图标.png",
+  "items": [
+    {
+      "id": "ach_level_1",
+      "label": "成就等级 Lv1",
+      "cell": 0,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_2",
+      "label": "成就等级 Lv2",
+      "cell": 1,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_3",
+      "label": "成就等级 Lv3",
+      "cell": 2,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_4",
+      "label": "成就等级 Lv4",
+      "cell": 3,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_5",
+      "label": "成就等级 Lv5",
+      "cell": 4,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_6",
+      "label": "成就等级 Lv6",
+      "cell": 5,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_7",
+      "label": "成就等级 Lv7",
+      "cell": 6,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_8",
+      "label": "成就等级 Lv8",
+      "cell": 7,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_9",
+      "label": "成就等级 Lv9",
+      "cell": 8,
+      "size": 64,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_level_10",
+      "label": "成就等级 Lv10",
+      "cell": 9,
+      "size": 64,
+      "tier": "icon"
+    }
+  ]
+}

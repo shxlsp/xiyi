@@ -1,0 +1,23 @@
+{
+  "id": "avatar_shijiao_1",
+  "tier": "illf",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    128,
+    128
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/209_头像_shijiao_1.png",
+    "date": "2026-12-09",
+    "note": "由满版图裁切生成，共 1 帧，不抠图（满版画面）"
+  },
+  "file": "illf_avatar_shijiao_1.png"
+}

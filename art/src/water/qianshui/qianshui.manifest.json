@@ -1,0 +1,26 @@
+{
+  "id": "qianshui",
+  "tier": "water",
+  "label": "浅水",
+  "size": [
+    512,
+    512
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "source": {
+    "method": "manual",
+    "note": "tools/gen-water.mjs 周期噪声生成，四方连续（seed 20261209）",
+    "date": "2026-12-09"
+  },
+  "file": "water_qianshui.png",
+  "tileable": true,
+  "colors": {
+    "base": "#2E8B9A",
+    "light": "#E8F1F2",
+    "dark": "#0E2A47"
+  },
+  "note": "不带 alpha；深浅由引擎材质的透明度控制。"
+}

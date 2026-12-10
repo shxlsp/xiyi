@@ -1,0 +1,32 @@
+{
+  "id": "awake_fenyujian",
+  "tier": "fx",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    192,
+    192
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/151_觉醒_awake_fenyujian.png",
+    "date": "2026-12-09",
+    "note": "由精灵图网格切分生成，共 8 帧，黑底转透明（加法混合友好）"
+  },
+  "frames": [
+    "fx_awake_fenyujian_00.png",
+    "fx_awake_fenyujian_01.png",
+    "fx_awake_fenyujian_02.png",
+    "fx_awake_fenyujian_03.png",
+    "fx_awake_fenyujian_04.png",
+    "fx_awake_fenyujian_05.png",
+    "fx_awake_fenyujian_06.png",
+    "fx_awake_fenyujian_07.png"
+  ]
+}

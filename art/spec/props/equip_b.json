@@ -1,0 +1,117 @@
+{
+  "note": "装备图标 11–20：潮核 ×5 + 坠饰 ×5（GDD 11.2.2）。96×96。每格 cellRegion 排除 AI 画的中文标签（上下两行标签位置不同：第 1 行在 0.87–0.95，第 2 行在 0.60–0.69）。",
+  "grid": "5x2",
+  "draft": "art-draft/113_装备图标B.png",
+  "items": [
+    {
+      "id": "equip_chaohe_ning",
+      "label": "潮核·凝",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.25,
+        0.85
+      ]
+    },
+    {
+      "id": "equip_chaohe_shi",
+      "label": "潮核·蚀",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.25,
+        0.85
+      ]
+    },
+    {
+      "id": "equip_chaohe_yong",
+      "label": "潮核·涌",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.25,
+        0.85
+      ]
+    },
+    {
+      "id": "equip_chaohe_lei",
+      "label": "潮核·雷",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.25,
+        0.85
+      ]
+    },
+    {
+      "id": "equip_chaohe_guixu",
+      "label": "归墟潮核",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.25,
+        0.85
+      ]
+    },
+    {
+      "id": "equip_zhuishi_beike",
+      "label": "贝壳坠",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.58
+      ]
+    },
+    {
+      "id": "equip_zhuishi_hailuo",
+      "label": "海螺坠",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.58
+      ]
+    },
+    {
+      "id": "equip_zhuishi_xiyu",
+      "label": "汐羽坠",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.58
+      ]
+    },
+    {
+      "id": "equip_zhuishi_xingyun",
+      "label": "幸运坠",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.58
+      ]
+    },
+    {
+      "id": "equip_zhuishi_chaomuzhilei",
+      "label": "潮母之泪",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.58
+      ]
+    }
+  ]
+}

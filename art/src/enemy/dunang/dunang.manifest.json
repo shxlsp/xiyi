@@ -1,0 +1,39 @@
+{
+  "id": "dunang",
+  "tier": "enemy_s",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    64,
+    64
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/14_毒囊水母精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 6 帧"
+  },
+  "actions": {
+    "idle": [
+      "enemy_dunang_idle_00.png"
+    ],
+    "move": [
+      "enemy_dunang_move_00.png",
+      "enemy_dunang_move_01.png"
+    ],
+    "attack": [
+      "enemy_dunang_attack_00.png"
+    ],
+    "death": [
+      "enemy_dunang_death_00.png",
+      "enemy_dunang_death_01.png"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "chenchuanlin",
+  "tier": "mask",
+  "layer": "沉船林",
+  "size": [
+    750,
+    800
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "source": {
+    "method": "manual",
+    "note": "tools/gen-mask.mjs 按 GDD 8.5 生成（块数 3，目标占比 35%，seed 20261209）",
+    "date": "2026-12-09"
+  },
+  "file": "mask_chenchuanlin.png",
+  "water": "deep",
+  "coveragePct": 35.08,
+  "basins": [
+    {
+      "cx": -96.8,
+      "cy": 49.8,
+      "rx": 175.9,
+      "ry": 160.9,
+      "rot": 1.208
+    },
+    {
+      "cx": 111.1,
+      "cy": -65.5,
+      "rx": 177.8,
+      "ry": 159.1,
+      "rot": 0.945
+    },
+    {
+      "cx": -84.7,
+      "cy": -146.3,
+      "rx": 177.9,
+      "ry": 159.1,
+      "rot": 1.647
+    }
+  ],
+  "coords": "basins 使用战场中心坐标系（原点 = 战场中心，x 向右，y 向下）；像素坐标 = (cx + 375, cy + 400)。",
+  "note": "渲染用遮罩 alpha，判定可用 basins 椭圆近似（边界另有约 ±20% 的不规则起伏）。；同一张遮罩可做镜像 / 旋转 / 平移得到多个房间模板变体，无需额外美术。"
+}

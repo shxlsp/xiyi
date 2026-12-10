@@ -1,0 +1,15 @@
+[
+  {
+    "id": "core",
+    "logicHz": 30,
+    "maxStepsPerFrame": 5,
+    "armorK": 60,
+    "minDamage": 1,
+    "backCos": 0.5,
+    "backMult": 1.5,
+    "exposedMult": 1.15,
+    "separationRadius": 24,
+    "separationWeight": 0.3,
+    "pickupFlySpeed": 620
+  }
+]

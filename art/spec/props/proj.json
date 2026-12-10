@@ -1,0 +1,42 @@
+{
+  "note": "弹体精灵 5 种（GDD：箭矢 / 水弹 / 骨羽 / 霜羽 / 潮语珠）。一律朝右（+X）绘制，代码按飞行方向旋转。",
+  "grid": "5x1",
+  "draft": "art-draft/90_弹体.png",
+  "items": [
+    {
+      "id": "arrow",
+      "label": "箭矢",
+      "cell": 0,
+      "size": 64,
+      "tier": "proj"
+    },
+    {
+      "id": "water_bullet",
+      "label": "水弹",
+      "cell": 1,
+      "size": 64,
+      "tier": "proj"
+    },
+    {
+      "id": "bone_feather",
+      "label": "骨羽",
+      "cell": 2,
+      "size": 64,
+      "tier": "proj"
+    },
+    {
+      "id": "frost_feather",
+      "label": "霜羽",
+      "cell": 3,
+      "size": 64,
+      "tier": "proj"
+    },
+    {
+      "id": "tide_orb",
+      "label": "潮语珠",
+      "cell": 4,
+      "size": 64,
+      "tier": "proj"
+    }
+  ]
+}

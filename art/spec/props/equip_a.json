@@ -1,0 +1,77 @@
+{
+  "note": "装备图标 1–10：翼 ×5 + 羽衣 ×5（GDD 11.2.2）。96×96。",
+  "grid": "5x2",
+  "draft": "art-draft/112_装备图标A.png",
+  "items": [
+    {
+      "id": "equip_yi_qingyuyi",
+      "label": "轻羽翼",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yi_zheyi",
+      "label": "折翼",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yi_chaoxizhiyi",
+      "label": "潮汐之翼",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yi_fengshenzhiyi",
+      "label": "风神之翼",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yi_ximucanyi",
+      "label": "汐母残翼",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yuyi_suoyi",
+      "label": "蓑衣",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yuyi_linji",
+      "label": "鳞甲",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yuyi_shoudengrenpifeng",
+      "label": "守灯人披风",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yuyi_chaowenyuyi",
+      "label": "潮纹羽衣",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "equip_yuyi_chaomuyuyi",
+      "label": "潮母羽衣",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

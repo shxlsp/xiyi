@@ -1,0 +1,32 @@
+{
+  "id": "yujing_lv",
+  "tier": "fx",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    128,
+    128
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/41b_特效_yujing_lv_v2.png",
+    "date": "2026-12-09",
+    "note": "由精灵图网格切分生成，共 8 帧，黑底转透明（加法混合友好）"
+  },
+  "frames": [
+    "fx_yujing_lv_00.png",
+    "fx_yujing_lv_01.png",
+    "fx_yujing_lv_02.png",
+    "fx_yujing_lv_03.png",
+    "fx_yujing_lv_04.png",
+    "fx_yujing_lv_05.png",
+    "fx_yujing_lv_06.png",
+    "fx_yujing_lv_07.png"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "wujiao_piaoliumu",
+  "tier": "deco",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    64,
+    64
+  ],
+  "palette": "default",
+  "label": "漂流木",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/82_装饰_雾礁.png",
+    "date": "2026-12-09",
+    "note": "由装饰精灵图网格切分生成（第 4 格，3×2）"
+  },
+  "file": "deco_wujiao_piaoliumu.png"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "yuxia",
+  "tier": "gacha",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    750,
+    1334
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/252_抽奖_羽匣_前四帧.png",
+    "drafts": [
+      "art-draft/252_抽奖_羽匣_前四帧.png",
+      "art-draft/253_抽奖_羽匣_后四帧.png"
+    ],
+    "date": "2026-12-09",
+    "note": "由满版图网格 4×1 切分生成，共 8 帧，不抠图（满版画面）"
+  },
+  "frames": [
+    "gacha_yuxia_00.png",
+    "gacha_yuxia_01.png",
+    "gacha_yuxia_02.png",
+    "gacha_yuxia_03.png",
+    "gacha_yuxia_04.png",
+    "gacha_yuxia_05.png",
+    "gacha_yuxia_06.png",
+    "gacha_yuxia_07.png"
+  ]
+}

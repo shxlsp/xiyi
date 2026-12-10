@@ -1,0 +1,62 @@
+[
+  {
+    "id": "feather_dart",
+    "skin": "proj:arrow",
+    "speed": 480,
+    "radius": 10,
+    "life": 0.55,
+    "pierce": 0,
+    "damageMult": 1.0,
+    "hostile": false
+  },
+  {
+    "id": "egret_dart",
+    "skin": "proj:arrow",
+    "speed": 520,
+    "radius": 10,
+    "life": 0.62,
+    "pierce": 0,
+    "damageMult": 1.0,
+    "hostile": false
+  },
+  {
+    "id": "bone_feather",
+    "skin": "proj:bone_feather",
+    "speed": 500,
+    "radius": 10,
+    "life": 0.52,
+    "pierce": 0,
+    "damageMult": 1.0,
+    "hostile": false
+  },
+  {
+    "id": "frost_feather",
+    "skin": "proj:frost_feather",
+    "speed": 480,
+    "radius": 10,
+    "life": 0.6,
+    "pierce": 0,
+    "damageMult": 1.0,
+    "hostile": false
+  },
+  {
+    "id": "tide_orb",
+    "skin": "proj:tide_orb",
+    "speed": 460,
+    "radius": 12,
+    "life": 0.62,
+    "pierce": 0,
+    "damageMult": 1.0,
+    "hostile": false
+  },
+  {
+    "id": "bone_arrow",
+    "skin": "proj:arrow",
+    "speed": 170,
+    "radius": 9,
+    "life": 2.2,
+    "pierce": 0,
+    "damageMult": 1.0,
+    "hostile": true
+  }
+]

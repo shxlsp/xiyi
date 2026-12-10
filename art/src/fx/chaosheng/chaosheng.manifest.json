@@ -1,0 +1,32 @@
+{
+  "id": "chaosheng",
+  "tier": "fx",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    192,
+    192
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/48_特效_chaosheng.png",
+    "date": "2026-12-09",
+    "note": "由精灵图网格切分生成，共 8 帧，黑底转透明（加法混合友好）"
+  },
+  "frames": [
+    "fx_chaosheng_00.png",
+    "fx_chaosheng_01.png",
+    "fx_chaosheng_02.png",
+    "fx_chaosheng_03.png",
+    "fx_chaosheng_04.png",
+    "fx_chaosheng_05.png",
+    "fx_chaosheng_06.png",
+    "fx_chaosheng_07.png"
+  ]
+}

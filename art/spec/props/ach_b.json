@@ -1,0 +1,77 @@
+{
+  "note": "成就徽章 11–20（战斗 11–14 + 通关 15–20）。GDD 10.6.3，96×96，只画主体不画底板（底板见 ach_base）。",
+  "grid": "5x2",
+  "draft": "art-draft/121_成就徽章B.png",
+  "items": [
+    {
+      "id": "ach_battle_11",
+      "label": "暴击狂潮（GDD #11）",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_12",
+      "label": "无伤讨伐（GDD #12）",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_13",
+      "label": "毫发无伤（GDD #13）",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_battle_14",
+      "label": "不死鸟（GDD #14）",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_clear_15",
+      "label": "浅滩归来（GDD #15）",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_clear_16",
+      "label": "沉船之下（GDD #16）",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_clear_17",
+      "label": "雾中行者（GDD #17）",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_clear_18",
+      "label": "裂谷潜行（GDD #18）",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_clear_19",
+      "label": "汐翼使（GDD #19）",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_clear_20",
+      "label": "速通者（GDD #20）",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

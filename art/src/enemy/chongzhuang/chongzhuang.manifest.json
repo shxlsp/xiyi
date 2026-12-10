@@ -1,0 +1,40 @@
+{
+  "id": "chongzhuang",
+  "tier": "enemy_e",
+  "stage": "trial",
+  "mode": "keyframe",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    128,
+    128
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/24_冲撞海兽精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图切片生成，共 7 帧"
+  },
+  "actions": {
+    "idle": [
+      "enemy_chongzhuang_idle_00.png"
+    ],
+    "move": [
+      "enemy_chongzhuang_move_00.png",
+      "enemy_chongzhuang_move_01.png"
+    ],
+    "attack": [
+      "enemy_chongzhuang_attack_00.png",
+      "enemy_chongzhuang_attack_01.png"
+    ],
+    "death": [
+      "enemy_chongzhuang_death_00.png",
+      "enemy_chongzhuang_death_01.png"
+    ]
+  }
+}

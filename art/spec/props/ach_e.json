@@ -1,0 +1,117 @@
+{
+  "note": "成就徽章 41–50（收集类）。GDD 10.6.3，96×96，只画主体不画底板（底板见 ach_base）。",
+  "grid": "5x2",
+  "draft": "art-draft/124_成就徽章E.png",
+  "items": [
+    {
+      "id": "ach_collect_41",
+      "label": "八翼凌霄（GDD #41）",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.9
+      ]
+    },
+    {
+      "id": "ach_collect_42",
+      "label": "全副武装（GDD #42）",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.9
+      ]
+    },
+    {
+      "id": "ach_collect_43",
+      "label": "强化大师（GDD #43）",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.9
+      ]
+    },
+    {
+      "id": "ach_collect_44",
+      "label": "打造宗师（GDD #44）",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.9
+      ]
+    },
+    {
+      "id": "ach_collect_45",
+      "label": "图鉴半成（GDD #45）",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.02,
+        0.9
+      ]
+    },
+    {
+      "id": "ach_collect_46",
+      "label": "汐界学者（GDD #46）",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.8
+      ]
+    },
+    {
+      "id": "ach_collect_47",
+      "label": "汐羽收集者（GDD #47）",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.8
+      ]
+    },
+    {
+      "id": "ach_collect_48",
+      "label": "汐羽大亨（GDD #48）",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.8
+      ]
+    },
+    {
+      "id": "ach_collect_49",
+      "label": "欧皇（GDD #49）",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.8
+      ]
+    },
+    {
+      "id": "ach_collect_50",
+      "label": "皮肤收藏家（GDD #50）",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.8
+      ]
+    }
+  ]
+}

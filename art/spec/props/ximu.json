@@ -1,0 +1,49 @@
+{
+  "note": "汐母遗骸层房间装饰 6 件（GDD 15.2：每层 6 件，64–256px）。cell 为行优先序号。",
+  "grid": "3x2",
+  "draft": "art-draft/84_装饰_汐母遗骸.png",
+  "items": [
+    {
+      "id": "ximu_judaleigu",
+      "label": "巨大肋骨",
+      "cell": 0,
+      "size": 256,
+      "tier": "deco"
+    },
+    {
+      "id": "ximu_yugudui",
+      "label": "羽骨堆",
+      "cell": 1,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "ximu_yihaisuipian",
+      "label": "遗骸碎片",
+      "cell": 2,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "ximu_shanhuhuagu",
+      "label": "珊瑚化骨",
+      "cell": 3,
+      "size": 64,
+      "tier": "deco"
+    },
+    {
+      "id": "ximu_chaojingcu",
+      "label": "潮晶簇",
+      "cell": 4,
+      "size": 64,
+      "tier": "deco"
+    },
+    {
+      "id": "ximu_jisiyiwu",
+      "label": "祭司法器",
+      "cell": 5,
+      "size": 64,
+      "tier": "deco"
+    }
+  ]
+}

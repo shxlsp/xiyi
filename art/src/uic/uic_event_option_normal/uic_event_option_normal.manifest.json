@@ -1,0 +1,23 @@
+{
+  "id": "uic_event_option_normal",
+  "tier": "uic",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    480,
+    72
+  ],
+  "palette": "default",
+  "source": {
+    "method": "manual",
+    "model": "tools/gen-ui.mjs",
+    "draft": "tools/gen-ui.mjs",
+    "date": "2026-12-09",
+    "note": "脚本程序化绘制（事件选项按钮·普通）。UI 组件要求像素级对齐与三态一致，不走 AI 生图。"
+  },
+  "file": "uic_uic_event_option_normal.png"
+}

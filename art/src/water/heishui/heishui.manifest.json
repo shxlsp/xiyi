@@ -1,0 +1,26 @@
+{
+  "id": "heishui",
+  "tier": "water",
+  "label": "黑水",
+  "size": [
+    512,
+    512
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "source": {
+    "method": "manual",
+    "note": "tools/gen-water.mjs 周期噪声生成，四方连续（seed 20277047）",
+    "date": "2026-12-09"
+  },
+  "file": "water_heishui.png",
+  "tileable": true,
+  "colors": {
+    "base": "#1A1423",
+    "light": "#0E2A47",
+    "dark": "#0E2A47"
+  },
+  "note": "不带 alpha；深浅由引擎材质的透明度控制。"
+}

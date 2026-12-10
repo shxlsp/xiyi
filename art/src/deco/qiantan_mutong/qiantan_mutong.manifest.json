@@ -1,0 +1,23 @@
+{
+  "id": "qiantan_mutong",
+  "tier": "deco",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    1
+  ],
+  "size": [
+    64,
+    64
+  ],
+  "palette": "default",
+  "label": "木桶",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/80_装饰_浅滩.png",
+    "date": "2026-12-09",
+    "note": "由装饰精灵图网格切分生成（第 3 格，3×2）"
+  },
+  "file": "deco_qiantan_mutong.png"
+}

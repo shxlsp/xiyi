@@ -1,0 +1,42 @@
+{
+  "note": "成就徽章 5 大类底框（GDD 15.2 建议「5 个底框 + 60 个小图标」）。96×96，实心底板，中心留白用于叠加徽章图标。",
+  "grid": "5x1",
+  "draft": "art-draft/126_成就底框.png",
+  "items": [
+    {
+      "id": "ach_base_battle",
+      "label": "战斗类成就底框",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_base_clear",
+      "label": "通关类成就底框",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_base_skill",
+      "label": "技能类成就底框",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_base_collect",
+      "label": "收集类成就底框",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon"
+    },
+    {
+      "id": "ach_base_tide",
+      "label": "潮汐类成就底框",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon"
+    }
+  ]
+}

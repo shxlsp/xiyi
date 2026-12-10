@@ -1,0 +1,32 @@
+{
+  "id": "zhenyu",
+  "tier": "fx",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    256,
+    256
+  ],
+  "palette": "default",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/09_振羽冲击波精灵图.png",
+    "date": "2026-12-09",
+    "note": "由精灵图网格切分生成，共 8 帧，黑底转透明（加法混合友好）"
+  },
+  "frames": [
+    "fx_zhenyu_00.png",
+    "fx_zhenyu_01.png",
+    "fx_zhenyu_02.png",
+    "fx_zhenyu_03.png",
+    "fx_zhenyu_04.png",
+    "fx_zhenyu_05.png",
+    "fx_zhenyu_06.png",
+    "fx_zhenyu_07.png"
+  ]
+}

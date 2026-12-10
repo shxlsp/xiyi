@@ -1,0 +1,49 @@
+{
+  "note": "浅滩层房间装饰 6 件（GDD 15.2：每层 6 件，64–256px）。cell 为行优先序号。",
+  "grid": "3x2",
+  "draft": "art-draft/80_装饰_浅滩.png",
+  "items": [
+    {
+      "id": "qiantan_yuchuan",
+      "label": "搁浅渔船",
+      "cell": 0,
+      "size": 256,
+      "tier": "deco"
+    },
+    {
+      "id": "qiantan_shaiwangjia",
+      "label": "晒网架",
+      "cell": 1,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "qiantan_yuwangdui",
+      "label": "渔网堆",
+      "cell": 2,
+      "size": 128,
+      "tier": "deco"
+    },
+    {
+      "id": "qiantan_mutong",
+      "label": "木桶",
+      "cell": 3,
+      "size": 64,
+      "tier": "deco"
+    },
+    {
+      "id": "qiantan_biaojizhuang",
+      "label": "潮汐标记桩",
+      "cell": 4,
+      "size": 64,
+      "tier": "deco"
+    },
+    {
+      "id": "qiantan_beikedui",
+      "label": "贝壳堆",
+      "cell": 5,
+      "size": 64,
+      "tier": "deco"
+    }
+  ]
+}

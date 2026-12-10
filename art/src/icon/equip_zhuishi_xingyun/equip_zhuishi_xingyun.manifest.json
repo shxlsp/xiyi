@@ -1,0 +1,23 @@
+{
+  "id": "equip_zhuishi_xingyun",
+  "tier": "icon",
+  "stage": "trial",
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "label": "幸运坠",
+  "source": {
+    "method": "ai+manual",
+    "model": "seedream",
+    "draft": "art-draft/113_装备图标B.png",
+    "date": "2026-12-09",
+    "note": "由多物件精灵图网格切分生成（第 8 格，5×2）"
+  },
+  "file": "icon_equip_zhuishi_xingyun.png"
+}

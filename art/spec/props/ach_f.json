@@ -1,0 +1,117 @@
+{
+  "note": "成就徽章 51–60（潮汐类）。GDD 10.6.3，96×96，只画主体不画底板（底板见 ach_base）。 每格 cellRegion 排除 AI 画的中文标签（上下两行标签位置不同）。",
+  "grid": "5x2",
+  "draft": "art-draft/125_成就徽章F.png",
+  "items": [
+    {
+      "id": "ach_tide_51",
+      "label": "借潮行凶（GDD #51）",
+      "cell": 0,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.78
+      ]
+    },
+    {
+      "id": "ach_tide_52",
+      "label": "潮汐读者（GDD #52）",
+      "cell": 1,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.78
+      ]
+    },
+    {
+      "id": "ach_tide_53",
+      "label": "羽翼守护（GDD #53）",
+      "cell": 2,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.78
+      ]
+    },
+    {
+      "id": "ach_tide_54",
+      "label": "羽翼壁垒（GDD #54）",
+      "cell": 3,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.78
+      ]
+    },
+    {
+      "id": "ach_tide_55",
+      "label": "干地行者（GDD #55）",
+      "cell": 4,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.1,
+        0.78
+      ]
+    },
+    {
+      "id": "ach_tide_56",
+      "label": "遗物猎人（GDD #56）",
+      "cell": 5,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_tide_57",
+      "label": "事件大师（GDD #57）",
+      "cell": 6,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_tide_58",
+      "label": "赌徒（GDD #58）",
+      "cell": 7,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_tide_59",
+      "label": "拾荒者（GDD #59）",
+      "cell": 8,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    },
+    {
+      "id": "ach_tide_60",
+      "label": "潮母低语（GDD #60）",
+      "cell": 9,
+      "size": 96,
+      "tier": "icon",
+      "cellRegion": [
+        0.05,
+        0.65
+      ]
+    }
+  ]
+}
