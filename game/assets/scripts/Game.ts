@@ -90,7 +90,7 @@ export class Game extends Component implements ScreenHost {
             Screen.apply(manifest.design.screen[0], manifest.design.screen[1]);
 
             this.cfg = await this.loadTables();
-            const core = this.cfg.get<{ logicHz: number; maxStepsPerFrame: number; audio: { masterVolume: number }; joystick?: { radius: number; deadzone: number } }>('core', 'core');
+            const core = this.cfg.get<{ logicHz: number; maxStepsPerFrame: number; audio: { masterVolume: number }; joystick?: { radius: number; deadzone: number; zoneRatio?: number } }>('core', 'core');
             this.step = 1 / core.logicHz;
             this.maxSteps = core.maxStepsPerFrame;
             // 音效：主音量进配置；AudioContext 等首次交互再 unlock（自动播放策略）
@@ -120,7 +120,7 @@ export class Game extends Component implements ScreenHost {
                 w.input.moveX = x;
                 w.input.moveY = y;
             });
-            if (core.joystick) this.stick.deadzone = core.joystick.deadzone;
+            if (core.joystick) { this.stick.deadzone = core.joystick.deadzone; if (core.joystick.zoneRatio) this.stick.zoneRatio = core.joystick.zoneRatio; }
             this.stick.setEnabled(false);
 
             this.show('menu');

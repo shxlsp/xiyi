@@ -4,7 +4,7 @@
 // 用 Camera.screenToWorld + UITransform.convertToNodeSpaceAR，不依赖画布节点放在哪。
 // 鼠标在 web 上会被引擎模拟成触摸事件（input.ts 的 _simulateEventTouch），所以只订 TOUCH_*。
 import {
-    Camera, EventTouch, Input, Node, UITransform, Vec2, Vec3, input,
+    Camera, EventTouch, Input, Node, UITransform, Vec2, Vec3, input, view,
 } from 'cc';
 import { Res } from '../core/Res';
 import { VIEW_SKINS } from './ViewAssets';
@@ -14,6 +14,8 @@ export type StickChange = (x: number, y: number) => void;
 export class Joystick {
     /** 死区（设计单位，配置 core.joystick.deadzone 注入） */
     deadzone = 8;
+    /** 起手区域：屏幕下方比例（配置 core.joystick.zoneRatio 注入），上方触摸不触发 */
+    zoneRatio = 0.4;
     private enabled = true;
     readonly node: Node;
     private knob: Node;
@@ -76,6 +78,8 @@ export class Joystick {
 
     private onStart (e: EventTouch): void {
         if (!this.enabled || this.active) return;
+        // 只在屏幕下方 zoneRatio 区域起手（UI 坐标原点左下），上方留给按钮
+        if (e.getUILocation().y > view.getVisibleSize().height * this.zoneRatio) return;
         this.active = true;
         this.touchId = e.getID();
         const p = this.toLocal(e, this.tmpLocal);
