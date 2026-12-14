@@ -105,7 +105,7 @@ export class DamageSystem {
                 world.events.emit('DamageDealt', {
                     srcId: src.id, dstId: dst.id, dstKind: dst.kind, amount: 0,
                     crit: r.crit, back: r.back, exposed: r.exposed, killed: false,
-                    x: dst.x, y: dst.y,
+                    source: source || '', dstTier: dst.tier || '', x: dst.x, y: dst.y,
                 });
                 return r;
             }
@@ -152,6 +152,8 @@ export class DamageSystem {
             back: r.back,
             exposed: r.exposed,
             killed: r.killed,
+            source: source || '',
+            dstTier: dst.tier || '',
             x: dst.x,
             y: dst.y,
         });

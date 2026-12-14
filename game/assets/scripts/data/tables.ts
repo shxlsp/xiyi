@@ -100,10 +100,47 @@ export interface ObstacleConfig {
     wreckWeightByLayer: number[];
 }
 
+/** 受击音效一层合成原语（第八包组合音效）：noise=噪声层（冲击/水花/嘶声），tone=音调层 */
+export interface HitSoundLayer {
+    kind: 'noise' | 'tone';
+    gain: number;
+    dur: number;
+    delay?: number;
+    /** tone 起止频率 */
+    freq?: number;
+    freqEnd?: number;
+    type?: string;
+    /** noise 低通扫频起止 */
+    lpFrom?: number;
+    lpTo?: number;
+}
+
+/** 一类受击音效配方：基础层叠加组合 */
+export interface HitSoundRecipe {
+    minInterval: number;
+    layers: HitSoundLayer[];
+}
+
 /** 音效参数 */
 export interface AudioConfig {
     /** 主音量 0~1 */
     masterVolume: number;
+    /** 受击音效分类配方（第八包）：类别 → 组合层 */
+    hitRecipes: { [category: string]: HitSoundRecipe };
+    /** 技能/来源 id → 受击音效类别 */
+    skillHitSound: { [source: string]: string };
+}
+
+/** 来源 id → 受击音效类别：映射优先，其次来源本身是类别名，最后 generic。纯函数可测。 */
+export function resolveHitCategory (
+    cfg: { hitRecipes: { [c: string]: HitSoundRecipe }; skillHitSound: { [s: string]: string } } | null,
+    source: string,
+): string {
+    if (!cfg) return 'generic';
+    const mapped = cfg.skillHitSound[source];
+    if (mapped && cfg.hitRecipes[mapped]) return mapped;
+    if (cfg.hitRecipes[source]) return source;
+    return 'generic';
 }
 
 /** 打击反馈参数（默认克制，Sato 试玩后改数字即可调强弱） */
@@ -118,6 +155,18 @@ export interface FeedbackConfig {
     hitstopSec: number;
     /** 击杀潮主命中停顿时长（秒） */
     hitstopBossSec: number;
+    /** 受击动画时长（秒，第八包：透明度闪烁+挤压+视觉击退） */
+    hitAnimSec: number;
+    /** 受击闪烁最低不透明度 0~1 */
+    hitAlpha: number;
+    /** 受击挤压幅度（缩放偏移比例） */
+    hitSquash: number;
+    /** 受击视觉击退距离 px（纯表现，不改 domain 位置） */
+    hitKnockPx: number;
+    /** 精英受击反馈倍率 */
+    hitEliteMult: number;
+    /** 潮主受击反馈倍率 */
+    hitBossMult: number;
 }
 
 /** 潮汐修正表（GDD 4.5.2 三态效果 + 4.5.4 联动；幅度上限 ±30%，GDD 4.5.5） */

@@ -95,6 +95,7 @@ export class Game extends Component implements ScreenHost {
             this.maxSteps = core.maxStepsPerFrame;
             // 音效：主音量进配置；AudioContext 等首次交互再 unlock（自动播放策略）
             audio.init(core.audio ? core.audio.masterVolume : 0.8);
+            if (core.audio) audio.initHitSounds(core.audio as any);
             this.node.on(Node.EventType.TOUCH_START, () => audio.unlock());
 
             await this.loadArt();

@@ -83,7 +83,7 @@ export class WeaponSystem implements System {
             const d = Math.sqrt(dx * dx + dy * dy);
             // 近战没有飞行方向，背击判定用「玩家 → 目标」方向
             world.stats.hits++;
-            world.damage.resolve(world, p, p, e, p.atk * w.damageMult, dx, dy);
+            world.damage.resolve(world, p, p, e, p.atk * w.damageMult, dx, dy, 'weapon');
             if (w.knockback > 0 && e.alive && d > 0.001) {
                 world.push(e, (dx / d) * w.knockback, (dy / d) * w.knockback);
             }

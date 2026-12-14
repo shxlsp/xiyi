@@ -140,14 +140,14 @@ export class WingSystem implements System {
                 const row = world.cfg.get<EnemyRow>('enemy', e.refId);
                 if (row.tier === 'minion') {
                     devoured++;
-                    world.damage.resolve(world, p, p, e, e.hp + e.maxHp, dx, dy);
+                    world.damage.resolve(world, p, p, e, e.hp + e.maxHp, dx, dy, 'wing');
                     continue;
                 }
             }
             world.push(e, (dx / d) * knockDist, (dy / d) * knockDist);
             if (id === 'chenchao') world.status.slow(e, 0.4, 2);
             if (id === 'xianshuang') world.status.freeze(e, 1.2, 0);
-            world.damage.resolve(world, p, p, e, p.atk * cfg.knockDmgMult, dx, dy);
+            world.damage.resolve(world, p, p, e, p.atk * cfg.knockDmgMult, dx, dy, 'wing');
         }
         if (devoured > 0) {
             world.healPlayer(Math.round(p.maxHp * 0.03 * devoured), 'devour');

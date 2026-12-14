@@ -42,7 +42,7 @@ export class StatusSystem implements System {
                     e.dotAcc -= DOT_TICK;
                     // 跳伤按「每秒倍率 × 叠层 × 间隔」结算，归属玩家（可暴击）
                     if (p && e.alive) {
-                        world.damage.resolve(world, p, p, e, p.atk * e.dotDps * e.dotStacks * DOT_TICK, p.x - e.x, p.y - e.y);
+                        world.damage.resolve(world, p, p, e, p.atk * e.dotDps * e.dotStacks * DOT_TICK, p.x - e.x, p.y - e.y, 'dot');
                     }
                 }
                 if (e.dotTime <= 0) {

@@ -122,6 +122,18 @@ export class EntityView {
         this.barReady = true;
     }
 
+    /**
+     * 受击动画变换（第八包）：挤压缩放（sx 横向拉伸 / sy 纵向压扁）+ 抖动旋转。
+     * 只改节点变换，不动 domain；每帧 sync 末尾由 BattleView 决定是否调用，
+     * 无受击时传 (1,1,0) 复位。池化 hide() 也复位防残留。
+     */
+    setHitTransform (sx: number, sy: number, angle: number): void {
+        const s = this.node.scale;
+        const sign = s.x < 0 ? -1 : 1;
+        this.node.setScale(sign * this.baseScale * sx, this.baseScale * sy, 1);
+        this.node.angle = angle;
+    }
+
     /** 染色（无敌期闪烁等）；传 null 恢复原色。 */
     setTint (color: Color | null): void {
         this.sprite.color = color || Color.WHITE;
@@ -137,6 +149,8 @@ export class EntityView {
     hide (): void {
         this.node.setPosition(0, -99999, 0);
         this.node.setScale(this.baseScale, this.baseScale, 1);
+        this.node.angle = 0;
+        this.sprite.color = Color.WHITE;
         if (this.bar) this.bar.fillRange = 1;
     }
 

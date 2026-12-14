@@ -13,6 +13,10 @@ export interface DamageDealtEvent {
     back: boolean;
     exposed: boolean;
     killed: boolean;
+    /** 伤害来源：技能 id / weapon / dot / wing / contact 等（第八包受击音效分类用） */
+    source?: string;
+    /** 受击者层级 minion/elite/boss（第八包反馈强度） */
+    dstTier?: string;
     x: number;
     y: number;
 }

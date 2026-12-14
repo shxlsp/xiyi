@@ -28,7 +28,7 @@ export type ScreenName = 'menu' | 'home' | 'char' | 'layer' | 'shop' | 'gacha' |
 export type TabName = 'char' | 'shop' | 'home' | 'gacha' | 'settings';
 
 /** 游戏版本号（设置页「关于」展示；发版时改这里） */
-export const GAME_VERSION = '0.6.0';
+export const GAME_VERSION = '0.6.2';
 
 /** 底部 tab 栏高度与安全区留白（竖屏底部手势区，内容区不要侵入 barTop 以下） */
 export const TAB_BAR_H = 118;

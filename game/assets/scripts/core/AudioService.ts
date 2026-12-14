@@ -9,6 +9,8 @@
 // 防爆音：同类音效节流（minInterval）+ 全局并发上限（maxVoices）。
 // domain 不感知音频：view/Game 订阅领域事件后调 audio.play(name)。
 
+import { resolveHitCategory } from '../data/tables';
+
 export type SoundName =
     | 'uiClick' | 'playerHurt' | 'hitEnemy' | 'kill' | 'eliteKill' | 'bossKill'
     | 'levelUp' | 'cardOffer' | 'cardRare' | 'cardChoose'
@@ -157,6 +159,13 @@ const SOUNDS: { [K in SoundName]: SoundDef } = {
 
 const MAX_VOICES = 12;
 
+/** 受击音效配置（core.json audio.hitRecipes / skillHitSound，第八包组合音效） */
+export interface HitSoundConfig {
+    hitRecipes: { [category: string]: { minInterval: number; layers: any[] } };
+    skillHitSound: { [source: string]: string };
+}
+
+
 /** BGM pad 和弦进行（A 小调氛围：Am9 → Fmaj7 → Cmaj9 → Gadd9），频率 Hz，8 秒一和弦慢攻慢放。 */
 const BGM_CHORDS: number[][] = [
     [110.0, 164.81, 261.63, 493.88],
@@ -198,12 +207,56 @@ class AudioService {
     private visibilityHooked = false;
     private voices = 0;
     private lastPlay: { [name: string]: number } = {};
+    private hitCfg: HitSoundConfig | null = null;
 
     /** 配置主音量（core.json audio.masterVolume），启动时调一次。 */
     init (masterVolume: number): void {
         this.volume = Math.max(0, Math.min(1, masterVolume));
         if (this.master && this.ctx) {
             this.master.gain.setValueAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime);
+        }
+    }
+
+    /** 注入受击音效配方（启动时从 core.json audio 传入）。 */
+    initHitSounds (cfg: HitSoundConfig): void {
+        this.hitCfg = cfg;
+    }
+
+    /**
+     * 组合受击音效（第八包）：按来源技能分类，叠加配方里的基础层
+     * （冲击噪声/水花/音调/尾音）。同类节流 + 全局并发上限防爆音；
+     * intensity>1（暴击/精英/Boss）放大增益，封顶 1.8。
+     */
+    playHit (source: string, intensity: number = 1): void {
+        const ctx = this.ctx;
+        if (!ctx || !this.master || this.muted || !this.hitCfg) return;
+        const cat = resolveHitCategory(this.hitCfg, source || '');
+        const recipe = this.hitCfg.hitRecipes[cat];
+        if (!recipe) return;
+        const now = ctx.currentTime;
+        const key = 'hit:' + cat;
+        if (now - (this.lastPlay[key] || -1e9) < recipe.minInterval) return;
+        if (this.voices >= MAX_VOICES) return;
+        this.lastPlay[key] = now;
+        const scale = Math.max(0.4, Math.min(1.8, intensity));
+        try {
+            for (let i = 0; i < recipe.layers.length; i++) {
+                const l = recipe.layers[i];
+                if (l.kind === 'tone') {
+                    this.tone({
+                        freq: l.freq || 440, freqEnd: l.freqEnd,
+                        type: (l.type || 'sine') as OscillatorType,
+                        delay: l.delay || 0, dur: l.dur, gain: l.gain * scale,
+                    }, now);
+                } else {
+                    this.noise({
+                        delay: l.delay || 0, dur: l.dur, gain: l.gain * scale,
+                        lpFrom: l.lpFrom || 2000, lpTo: l.lpTo || 800,
+                    }, now);
+                }
+            }
+        } catch (e) {
+            // 合成失败不影响游戏
         }
     }
 

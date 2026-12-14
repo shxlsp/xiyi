@@ -57,7 +57,7 @@ export class BulletSystem implements System {
                 if (b.hitIds.indexOf(e.id) >= 0) continue;
                 b.hitIds.push(e.id);
                 world.stats.hits++;
-                world.damage.resolve(world, p, b, e, p.atk * b.mult);
+                world.damage.resolve(world, p, b, e, p.atk * b.mult, undefined, undefined, b.refId);
                 if (e.alive && b.frostMark) this.applyFrost(world, p, e);
                 if (b.featherChance > 0 && world.rng.chance(b.featherChance)) {
                     world.dropPickup('feather', e.x, e.y);
@@ -170,7 +170,7 @@ export class BulletSystem implements System {
         for (let i = 0; i < splashHits.length; i++) {
             const s = splashHits[i];
             if (s === primary || !s.alive) continue;
-            world.damage.resolve(world, p, b, s, p.atk * b.mult * b.splashMult);
+            world.damage.resolve(world, p, b, s, p.atk * b.mult * b.splashMult, undefined, undefined, b.refId);
         }
         world.events.emit('Splash', { x: b.x, y: b.y, radius: b.splashRadius });
     }
@@ -193,7 +193,7 @@ export class BulletSystem implements System {
             const t = splashHits[i];
             if (!t.alive) continue;
             world.stats.hits++;
-            world.damage.resolve(world, p, p, t, p.atk * f.dmgMult, t.x - e.x, t.y - e.y);
+            world.damage.resolve(world, p, p, t, p.atk * f.dmgMult, t.x - e.x, t.y - e.y, 'frost');
             if (t.alive) {
                 const wetBonus = trait.freezeWetPct && world.tide.isWet(t) ? 1 + trait.freezeWetPct : 1;
                 world.status.freeze(t, f.freezeTime * wetBonus, 0);

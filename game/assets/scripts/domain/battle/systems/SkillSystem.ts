@@ -212,7 +212,7 @@ export class SkillSystem implements System {
                 if (this.cooling(inst, e.id)) continue;
                 inst.hitCd.push({ id: e.id, t: prm.hitCd || 0.5 });
                 world.stats.hits++;
-                world.damage.resolve(world, p, p, e, p.atk * (prm.dmg || 1), e.x - p.x, e.y - p.y);
+                world.damage.resolve(world, p, p, e, p.atk * (prm.dmg || 1), e.x - p.x, e.y - p.y, row.id);
                 if (prm.slowPct) world.status.slow(e, prm.slowPct, prm.slowTime || 1);
                 if (prm.bleedChance && world.rng.chance(prm.bleedChance)) {
                     world.status.dot(e, (prm.bleedDps || 0) * p.atk, prm.bleedTime || 3, 1);
@@ -291,7 +291,7 @@ export class SkillSystem implements System {
                 const side = Math.abs(-dx * cy + dy * cx);
                 if (side > halfW + e.radius) continue;
                 world.stats.hits++;
-                world.damage.resolve(world, p, p, e, p.atk * (prm.dmg || 1) * power, cx, cy);
+                world.damage.resolve(world, p, p, e, p.atk * (prm.dmg || 1) * power, cx, cy, row.id);
                 any = true;
             }
             world.fxOnce.push({
@@ -473,7 +473,7 @@ export class SkillSystem implements System {
             const ey = e.y;
             world.stats.hits++;
             const wetMult = world.tide.thunderWetMult(e) * world.tide.tideSkillDmgMult();
-            world.damage.resolve(world, p, p, e, dmg * wetMult, ex - p.x, ey - p.y);
+            world.damage.resolve(world, p, p, e, dmg * wetMult, ex - p.x, ey - p.y, row.id);
             this.burst(world, row.fx || row.icon, ex, ey, 56, 0.3);
             world.fxOnce.push({
                 id: world.nextFxId(), kind: 'strike', skin: row.fx || row.icon,
@@ -484,7 +484,7 @@ export class SkillSystem implements System {
                 const t = this.randomEnemy(world, 240, e);
                 if (!t) break;
                 world.stats.hits++;
-                world.damage.resolve(world, p, p, t, dmg * (prm.splitMult || 0.5), t.x - p.x, t.y - p.y);
+                world.damage.resolve(world, p, p, t, dmg * (prm.splitMult || 0.5), t.x - p.x, t.y - p.y, row.id);
                 this.burst(world, row.fx || row.icon, t.x, t.y, 36, 0.25);
             }
         }
@@ -603,7 +603,7 @@ export class SkillSystem implements System {
             const dy = e.y - p.y;
             const d = Math.sqrt(dx * dx + dy * dy) || 1;
             world.stats.hits++;
-            world.damage.resolve(world, p, p, e, dmg, dx, dy);
+            world.damage.resolve(world, p, p, e, dmg, dx, dy, row.id);
             if (e.alive && knock > 0) world.push(e, (dx / d) * knock, (dy / d) * knock);
             if (e.alive && prm.slowPct) world.status.slow(e, prm.slowPct, prm.slowTime || 2);
         }
@@ -623,7 +623,7 @@ export class SkillSystem implements System {
                     const dy = p.y - e.y;
                     const d = Math.sqrt(dx * dx + dy * dy) || 1;
                     world.stats.hits++;
-                    world.damage.resolve(world, p, p, e, secondDmg, -dx, -dy);
+                    world.damage.resolve(world, p, p, e, secondDmg, -dx, -dy, row.id);
                     if (e.alive) world.push(e, (dx / d) * Math.min(180, d * 0.6), (dy / d) * Math.min(180, d * 0.6));
                 }
                 world.fxOnce.push({
@@ -661,7 +661,7 @@ export class SkillSystem implements System {
                 const side = Math.abs(-(e.x - sx) * ny + (e.y - sy) * nx);
                 if (side > 44 + e.radius) continue;
                 world.stats.hits++;
-                world.damage.resolve(world, p, p, e, dmg, nx, ny);
+                world.damage.resolve(world, p, p, e, dmg, nx, ny, row.id);
                 if (e.alive && prm.slowPct) world.status.slow(e, prm.slowPct, prm.slowTime || 2);
             }
             // 风痕
@@ -781,7 +781,7 @@ export class SkillSystem implements System {
             if (!e.alive) continue;
             if (z.dps > 0) {
                 world.stats.hits++;
-                world.damage.resolve(world, p, p, e, p.atk * z.dps * ZONE_TICK, e.x - z.x, e.y - z.y);
+                world.damage.resolve(world, p, p, e, p.atk * z.dps * ZONE_TICK, e.x - z.x, e.y - z.y, z.skillId);
             }
             if (!e.alive) continue;
             if (z.slowPct > 0) world.status.slow(e, z.slowPct, z.slowTime || 1);
@@ -811,7 +811,7 @@ export class SkillSystem implements System {
             const e = hits[i];
             if (!e.alive) continue;
             world.stats.hits++;
-            world.damage.resolve(world, p, p, e, p.atk * z.dmg, e.x - z.x, e.y - z.y);
+            world.damage.resolve(world, p, p, e, p.atk * z.dmg, e.x - z.x, e.y - z.y, z.skillId);
             if (e.alive && z.stun > 0) world.status.stun(e, z.stun);
         }
         this.burst(world, z.skin, z.x, z.y, z.radius, 0.35);
@@ -824,7 +824,7 @@ export class SkillSystem implements System {
             const e = hits[i];
             if (!e.alive) continue;
             world.stats.hits++;
-            world.damage.resolve(world, p, p, e, p.atk * z.dmg, e.x - z.x, e.y - z.y);
+            world.damage.resolve(world, p, p, e, p.atk * z.dmg, e.x - z.x, e.y - z.y, z.skillId);
         }
         this.burst(world, z.skin, z.x, z.y, z.radius, 0.4);
         if (z.fieldTime > 0) {
@@ -898,7 +898,7 @@ export class SkillSystem implements System {
         }
         s.cd = s.interval;
         world.stats.hits++;
-        world.damage.resolve(world, p, p, t, p.atk * s.dmg, t.x - s.x, t.y - s.y);
+        world.damage.resolve(world, p, p, t, p.atk * s.dmg, t.x - s.x, t.y - s.y, s.skillId);
     }
 
     /** 鸦灵：朝目标冲刺，撞到就结算。返回 false = 该消失了。 */
@@ -929,7 +929,7 @@ export class SkillSystem implements System {
             const trait = world.cfg.get<PlayerRow>('player', p.refId).trait;
             const wetBonus = trait && trait.crowWetPct && world.tide.isWet(t)
                 ? 1 + trait.crowWetPct : 1;
-            world.damage.resolve(world, p, p, t, p.atk * s.dmg * wetBonus, dx, dy);
+            world.damage.resolve(world, p, p, t, p.atk * s.dmg * wetBonus, dx, dy, s.skillId);
             // 撞完就消失；觉醒「鸦潮」带 persist 时换目标继续冲
             if (s.persist <= 0) return false;
             s.targetId = 0;

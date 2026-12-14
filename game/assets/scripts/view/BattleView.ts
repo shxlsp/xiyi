@@ -69,6 +69,8 @@ export class BattleView {
     private fogDur = 0;
     /** 受击闪白：实体 id → 剩余闪白时间 */
     private flashT = new Map<number, number>();
+    /** 受击动画（第八包）：实体 id → {剩余/总时长、视觉击退方向、强度} */
+    private hitAnim = new Map<number, { t: number; dur: number; dx: number; dy: number; strength: number }>();
     /** 相机缩放（第三包 core.world.cameraZoom；第四包设置 cameraZoom 覆盖，Game 开局注入） */
     private zoom = 1;
     /** 震屏幅度倍率（第四包设置 shakeLevel 折算，0=关） */
@@ -272,7 +274,22 @@ export class BattleView {
             // 受击闪白（第三包打击反馈）：敌人与玩家都闪，时长进配置
             if (ev.amount > 0) this.flashT.set(ev.dstId, fb.flashSec);
             if (ev.dstKind === 'enemy') {
-                audio.play('hitEnemy');
+                // 第八包：按技能来源分类组合受击音效；暴击更响
+                audio.playHit(ev.source || '', ev.crit ? 1.5 : 1);
+                // 受击动画：方向取玩家→敌人，精英/潮主更强（查实体层级）
+                if (ev.amount > 0) {
+                    const tierMult = ev.dstTier === 'boss' ? fb.hitBossMult
+                        : (ev.dstTier === 'elite' ? fb.hitEliteMult : 1);
+                    const pl = world.player;
+                    let dx = pl ? ev.x - pl.x : 1;
+                    let dy = pl ? ev.y - pl.y : 0;
+                    const dl = Math.sqrt(dx * dx + dy * dy) || 1;
+                    dx /= dl; dy /= dl;
+                    this.hitAnim.set(ev.dstId, {
+                        t: fb.hitAnimSec, dur: fb.hitAnimSec, dx, dy,
+                        strength: tierMult * (ev.crit ? 1.4 : 1),
+                    });
+                }
                 this.fx.play(VIEW_SKINS.fxHit, ev.x, ev.y, 0.35);
                 const color = ev.crit ? FLOAT_COLORS.crit : (ev.back ? FLOAT_COLORS.back : (ev.exposed ? FLOAT_COLORS.exposed : FLOAT_COLORS.normal));
                 this.floats.show(String(ev.amount), ev.x, ev.y + 40, color, ev.crit ? 26 : 20);
@@ -419,6 +436,7 @@ export class BattleView {
         }
 
         const list = world.entities;
+        const fbCfg = world.cfg.get<CoreRow>('core', 'core').feedback;
         this.seen.clear();
         const cullX = halfW + 240;
         const cullY = halfH + 240;
@@ -438,7 +456,20 @@ export class BattleView {
                 v.node.setPosition(0, -99999, 0);
                 continue;
             }
-            v.setPosition(ix, iy);
+            // 第八包受击动画：视觉击退偏移（衰减），不改 domain 位置
+            const hit = this.hitAnim.get(e.id);
+            let hitK = 0;
+            if (hit) {
+                hit.t -= dt;
+                if (hit.t <= 0) this.hitAnim.delete(e.id);
+                else hitK = hit.t / hit.dur;
+            }
+            if (hit && hitK > 0) {
+                const knock = fbCfg.hitKnockPx * hit.strength * hitK;
+                v.setPosition(ix + hit.dx * knock, iy + hit.dy * knock);
+            } else {
+                v.setPosition(ix, iy);
+            }
             v.setFlip(e.flip);
             v.apply(e.action, e.actionTime);
             if (e.kind === 'enemy') v.setHp(e.hp / e.maxHp);
@@ -447,28 +478,37 @@ export class BattleView {
             }
             // 染色优先级：受击闪白 > 无敌闪烁 > 霜印 > 减速 > 层级可读性（潮孽暖橙 / 潮主淡红）
             const flash = this.flashT.get(e.id) || 0;
-            if (flash > 0) {
+            if (hit && hitK > 0) {
+                // 透明度闪烁（降到 hitAlpha 再恢复，两段闪）+ 暖白闪 + 挤压抖动
+                if (flash > 0) this.flashT.set(e.id, flash - dt);
+                const blink = Math.floor((1 - hitK) * 4) % 2 === 0 ? 1 : 0.55;
+                const alpha = Math.round(255 * (1 - (1 - fbCfg.hitAlpha) * hitK * blink));
+                v.setTint(new Color(255, 246, 220, alpha));
+                const sq = fbCfg.hitSquash * hit.strength * hitK;
+                v.setHitTransform(1 + sq, 1 - sq * 0.8,
+                    7 * hit.strength * hitK * Math.sin(hitK * 22));
+            } else if (flash > 0) {
                 this.flashT.set(e.id, flash - dt);
                 v.setTint(new Color(255, 246, 220, 255));
                 v.setPop(1.14);
             } else if (e.invulnT > 0) {
-                v.setPop(1);
+                v.setHitTransform(1, 1, 0);
                 const blink = Math.floor(world.time * 10) % 2 === 0;
                 v.setTint(blink ? new Color(255, 220, 120, 200) : new Color(255, 255, 255, 140));
             } else if (e.kind === 'enemy' && e.frostStacks > 0) {
-                v.setPop(1);
+                v.setHitTransform(1, 1, 0);
                 v.setTint(new Color(160, 215, 255, 255));
             } else if (e.kind === 'enemy' && e.slowPct > 0) {
-                v.setPop(1);
+                v.setHitTransform(1, 1, 0);
                 v.setTint(new Color(200, 235, 255, 255));
             } else if (e.kind === 'enemy' && e.tier === 'elite') {
-                v.setPop(1);
+                v.setHitTransform(1, 1, 0);
                 v.setTint(new Color(255, 214, 170, 255));
             } else if (e.kind === 'enemy' && e.tier === 'boss') {
-                v.setPop(1);
+                v.setHitTransform(1, 1, 0);
                 v.setTint(new Color(255, 190, 190, 255));
             } else {
-                v.setPop(1);
+                v.setHitTransform(1, 1, 0);
                 v.setTint(null);
             }
         }

@@ -500,10 +500,39 @@ export function validateTables (tables: Map<string, any[]>): void {
             throw new ConfigError('E_AUDIO_FIELD', 'core.audio.masterVolume 必须为 0~1');
         }
         const fcfg = cores[0].feedback || {};
-        const fbNums = ['flashSec', 'shakePlayerHurt', 'shakeBoss', 'hitstopSec', 'hitstopBossSec'];
+        const fbNums = ['flashSec', 'shakePlayerHurt', 'shakeBoss', 'hitstopSec', 'hitstopBossSec',
+            'hitAnimSec', 'hitAlpha', 'hitSquash', 'hitKnockPx', 'hitEliteMult', 'hitBossMult'];
         for (let i = 0; i < fbNums.length; i++) {
             if (typeof fcfg[fbNums[i]] !== 'number' || !Number.isFinite(fcfg[fbNums[i]]) || fcfg[fbNums[i]] < 0) {
                 throw new ConfigError('E_FEEDBACK_FIELD', `core.feedback.${fbNums[i]} 缺失或非法`);
+            }
+        }
+        // 第八包：受击音效配方与技能映射齐全，层参数合法
+        const recipes = acfg.hitRecipes || {};
+        const recipeCats = Object.keys(recipes);
+        if (!recipes.generic || recipeCats.length < 2) {
+            throw new ConfigError('E_HIT_RECIPE', 'core.audio.hitRecipes 须含 generic 与分类配方');
+        }
+        for (let i = 0; i < recipeCats.length; i++) {
+            const r = recipes[recipeCats[i]];
+            if (!r || typeof r.minInterval !== 'number' || r.minInterval < 0
+                || !Array.isArray(r.layers) || r.layers.length === 0) {
+                throw new ConfigError('E_HIT_RECIPE', `core.audio.hitRecipes.${recipeCats[i]} 非法`);
+            }
+            for (let j = 0; j < r.layers.length; j++) {
+                const l = r.layers[j];
+                if (!l || (l.kind !== 'noise' && l.kind !== 'tone')
+                    || typeof l.gain !== 'number' || l.gain <= 0 || l.gain > 1
+                    || typeof l.dur !== 'number' || l.dur <= 0) {
+                    throw new ConfigError('E_HIT_LAYER', `core.audio.hitRecipes.${recipeCats[i]}.layers[${j}] 非法`);
+                }
+            }
+        }
+        const hitMap = acfg.skillHitSound || {};
+        const hitSources = Object.keys(hitMap);
+        for (let i = 0; i < hitSources.length; i++) {
+            if (!recipes[hitMap[hitSources[i]]]) {
+                throw new ConfigError('E_HIT_MAP', `core.audio.skillHitSound.${hitSources[i]} 指向不存在的配方`);
             }
         }
         if (wcfg.cameraZoom < 0.5 || wcfg.cameraZoom > 3) {
