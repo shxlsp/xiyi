@@ -107,6 +107,10 @@
         0.5,
         0.5
       ]
+    },
+    "joystick": {
+      "radius": 115,
+      "deadzone": 8
     }
   }
 ]

@@ -919,7 +919,9 @@ export class Screens {
             const c = info.cards[i];
             const x = (i - (n - 1) / 2) * 224;
             const skin = c.kind === 'awake' ? CARD_SKIN_AWAKE : (CARD_SKIN[c.rarity] || CARD_SKIN.common);
-            const card = UiKit.icon(root, skin, x, 30, 1) || UiKit.box(root, 200, 280, x, 30, UI_COLORS.panel);
+            // 卡框贴图中心透明（只有边框），必须垫实色底板，否则透出战场
+            const card = UiKit.box(root, 200, 280, x, 30, UI_COLORS.panel, 252, 18);
+            UiKit.icon(card, skin, 0, 0, 1);
             if (c.icon) UiKit.iconFit(card, c.icon, 0, 74, 88, 88);
             UiKit.bold(UiKit.text(card, c.name, 0, 14, 20, 0xffffff));
             const tagColor = c.kind === 'awake' ? UI_COLORS.gold : (c.kind === 'new' ? UI_COLORS.accent : UI_COLORS.sub);

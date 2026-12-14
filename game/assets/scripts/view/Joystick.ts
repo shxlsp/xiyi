@@ -12,6 +12,8 @@ import { VIEW_SKINS } from './ViewAssets';
 export type StickChange = (x: number, y: number) => void;
 
 export class Joystick {
+    /** 死区（设计单位，配置 core.joystick.deadzone 注入） */
+    deadzone = 8;
     private enabled = true;
     readonly node: Node;
     private knob: Node;
@@ -51,10 +53,10 @@ export class Joystick {
         input.on(Input.EventType.TOUCH_CANCEL, this.onEnd, this);
     }
 
-    /** 屏幕坐标（px，左下原点）→ 父节点本地坐标。 */
-    private toLocal (loc: Vec2, out: Vec3): Vec3 {
+    /** 触摸 UI 坐标 → 父节点本地坐标（与滑杆同口径，不经相机，避免适配偏移）。 */
+    private toLocal (e: EventTouch, out: Vec3): Vec3 {
+        const loc = e.getUILocation();
         this.tmpWorld.set(loc.x, loc.y, 0);
-        this.camera.screenToWorld(this.tmpWorld, this.tmpWorld);
         return this.rootUt.convertToNodeSpaceAR(this.tmpWorld, out);
     }
 
@@ -76,7 +78,7 @@ export class Joystick {
         if (!this.enabled || this.active) return;
         this.active = true;
         this.touchId = e.getID();
-        const p = this.toLocal(e.getLocation(), this.tmpLocal);
+        const p = this.toLocal(e, this.tmpLocal);
         this.baseX = p.x;
         this.baseY = p.y;
         this.node.setPosition(this.baseX, this.baseY, 0);
@@ -86,15 +88,20 @@ export class Joystick {
 
     private onMove (e: EventTouch): void {
         if (!this.active || e.getID() !== this.touchId) return;
-        const p = this.toLocal(e.getLocation(), this.tmpLocal);
+        const p = this.toLocal(e, this.tmpLocal);
         let dx = p.x - this.baseX;
         let dy = p.y - this.baseY;
         const len = Math.sqrt(dx * dx + dy * dy);
         if (len > this.maxRadius) {
+            // 浮动跟随：拖出半径后底座追手指，任意位置起手都能持续转向
+            this.baseX = p.x - (dx / len) * this.maxRadius;
+            this.baseY = p.y - (dy / len) * this.maxRadius;
+            this.node.setPosition(this.baseX, this.baseY, 0);
             dx = (dx / len) * this.maxRadius;
             dy = (dy / len) * this.maxRadius;
         }
         this.knob.setPosition(dx, dy, 0);
+        if (len < this.deadzone) { this.onChange(0, 0); return; }
         this.onChange(dx / this.maxRadius, dy / this.maxRadius);
     }
 

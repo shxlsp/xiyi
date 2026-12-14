@@ -90,7 +90,7 @@ export class Game extends Component implements ScreenHost {
             Screen.apply(manifest.design.screen[0], manifest.design.screen[1]);
 
             this.cfg = await this.loadTables();
-            const core = this.cfg.get<{ logicHz: number; maxStepsPerFrame: number; audio: { masterVolume: number } }>('core', 'core');
+            const core = this.cfg.get<{ logicHz: number; maxStepsPerFrame: number; audio: { masterVolume: number }; joystick?: { radius: number; deadzone: number } }>('core', 'core');
             this.step = 1 / core.logicHz;
             this.maxSteps = core.maxStepsPerFrame;
             // 音效：主音量进配置；AudioContext 等首次交互再 unlock（自动播放策略）
@@ -113,12 +113,13 @@ export class Game extends Component implements ScreenHost {
 
             const camera = this.findCamera();
             if (!camera) throw new Error('场景里找不到 UI 相机');
-            this.stick = new Joystick(this.hudLayer, camera, 90, (x, y) => {
+            this.stick = new Joystick(this.hudLayer, camera, core.joystick ? core.joystick.radius : 115, (x, y) => {
                 const w = this.world;
                 if (!w) return;
                 w.input.moveX = x;
                 w.input.moveY = y;
             });
+            if (core.joystick) this.stick.deadzone = core.joystick.deadzone;
             this.stick.setEnabled(false);
 
             this.show('menu');
