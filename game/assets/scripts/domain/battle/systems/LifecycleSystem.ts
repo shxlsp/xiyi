@@ -31,6 +31,7 @@ export class LifecycleSystem implements System {
         world.sweep();
 
         // 配了潮主的层：层末刷潮主（BossSystem），击杀潮主才通关，不再按时间结束
-        if (!world.ended && !world.run.boss && world.time >= world.run.duration) world.end('timeout');
+        // 无尽模式（第四包）：无时长上限，只以玩家死亡结束
+        if (!world.ended && !world.endless && !world.run.boss && world.time >= world.run.duration) world.end('timeout');
     }
 }

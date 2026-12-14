@@ -7,9 +7,11 @@
 //   ④ 满足觉醒条件时，第 3 张 25% 概率替换为觉醒卡
 // 稀有度权重随层数变化：普通 58−3n / 稀有 27+2n / 史诗 12+n / 传说 3+0.5n（n = 已深入层数 −1）。
 //
-// 技能池口径：表里保留 pool = initial | gacha（GDD 06.9 的 10 + 16 划分），
-// 但「羽匣」抽奖尚未落地，本地版本**全部 26 个技能进池**——否则初始池缺
-// 潮汐律动 / 锐羽 / 广域 / 丰羽，17 组觉醒全部无法达成。抽奖落地后改为按存档已解锁技能过滤。
+// 技能池口径（第四包过滤接口）：pool = initial | gacha（GDD 06.9 的 10 + 16 划分）。
+// 传入已解锁技能 id 集合时（World options.unlockedSkillIds / setUnlocked），
+// initial 池恒可用，gacha 池只有已解锁的才进三选一（含稀有度保底池）；
+// 不传（null）时保持旧口径全部 26 个进池——无头模拟与抽奖未落地版本兼容。
+// 注意初始池缺潮汐律动 / 锐羽 / 广域 / 丰羽，未解锁时对应觉醒不可达，属预期。
 import type { SkillParams, SkillRarity, SkillRow } from '../../data/tables';
 import type { Entity } from './Entity';
 import type { World } from './World';
@@ -180,11 +182,41 @@ export class RunSkills {
     pickupPct = 0;
     coinPct = 0;
     wingMax = 0;
+    /** 翼能充能速率加成（被动「潮汐律动」等） */
+    wingChargePct = 0;
 
     private world: World;
 
+    /** 已解锁技能 id 集合；null = 不过滤（全进池，无头模拟兼容） */
+    private unlocked: Set<string> | null = null;
+
     constructor (world: World) {
         this.world = world;
+    }
+
+    /**
+     * 设置已解锁技能集合（第四包）：传数组或 Set 均可，内部复制一份；
+     * 传 null 恢复全进池。已拥有的技能不受影响（强化 / 觉醒照常出卡）。
+     */
+    setUnlocked (ids: string[] | Set<string> | null): void {
+        if (ids === null) {
+            this.unlocked = null;
+            return;
+        }
+        const set = new Set<string>();
+        if (Array.isArray(ids)) {
+            for (let i = 0; i < ids.length; i++) set.add(ids[i]);
+        } else {
+            ids.forEach((id) => { set.add(id); });
+        }
+        this.unlocked = set;
+    }
+
+    /** 该技能是否可进三选一新技能池：initial 恒可用，gacha 需已解锁（未设过滤时全可用）。 */
+    isAvailable (row: SkillRow): boolean {
+        if (this.unlocked === null) return true;
+        if (row.pool === 'initial') return true;
+        return this.unlocked.has(row.id);
     }
 
     // ───────── 查询 ─────────
@@ -253,8 +285,12 @@ export class RunSkills {
 
     // ───────── 卡牌生成 ─────────
 
-    /** 生成三选一卡牌（GDD 06.1 四条规则）。 */
-    offer (): SkillCard[] {
+    /**
+     * 生成三选一卡牌（GDD 06.1 四条规则）。
+     * minRarity 非空时保底至少一张达到该稀有度（潮孽 / 潮主掉落「稀有以上卡」，GDD 7.3）；
+     * 属性卡恒为 common，不算保底。池里没有可用高稀有卡时保持原卡组（全满级兜底）。
+     */
+    offer (minRarity?: SkillRarity | null): SkillCard[] {
         const w = this.world;
         const cards: SkillCard[] = [];
         const used: string[] = [];
@@ -263,7 +299,9 @@ export class RunSkills {
         const canP = this.passives.length < this.slots();
 
         if (up.length > 0) cards.push(this.upgradeCard(this.pickOne(up)));
-        if (canA || canP) cards.push(this.newCard(this.pickNew(used, canA, canP)));
+        // 槽未满且池里确有可用新技能才出新技能卡（过滤后初始池可能抽空，第四包）
+        const firstNew = (canA || canP) ? this.pickNew(used, canA, canP) : null;
+        if (firstNew) cards.push(this.newCard(firstNew));
         for (let i = 0; i < cards.length; i++) used.push(cards[i].id);
 
         // 第 3 张：25% 觉醒，否则完全随机
@@ -281,15 +319,54 @@ export class RunSkills {
             if (!st) break;
             cards.push(st);
         }
+
+        if (minRarity) this.guaranteeRarity(cards, minRarity, canA, canP);
         return cards;
+    }
+
+    /** 保底：卡组里没有达到 minRarity 的卡时，把最后一张非觉醒卡换成高稀有卡。 */
+    private guaranteeRarity (cards: SkillCard[], minRarity: SkillRarity, canA: boolean, canP: boolean): void {
+        const rank = (r: SkillRarity): number =>
+            r === 'legend' ? 3 : (r === 'epic' ? 2 : (r === 'rare' ? 1 : 0));
+        const need = rank(minRarity);
+        for (let i = 0; i < cards.length; i++) {
+            if (cards[i].kind !== 'stat' && rank(cards[i].rarity) >= need) return;
+        }
+        // 候选：未拥有的高稀有新技能 + 已拥有的高稀有可强化技能
+        const used: string[] = [];
+        for (let i = 0; i < cards.length; i++) used.push(cards[i].id);
+        const pool: SkillCard[] = [];
+        const rows = this.world.cfg.table<SkillRow>('skill');
+        for (let i = 0; i < rows.length; i++) {
+            const r = rows[i];
+            if (rank(r.rarity) < need) continue;
+            if (used.indexOf(r.id) >= 0) continue;
+            if (this.find(r.id)) continue;
+            if (!this.isAvailable(r)) continue;
+            if (r.kind === 'active' && !canA) continue;
+            if (r.kind === 'passive' && !canP) continue;
+            pool.push(this.newCard(r));
+        }
+        const up = this.upgradeable();
+        for (let i = 0; i < up.length; i++) {
+            if (rank(up[i].row.rarity) < need) continue;
+            if (used.indexOf(up[i].row.id) >= 0) continue;
+            pool.push(this.upgradeCard(up[i]));
+        }
+        if (pool.length === 0) return; // 无可用高稀有卡：保持原卡组
+        const card = this.pickOne(pool);
+        // 替换最后一张非觉醒卡；全是觉醒卡（不可能）则追加替换第 0 张
+        let idx = cards.length - 1;
+        while (idx > 0 && cards[idx].kind === 'awake') idx--;
+        cards[idx] = card;
     }
 
     private pickOne<T> (list: T[]): T {
         return list[Math.floor(this.world.rng.next() * list.length) % list.length];
     }
 
-    /** 按稀有度权重抽一个未拥有的技能 */
-    private pickNew (used: string[], canA: boolean, canP: boolean): SkillRow {
+    /** 按稀有度权重抽一个未拥有且已解锁可用的技能；池空返回 null（调用方用属性卡兜底） */
+    private pickNew (used: string[], canA: boolean, canP: boolean): SkillRow | null {
         const rows = this.world.cfg.table<SkillRow>('skill');
         const pool: SkillRow[] = [];
         const weights: number[] = [];
@@ -299,13 +376,14 @@ export class RunSkills {
             if (r.kind === 'active' && !canA) continue;
             if (r.kind === 'passive' && !canP) continue;
             if (this.find(r.id)) continue;
+            if (!this.isAvailable(r)) continue;
             if (used.indexOf(r.id) >= 0) continue;
             const wt = this.weight(r.rarity);
             pool.push(r);
             weights.push(wt);
             total += wt;
         }
-        if (pool.length === 0) return rows[0];
+        if (pool.length === 0) return null;
         let roll = this.world.rng.next() * total;
         for (let i = 0; i < pool.length; i++) {
             roll -= weights[i];
@@ -326,9 +404,19 @@ export class RunSkills {
             if (up.length > 0) return this.upgradeCard(this.pickOne(up));
         }
         if (kind === 'new') {
-            return this.newCard(this.pickNew(used, this.actives.length < this.slots(), this.passives.length < this.slots()));
+            const row = this.pickNew(used, this.actives.length < this.slots(), this.passives.length < this.slots());
+            if (row) return this.newCard(row);
         }
-        return this.pickStat(used) || this.newCard(this.pickNew(used, this.actives.length < this.slots(), this.passives.length < this.slots()));
+        const stat = this.pickStat(used);
+        if (stat) return stat;
+        const row = this.pickNew(used, this.actives.length < this.slots(), this.passives.length < this.slots());
+        if (row) return this.newCard(row);
+        // 属性卡与新技能都抽空（极端满配）：重复一张属性卡兜底，保证恒 3 张
+        const fallback = STAT_CARDS[0];
+        return {
+            kind: 'stat', id: 'stat:' + fallback.id, name: fallback.name,
+            rarity: 'common', icon: '', text: fallback.text, tag: '属性', stat: fallback,
+        };
     }
 
     private pickStat (used: string[]): SkillCard | null {
@@ -448,6 +536,7 @@ export class RunSkills {
         if (e.pickupPct) this.pickupPct += e.pickupPct * add;
         if (e.coinPct) this.coinPct += e.coinPct * add;
         if (e.wingMaxAdd) this.wingMax += e.wingMaxAdd * add;
+        if (e.wingChargePct) this.wingChargePct += e.wingChargePct * add;
         if (!p) return;
         if (e.maxHpAdd) {
             p.maxHp += e.maxHpAdd * add;
@@ -470,11 +559,11 @@ export class RunSkills {
         p.wingMax = this.wingMax;
     }
 
-    /** 刷新：还有免费次数才返回新卡组，否则 null。 */
-    refresh (): SkillCard[] | null {
+    /** 刷新：还有免费次数才返回新卡组，否则 null。保底稀有度随卡组保留。 */
+    refresh (minRarity?: SkillRarity | null): SkillCard[] | null {
         if (this.refreshesLeft <= 0) return null;
         this.refreshesLeft--;
-        return this.offer();
+        return this.offer(minRarity);
     }
 
     /** HUD 用：已拥有技能的紧凑列表 */

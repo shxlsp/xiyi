@@ -383,7 +383,7 @@
     "skin": "enemy_b:jinggujisi",
     "tier": "boss",
     "behavior": "chase",
-    "hp": 3700,
+    "hp": 4100,
     "atk": 16,
     "moveSpeed": 48,
     "radius": 46,
@@ -400,6 +400,17 @@
         "speed": 260,
         "warn": 0.5,
         "cd": 4,
+        "phase": 0
+      },
+      {
+        "id": "bonewall",
+        "kind": "boneWall",
+        "n": 3,
+        "len": 230,
+        "width": 38,
+        "life": 6,
+        "warn": 0.6,
+        "cd": 9,
         "phase": 0
       },
       {
@@ -456,7 +467,7 @@
     "skin": "enemy_b:wumushuimu",
     "tier": "boss",
     "behavior": "chase",
-    "hp": 8800,
+    "hp": 11500,
     "atk": 22,
     "moveSpeed": 50,
     "radius": 50,
@@ -508,6 +519,14 @@
         "cd": 11,
         "warn": 0.8,
         "phase": 2
+      },
+      {
+        "id": "summonFog",
+        "kind": "tideForce",
+        "warn": 3,
+        "dur": 20,
+        "cd": 30,
+        "phase": 1
       }
     ]
   },
@@ -653,6 +672,20 @@
         "phase": 1
       },
       {
+        "id": "fullcycle",
+        "kind": "cycle",
+        "dur": 12,
+        "interval": 2,
+        "warn": 0.8,
+        "cycleDmg": [
+          52,
+          56,
+          60
+        ],
+        "cd": 18,
+        "phase": 2
+      },
+      {
         "id": "curse",
         "kind": "curse",
         "cdrPct": 0.5,
@@ -662,14 +695,11 @@
         "phase": 2
       },
       {
-        "id": "rain",
-        "kind": "circleAt",
-        "count": 6,
-        "spread": 340,
-        "radius": 75,
-        "warn": 0.8,
-        "dmg": 52,
-        "cd": 3,
+        "id": "raiseTide",
+        "kind": "tideField",
+        "warn": 3,
+        "dur": 12,
+        "cd": 35,
         "phase": 2
       }
     ]

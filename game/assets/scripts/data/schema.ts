@@ -66,6 +66,17 @@ export const SCHEMAS: { [table: string]: TableSchema } = {
             separationRadius: NUM(0),
             separationWeight: NUM(0, 1),
             pickupFlySpeed: NUM(0),
+            contactDmgMult: NUM(0, 2),
+            tide: { type: 'object', required: true },
+            wing: { type: 'object', required: true },
+            world: { type: 'object', required: true },
+            heal: { type: 'object', required: true },
+            audio: { type: 'object', required: true },
+            feedback: { type: 'object', required: true },
+            rest: { type: 'object', required: true },
+            endless: { type: 'object', required: true },
+            obstacles: { type: 'object', required: true },
+            eliteCardMinRarity: { type: 'string', required: true, oneOf: RARITIES },
         },
     },
     player: {
@@ -93,6 +104,7 @@ export const SCHEMAS: { [table: string]: TableSchema } = {
             deathTime: NUM(0),
             pickupRange: NUM(0),
             magnetRange: NUM(0),
+            wingCells: NUM(1, 5),
             weapon: { type: 'object', required: true },
         },
         refs: [{ path: 'weapon.bulletId', table: 'bullet' }],
@@ -148,7 +160,7 @@ export const SCHEMAS: { [table: string]: TableSchema } = {
     drop: {
         fields: {
             id: { type: 'string', required: true },
-            kind: { type: 'string', required: true, oneOf: ['xp', 'heal', 'coin'] },
+            kind: { type: 'string', required: true, oneOf: ['xp', 'heal', 'coin', 'feather'] },
             skin: SKIN,
             radius: NUM(1),
             scale: NUM(0),
@@ -186,6 +198,9 @@ export const SCHEMAS: { [table: string]: TableSchema } = {
             unlock: { type: 'object', required: true },
             elites: { type: 'array' },
             boss: { type: 'string' },
+            tideCycle: { type: 'object', required: true },
+            basins: { type: 'array', required: true },
+            water: SKIN,
         },
         refs: [
             { path: 'enemies[].id', table: 'enemy' },
@@ -396,6 +411,160 @@ export function validateTables (tables: Map<string, any[]>): void {
                 }
                 if (m.kind === 'summon' && !m.enemy) {
                     throw new ConfigError('E_MOVE_FIELD', `enemy.${r.id} 招式 ${m.id} 是召唤，必须配 enemy`);
+                }
+                // 潮主强制改潮位（召雾 / 掀潮）：冷却不得低于 core.tide.forceCooldown（GDD 4.5.5）
+                if ((m.kind === 'tideForce' || m.kind === 'tideField') && !(m.dur > 0)) {
+                    throw new ConfigError('E_MOVE_FIELD', `enemy.${r.id} 招式 ${m.id} 是改潮位招式，必须配 dur`);
+                }
+                if (m.kind === 'boneWall' && (!(m.n > 0) || !(m.len > 0) || !(m.width > 0) || !(m.life > 0))) {
+                    throw new ConfigError('E_MOVE_FIELD', `enemy.${r.id} 招式 ${m.id} 是骨墙，必须配 n/len/width/life`);
+                }
+                if (m.kind === 'cycle' && (!(m.dur > 0) || !(m.interval > 0) || !Array.isArray(m.cycleDmg) || m.cycleDmg.length !== 3)) {
+                    throw new ConfigError('E_MOVE_FIELD', `enemy.${r.id} 招式 ${m.id} 是全屏循环，必须配 dur/interval/cycleDmg[3]`);
+                }
+            }
+        }
+    }
+
+    // 1.9) 业务约束：潮汐 / 翼能参数齐全且在设计边界内（GDD 4.5.5 修正幅度 ≤ ±30%）；
+    //      每层低洼几何合法；改潮位招式冷却 ≥ forceCooldown
+    const cores = tables.get('core');
+    let forceCd = 25;
+    if (cores && cores[0]) {
+        const tide = cores[0].tide || {};
+        const wing = cores[0].wing || {};
+        const tideNums = ['warnTime', 'transitionTime', 'playerSpeedLow', 'playerSpeedHighWet',
+            'enemySpeedLow', 'enemySpeedHighWet', 'enemyRegenHighWet', 'tideSkillDmgHigh',
+            'tideSkillRangeLow', 'tideSkillRangeHigh', 'thunderWetBonus', 'poolRangeHigh',
+            'surgeCdMultHigh', 'forceCooldown'];
+        for (let i = 0; i < tideNums.length; i++) {
+            if (typeof tide[tideNums[i]] !== 'number' || !Number.isFinite(tide[tideNums[i]])) {
+                throw new ConfigError('E_TIDE_FIELD', `core.tide.${tideNums[i]} 缺失或非数字`);
+            }
+        }
+        const mods = ['playerSpeedLow', 'playerSpeedHighWet', 'enemySpeedLow', 'enemySpeedHighWet',
+            'tideSkillDmgHigh', 'tideSkillRangeLow', 'tideSkillRangeHigh', 'thunderWetBonus'];
+        for (let i = 0; i < mods.length; i++) {
+            if (Math.abs(tide[mods[i]]) > 0.3) {
+                throw new ConfigError('E_TIDE_MOD', `core.tide.${mods[i]}=${tide[mods[i]]} 超出 ±30% 设计边界（GDD 4.5.5）`);
+            }
+        }
+        forceCd = tide.forceCooldown;
+        const wingNums = ['chargeNeed', 'idleRate', 'hitLock', 'cooldown', 'damageReduce',
+            'knockRadius', 'knockDmgMult', 'invulnTime', 'fullSpeedPct', 'hardMax'];
+        for (let i = 0; i < wingNums.length; i++) {
+            if (typeof wing[wingNums[i]] !== 'number' || !Number.isFinite(wing[wingNums[i]])) {
+                throw new ConfigError('E_WING_FIELD', `core.wing.${wingNums[i]} 缺失或非数字`);
+            }
+        }
+        if (!(wing.chargeNeed > 0) || wing.idleRate < 0 || wing.idleRate > 1
+            || wing.damageReduce < 0 || wing.damageReduce > 0.9 || wing.hardMax < 1 || wing.hardMax > 5) {
+            throw new ConfigError('E_WING_RANGE', 'core.wing 参数越界（chargeNeed>0 / idleRate 0~1 / damageReduce 0~0.9 / hardMax 1~5）');
+        }
+    }
+    // 1.10) 大世界 / 回血参数齐全（第二包）
+    if (cores && cores[0]) {
+        const wcfg = cores[0].world || {};
+        const worldNums = ['tileW', 'tileH', 'tilesX', 'tilesY', 'viewHalfW', 'viewHalfH',
+            'spawnMargin', 'recycleDist', 'cameraSmooth', 'cameraZoom'];
+        for (let i = 0; i < worldNums.length; i++) {
+            if (!(wcfg[worldNums[i]] > 0)) {
+                throw new ConfigError('E_WORLD_FIELD', `core.world.${worldNums[i]} 缺失或非正数`);
+            }
+        }
+        if (wcfg.tilesX % 2 === 0 || wcfg.tilesY % 2 === 0) {
+            throw new ConfigError('E_WORLD_TILES', 'core.world.tilesX/tilesY 必须为奇数（中心块 = 原战场）');
+        }
+        const hcfg = cores[0].heal || {};
+        const healNums = ['eliteKillPct', 'campfireCount', 'campfireRadius', 'campfireBudgetPct',
+            'campfireRatePct', 'campfireHighTideMult', 'wingFullRegenPct', 'featherDropChance', 'eliteFishChance',
+            'campfireCdSec'];
+        for (let i = 0; i < healNums.length; i++) {
+            if (typeof hcfg[healNums[i]] !== 'number' || !Number.isFinite(hcfg[healNums[i]]) || hcfg[healNums[i]] < 0) {
+                throw new ConfigError('E_HEAL_FIELD', `core.heal.${healNums[i]} 缺失或非法`);
+            }
+        }
+        // 1.11) 音效 / 打击反馈参数齐全（第三包）
+        const acfg = cores[0].audio || {};
+        if (typeof acfg.masterVolume !== 'number' || acfg.masterVolume < 0 || acfg.masterVolume > 1) {
+            throw new ConfigError('E_AUDIO_FIELD', 'core.audio.masterVolume 必须为 0~1');
+        }
+        const fcfg = cores[0].feedback || {};
+        const fbNums = ['flashSec', 'shakePlayerHurt', 'shakeBoss', 'hitstopSec', 'hitstopBossSec'];
+        for (let i = 0; i < fbNums.length; i++) {
+            if (typeof fcfg[fbNums[i]] !== 'number' || !Number.isFinite(fcfg[fbNums[i]]) || fcfg[fbNums[i]] < 0) {
+                throw new ConfigError('E_FEEDBACK_FIELD', `core.feedback.${fbNums[i]} 缺失或非法`);
+            }
+        }
+        if (wcfg.cameraZoom < 0.5 || wcfg.cameraZoom > 3) {
+            throw new ConfigError('E_WORLD_ZOOM', 'core.world.cameraZoom 必须在 0.5~3');
+        }
+        // 1.12) 休息三选一 / 无尽 / 障碍物参数齐全（第四包）
+        const rcfg = cores[0].rest || {};
+        const restNums = ['healPct', 'atkPct', 'coins'];
+        for (let i = 0; i < restNums.length; i++) {
+            if (typeof rcfg[restNums[i]] !== 'number' || !Number.isFinite(rcfg[restNums[i]]) || rcfg[restNums[i]] < 0) {
+                throw new ConfigError('E_REST_FIELD', `core.rest.${restNums[i]} 缺失或非法`);
+            }
+        }
+        const ecfg = cores[0].endless || {};
+        const endlessNums = ['waveSec', 'hpGrowthPerWave', 'dmgGrowthPerWave', 'batchAddPerWave',
+            'maxAliveAddPerWave', 'maxAliveCap', 'intervalMultPerWave', 'intervalMin',
+            'eliteEveryWaves', 'bossEveryWaves'];
+        for (let i = 0; i < endlessNums.length; i++) {
+            if (typeof ecfg[endlessNums[i]] !== 'number' || !Number.isFinite(ecfg[endlessNums[i]]) || ecfg[endlessNums[i]] < 0) {
+                throw new ConfigError('E_ENDLESS_FIELD', `core.endless.${endlessNums[i]} 缺失或非法`);
+            }
+        }
+        if (!(ecfg.waveSec > 0) || !(ecfg.intervalMultPerWave > 0) || ecfg.eliteEveryWaves < 1 || ecfg.bossEveryWaves < 1) {
+            throw new ConfigError('E_ENDLESS_RANGE', 'core.endless waveSec/intervalMultPerWave 须为正数，elite/bossEveryWaves 须 ≥1');
+        }
+        const ocfg = cores[0].obstacles || {};
+        const obstacleNums = ['count', 'radiusWreck', 'radiusCoral', 'minCenterDist',
+            'minCampfireDist', 'minGap', 'margin'];
+        for (let i = 0; i < obstacleNums.length; i++) {
+            if (typeof ocfg[obstacleNums[i]] !== 'number' || !Number.isFinite(ocfg[obstacleNums[i]]) || ocfg[obstacleNums[i]] < 0) {
+                throw new ConfigError('E_OBSTACLE_FIELD', `core.obstacles.${obstacleNums[i]} 缺失或非法`);
+            }
+        }
+        if (!Array.isArray(ocfg.wreckWeightByLayer) || ocfg.wreckWeightByLayer.length === 0) {
+            throw new ConfigError('E_OBSTACLE_WEIGHT', 'core.obstacles.wreckWeightByLayer 必须是非空数组');
+        }
+        for (let i = 0; i < ocfg.wreckWeightByLayer.length; i++) {
+            const wgt = ocfg.wreckWeightByLayer[i];
+            if (typeof wgt !== 'number' || wgt < 0 || wgt > 1) {
+                throw new ConfigError('E_OBSTACLE_WEIGHT', `core.obstacles.wreckWeightByLayer[${i}] 必须在 0~1`);
+            }
+        }
+    }
+    const runs = tables.get('run');
+    if (runs) {
+        for (let i = 0; i < runs.length; i++) {
+            const r = runs[i];
+            const cyc = r.tideCycle || {};
+            if (!(cyc.low > 0) || !(cyc.mid > 0) || !(cyc.high > 0)) {
+                throw new ConfigError('E_TIDE_CYCLE', `run.${r.id} 的 tideCycle 必须 low/mid/high 均为正数`);
+            }
+            if (!Array.isArray(r.basins) || r.basins.length === 0) {
+                throw new ConfigError('E_BASINS', `run.${r.id} 缺低洼地形 basins`);
+            }
+            for (let k = 0; k < r.basins.length; k++) {
+                const b = r.basins[k];
+                if (typeof b.cx !== 'number' || typeof b.cy !== 'number'
+                    || !(b.rx > 0) || !(b.ry > 0) || typeof b.rot !== 'number') {
+                    throw new ConfigError('E_BASINS', `run.${r.id} basins[${k}] 几何非法（cx/cy/rot 数字、rx/ry 正数）`);
+                }
+            }
+        }
+    }
+    if (enemies) {
+        for (let i = 0; i < enemies.length; i++) {
+            const moves = enemies[i].moves || [];
+            for (let k = 0; k < moves.length; k++) {
+                const m = moves[k];
+                if ((m.kind === 'tideForce' || m.kind === 'tideField') && m.cd < forceCd) {
+                    throw new ConfigError('E_TIDE_FORCE_CD',
+                        `enemy.${enemies[i].id} 招式 ${m.id} 冷却 ${m.cd} < ${forceCd}（GDD 4.5.5 强制改潮位冷却下限）`);
                 }
             }
         }

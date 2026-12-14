@@ -29,6 +29,28 @@ export const VIEW_SKINS = {
     joystickKnob: 'hud:joystick_knob',
     /** 结算面板按钮 */
     btnMain: 'uic:uic_btn_main_normal',
+    /** 潮位条（竖置）+ 潮位图标 */
+    hudTideGauge: 'hud:tide_gauge',
+    hudIconTide: 'hud:icon_tide',
+    /** 翼能格：空槽 / 满槽 / 图标 */
+    hudWingEmpty: 'hud:wing_cell_empty',
+    hudWingFull: 'hud:wing_cell_full',
+    hudIconWing: 'hud:icon_wing',
+    /** 预警贴图（红 = 危险 / 绿 = 安全 / 白 = 中立 / 条 = 长条预警） */
+    fxYujingHong: 'fx:yujing_hong',
+    fxYujingLv: 'fx:yujing_lv',
+    fxYujingBai: 'fx:yujing_bai',
+    fxYujingTiao: 'fx:yujing_tiao',
+    /** 沉潮【引潮】漩涡 */
+    fxVortex: 'fx:xuanwo',
+    /** 礁石（通用障碍物） */
+    propRock: 'prop:jiaoshi',
+    /** 篝火休息点（燃烧 / 熄灭） */
+    propCampfire: 'prop:gouhuo',
+    propCampfireOut: 'prop:gouhuo_xi',
+    /** 骨墙段（A / B 交替拼接） */
+    propBoneWall: 'prop:guqiang',
+    propBoneWallB: 'prop:guqiang_b',
 };
 
 /** 表现层用到的全部资源键（启动时一次性加载）。 */

@@ -1,0 +1,22 @@
+{
+  "id": "gouhuo",
+  "tier": "prop",
+  "label": "篝火",
+  "stage": "trial",
+  "size": [
+    96,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "file": "prop_gouhuo.png",
+  "source": {
+    "method": "ai+manual",
+    "model": "muse-image",
+    "draft": "art-draft/gouhuo.png",
+    "date": "2026-12-11",
+    "note": "Muse image gen + cutout 管线抠图缩放；休息点正式资产，替代礁石染色占位"
+  }
+}

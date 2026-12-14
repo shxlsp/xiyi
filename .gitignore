@@ -27,3 +27,6 @@ game/verify-*.png
 # ===== 美术原始层（体积太大，单独备份，不进 git）=====
 art-draft/
 art-draft.zip
+
+# ===== headless 编译缓存（npm run headless:build 生成）=====
+.tmp/

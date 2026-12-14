@@ -23,15 +23,17 @@ export class PlayerSystem implements System {
             len = 1;
         }
 
-        // 移速读实体（角色基础 × 天赋百分比），不再读表
-        p.vx = mx * p.moveSpeed;
-        p.vy = my * p.moveSpeed;
+        // 移速读实体（角色基础 × 天赋百分比）× 潮位修正 × 翼能满格增益
+        const speed = p.moveSpeed * world.tide.playerSpeedMult(p) * world.wing.speedMult(world);
+        p.vx = mx * speed;
+        p.vy = my * speed;
         p.x += p.vx * dt;
         p.y += p.vy * dt;
 
         const a = world.arena;
         p.x = clamp(p.x, a.minX + p.radius, a.maxX - p.radius);
         p.y = clamp(p.y, a.minY + p.radius, a.maxY - p.radius);
+        world.collideWalls(p);
 
         if (len > 0.01) {
             p.facingX = mx / len;
@@ -50,6 +52,10 @@ export class PlayerSystem implements System {
             if (trait.lowHpArmor) {
                 const low = p.hp < p.maxHp * trait.lowHpArmor.below;
                 p.armor = p.baseArmor + (low ? trait.lowHpArmor.add : 0);
+            }
+            // 【吞噬】涨潮每秒回血（GDD 4.5.4）
+            if (trait.regenHighTidePct && world.tide.state === 'high' && p.hp < p.maxHp) {
+                world.healPlayer(p.maxHp * trait.regenHighTidePct * dt, 'trait', true);
             }
             if (trait.shield) {
                 p.shieldTimer -= dt;

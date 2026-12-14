@@ -8,6 +8,7 @@ import {
     _decorator, Camera, Component, JsonAsset, Layers, Node, UITransform, director, resources, sys,
 } from 'cc';
 import { Res } from './core/Res';
+import { audio } from './core/AudioService';
 import { Ui } from './core/Ui';
 import { Log } from './core/Log';
 import { timeService } from './core/Time';
@@ -16,7 +17,7 @@ import { ConfigError } from './data/ConfigError';
 import { BulletRow, DropRow, EnemyRow, PlayerRow, RunRow, SkillRow } from './data/tables';
 import { World } from './domain/battle/World';
 import { SKIP_COINS } from './domain/battle/Skills';
-import { KV, memoryStore } from './meta/Save';
+import { KV, memoryStore, SHAKE_SCALE } from './meta/Save';
 import { Meta } from './meta/Meta';
 import { BattleView } from './view/BattleView';
 import { HudView } from './view/HudView';
@@ -60,13 +61,23 @@ export class Game extends Component implements ScreenHost {
     private battleLayer: Node | null = null;
     private hudLayer: Node | null = null;
     private overlayLayer: Node | null = null;
+    /** 局外 tab 容器（第四包）：跨战斗保留，面板缓存不丢；战斗时隐藏 */
+    private shell: Node | null = null;
+    /** 浮层（暂停 / 三选一 / 结算），与 shell 分开管理 */
     private screen: Node | null = null;
     private screenName = 'boot';
+    /** 最近一次局外界面（resize 重建 shell 时回到同一页） */
+    private lastShowName: ScreenName = 'home';
+    private lastShowArg: any = undefined;
+    /** resize 防抖计时（秒）：窗口尺寸稳定 0.15s 后才重应用适配并重建布局 */
+    private resizeWait = -1;
     private state: GameState = 'boot';
     private paused = false;
     private toastNode: Node | null = null;
 
     private acc = 0;
+    /** 命中停顿剩余（秒，第三包表现层时间缩放，不动 domain 步长） */
+    private hitstopT = 0;
     private step = 1 / 30;
     private maxSteps = 5;
     private runs = 0;
@@ -79,14 +90,20 @@ export class Game extends Component implements ScreenHost {
             Screen.apply(manifest.design.screen[0], manifest.design.screen[1]);
 
             this.cfg = await this.loadTables();
-            const core = this.cfg.get<{ logicHz: number; maxStepsPerFrame: number }>('core', 'core');
+            const core = this.cfg.get<{ logicHz: number; maxStepsPerFrame: number; audio: { masterVolume: number } }>('core', 'core');
             this.step = 1 / core.logicHz;
             this.maxSteps = core.maxStepsPerFrame;
+            // 音效：主音量进配置；AudioContext 等首次交互再 unlock（自动播放策略）
+            audio.init(core.audio ? core.audio.masterVolume : 0.8);
+            this.node.on(Node.EventType.TOUCH_START, () => audio.unlock());
 
             await this.loadArt();
 
             this.meta = new Meta(this.cfg, localStore());
             this.meta.rollDaily(timeService.today());
+            // 设置（第四包）：存档里的音效/BGM 开关音量覆盖配置主音量，启动即应用
+            audio.applyAudioSettings(this.meta.data.settings);
+            audio.setBgmIntensity(0.25);
 
             this.battleLayer = this.makeLayer('battleLayer');
             this.hudLayer = this.makeLayer('hudLayer');
@@ -147,7 +164,15 @@ export class Game extends Component implements ScreenHost {
         add(cfg.table<BulletRow>('bullet'));
         add(cfg.table<DropRow>('drop'));
         const runs = cfg.table<RunRow>('run');
-        for (let i = 0; i < runs.length; i++) skins.push(runs[i].bg);
+        for (let i = 0; i < runs.length; i++) {
+            skins.push(runs[i].bg);
+            // 潮汐水面：低洼遮罩（mask 与底图同 id）+ 水面贴图
+            skins.push('mask:' + runs[i].bg.split(':')[1]);
+            skins.push(runs[i].water);
+        }
+        // 大世界装饰（deco 全层，散布用；总量 <1MB 启动期一次加载）
+        const deco = Res.tier('deco');
+        for (let i = 0; i < deco.length; i++) skins.push('deco:' + deco[i].id);
         // 技能：卡片图标 + 特效帧 + 觉醒图标
         const skills = cfg.table<SkillRow>('skill');
         for (let i = 0; i < skills.length; i++) {
@@ -194,30 +219,43 @@ export class Game extends Component implements ScreenHost {
 
     // ───────── 界面流转（ScreenHost） ─────────
 
-    /** 切到某个局外界面（主菜单 / 角色 / 关卡 / 商城）。战斗会被销毁。 */
+    /**
+     * 切到某个局外界面（底部 tab / 选层子页）。战斗会被销毁。
+     * tab 容器 shell 跨战斗保留：切 tab 只显隐缓存面板，带 arg 才重建目标面板。
+     */
     show (name: ScreenName, arg?: any): void {
         const cfg = this.cfg;
         const meta = this.meta;
         const layer = this.overlayLayer;
         if (!cfg || !meta || !layer) return;
+        this.lastShowName = name;
+        this.lastShowArg = arg;
         this.clearScreen();
         this.destroyBattle();
         this.state = 'menu';
         this.paused = false;
         this.hud?.setVisible(false);
         this.stick?.setEnabled(false);
-        this.screen = Screens.build(layer, this, name, arg);
-        this.screenName = name;
+        audio.setBgmIntensity(0.25);
+        if (!this.shell || !this.shell.isValid) {
+            this.shell = Screens.build(layer, this, name, arg);
+        } else {
+            this.shell.active = true;
+            Screens.showPanel(this.shell, this, name, arg);
+        }
+        this.screenName = name === 'menu' ? 'home' : name;
     }
 
     /** 开一局。seed 只在调试时传（复现用）。 */
-    startBattle (charId: string, layerId: string, seed?: number): void {
+    startBattle (charId: string, layerId: string, seed?: number, endless = false): void {
         const cfg = this.cfg;
         const meta = this.meta;
         const layer = this.battleLayer;
         if (!this.ready || !cfg || !meta || !layer) return;
         this.clearScreen();
         this.destroyBattle();
+        if (this.shell) this.shell.active = false;
+        audio.setBgmIntensity(1);
 
         this.runs++;
         this.state = 'battle';
@@ -225,14 +263,28 @@ export class Game extends Component implements ScreenHost {
         this.screenName = 'battle';
         // 种子：日期 + 局数（GDD 8.4）；调试时可传固定种子复现
         const s = seed !== undefined ? seed : ((timeService.now() ^ (this.runs * 0x9e3779b1)) | 0);
-        const world = new World(cfg, s, layerId, charId, meta.runMods());
+        const world = new World(cfg, s, layerId, charId, meta.runMods(), {
+            unlockedSkillIds: meta.availableSkillIds(),
+            cameraZoom: meta.data.settings.cameraZoom,
+            endless,
+        });
         this.world = world;
-        this.view = new BattleView(layer, world);
+        // 设置覆盖（第四包）：视角缩放 / 震屏强度在开局时注入 view
+        const settings = meta.data.settings;
+        this.view = new BattleView(layer, world, {
+            cameraZoom: settings.cameraZoom,
+            shakeScale: SHAKE_SCALE[settings.shakeLevel] ?? 1,
+        });
+        this.view.onHitstop = (sec: number) => {
+            if (sec > this.hitstopT) this.hitstopT = sec;
+        };
+        this.hitstopT = 0;
         this.acc = 0;
         this.hud?.reset();
         this.hud?.setVisible(true);
         this.stick?.setEnabled(true);
         world.events.on('RunEnded', (ev) => this.onRunEnded(ev.result));
+        world.events.on('EndlessWave', (ev) => this.toast(`无尽模式 · 第 ${ev.wave} 波`));
         Log.i('Game', `开局：${charId} @ ${layerId}，种子 ${s}`);
     }
 
@@ -250,6 +302,7 @@ export class Game extends Component implements ScreenHost {
         const world = this.world;
         const meta = this.meta;
         if (world && meta && !world.ended) {
+            meta.recordAnalytics(Object.assign({ ts: timeService.now() }, world.analytics()));
             meta.settle(world.run, {
                 kills: world.stats.kills,
                 cleared: false,
@@ -258,14 +311,14 @@ export class Game extends Component implements ScreenHost {
                 bonusCoinPct: world.skills.coinPct,
             });
         }
-        this.show('menu');
+        this.show('home', { refreshAll: true });
     }
 
     private pause (): void {
         const layer = this.overlayLayer;
         if (this.state !== 'battle' || this.paused || !layer) return;
         // 三选一挂起时世界本来就停着，不再叠暂停面板
-        if (this.world && this.world.pendingChoice) return;
+        if (this.world && (this.world.pendingChoice || this.world.pendingRestChoice)) return;
         this.paused = true;
         this.stick?.setEnabled(false);
         this.screen = Screens.pause(layer, this);
@@ -280,6 +333,7 @@ export class Game extends Component implements ScreenHost {
         if (!world || !cfg || !meta || !layer) return;
 
         const run = world.run;
+        meta.recordAnalytics(Object.assign({ ts: timeService.now() }, world.analytics()));
         const settle = meta.settle(run, {
             kills: world.stats.kills,
             cleared: result === 'timeout',
@@ -287,6 +341,12 @@ export class Game extends Component implements ScreenHost {
             bonusCoins: world.coins,
             bonusCoinPct: world.skills.coinPct,
         });
+        let endlessInfo: any = null;
+        if (world.endless) {
+            const rec = world.endlessRecord();
+            const isBest = meta.recordEndless(rec);
+            endlessInfo = { wave: rec.wave, timeSec: rec.timeSec, kills: rec.kills, isBest, best: meta.data.endlessBest };
+        }
         const runs = cfg.table<RunRow>('run');
         let nextLayerId: string | null = null;
         for (let i = 0; i < runs.length; i++) {
@@ -295,6 +355,7 @@ export class Game extends Component implements ScreenHost {
 
         this.state = 'result';
         this.screenName = 'result';
+        audio.setBgmIntensity(0.25);
         this.hud?.setVisible(false);
         this.stick?.setEnabled(false);
         this.screen = Screens.result(layer, this, {
@@ -306,6 +367,7 @@ export class Game extends Component implements ScreenHost {
             time: world.time,
             settle,
             nextLayerId,
+            endless: endlessInfo,
         });
     }
 
@@ -345,15 +407,54 @@ export class Game extends Component implements ScreenHost {
         this.world = null;
     }
 
+    // ───────── 窗口适配（第五包） ─────────
+
+    /**
+     * 窗口尺寸变化（拖拽/旋转/全屏）→ 防抖后重选适配策略并重建布局：
+     * 局外重建 shell（tab 栏重新贴底），局内 HUD 重新贴边。
+     * 旧版从不处理 resize，是「界面停在屏幕中间」的另一半根因。
+     */
+    private checkResize (dt: number): void {
+        if (Screen.frameChanged()) this.resizeWait = 0.15;
+        if (this.resizeWait < 0) return;
+        this.resizeWait -= dt;
+        if (this.resizeWait >= 0 || Screen.frameChanged()) return;
+        this.resizeWait = -1;
+        Screen.applyPolicy();
+        const vis = Screen.visible();
+        const layers = [this.battleLayer, this.hudLayer, this.overlayLayer];
+        for (let i = 0; i < layers.length; i++) {
+            const ut = layers[i] ? layers[i]!.getComponent(UITransform) : null;
+            if (ut) ut.setContentSize(vis.w, vis.h);
+        }
+        if (this.state === 'menu') {
+            if (this.shell) {
+                this.shell.destroy();
+                this.shell = null;
+            }
+            this.show(this.lastShowName, this.lastShowArg);
+        } else if (this.hud) {
+            this.hud.layout();
+        }
+        Log.i('Game', `窗口适配重建：可见 ${Math.round(vis.w)}×${Math.round(vis.h)}`);
+    }
+
     // ───────── 每帧 ─────────
 
     update (dt: number): void {
+        if (this.ready) this.checkResize(dt);
         if (!this.ready || this.state !== 'battle' || this.paused) return;
         const world = this.world;
         if (!world || !this.view || !this.hud) return;
 
+        // 命中停顿：表现层时间缩放，逻辑步长不变、只是这几帧不喂 acc
+        let effDt = dt;
+        if (this.hitstopT > 0) {
+            this.hitstopT -= dt;
+            effDt = dt * 0.08;
+        }
         // dt 上限是防卡顿的结构性保护（切后台回来不要一次补几百步）
-        this.acc += dt > 0.1 ? 0.1 : dt;
+        this.acc += effDt > 0.1 ? 0.1 : effDt;
         let n = 0;
         while (this.acc >= this.step && n < this.maxSteps) {
             world.step(this.step);
@@ -367,6 +468,8 @@ export class Game extends Component implements ScreenHost {
 
         // 升级三选一：领域层挂起卡组时把面板摆出来
         if (world.pendingChoice && !this.screen) this.showLevelUp();
+        // 休息房三选一（第四包）：进篝火触发，弹面板期间暂停世界
+        else if (world.pendingRestChoice && !this.screen) this.showRestChoice();
     }
 
     // ───────── 局内：升级三选一 ─────────
@@ -378,12 +481,16 @@ export class Game extends Component implements ScreenHost {
         this.clearScreen();
         this.stick?.setEnabled(false);
         this.screenName = 'levelup';
+        // 三选一出现音：含稀有以上卡（保底/自然出）用更亮的 cardRare
+        const hasRare = world.pendingChoice.some((c: any) => c.kind !== 'stat' && c.rarity && c.rarity !== 'common');
+        audio.play(hasRare ? 'cardRare' : 'cardOffer');
         this.screen = Screens.levelUp(layer, {
             level: world.stats.level,
             cards: world.pendingChoice,
             refreshesLeft: world.skills.refreshesLeft,
             skipCoins: SKIP_COINS,
             onChoose: (i: number) => {
+                audio.play('cardChoose');
                 world.choose(i);
                 this.closeLevelUp();
             },
@@ -393,6 +500,24 @@ export class Game extends Component implements ScreenHost {
             },
             onSkip: () => {
                 world.skip();
+                this.closeLevelUp();
+            },
+        });
+    }
+
+    private showRestChoice (): void {
+        const world = this.world;
+        const layer = this.overlayLayer;
+        if (!world || !layer || !world.pendingRestChoice) return;
+        this.clearScreen();
+        this.stick?.setEnabled(false);
+        this.screenName = 'rest';
+        audio.play('cardOffer');
+        this.screen = Screens.restChoice(layer, {
+            options: world.pendingRestChoice.options,
+            onChoose: (i: number) => {
+                audio.play('cardChoose');
+                world.chooseRest(i);
                 this.closeLevelUp();
             },
         });
@@ -449,6 +574,13 @@ export class Game extends Component implements ScreenHost {
             achievements: m.data.achievements.slice(),
             totalKills: m.data.totalKills,
             runs: m.data.runs,
+            tickets: m.data.tickets,
+            pages: m.data.pages,
+            sand: m.data.sand,
+            unlockedSkills: m.unlockedSkills(),
+            gachaPity: m.data.gachaPity,
+            gachaTotal: m.data.gachaTotal,
+            settings: Object.assign({}, m.data.settings),
         };
     }
 

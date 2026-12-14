@@ -40,10 +40,18 @@ export class WeaponSystem implements System {
         }
         if (!w.bulletId) return;
 
+        const trait = world.cfg.get<PlayerRow>('player', p.refId).trait;
+        // 溯光【顺风】：羽镖概率连发 2 支（第二支小角度偏移）
+        let count = w.count;
+        if (trait && trait.doubleShotChance && world.rng.chance(trait.doubleShotChance)) count += 1;
         const step = w.spreadDeg * Math.PI / 180;
-        for (let i = 0; i < w.count; i++) {
-            const offset = w.count > 1 ? (i - (w.count - 1) / 2) * step : 0;
-            world.spawnBullet(w.bulletId, p, base + offset, w.damageMult, w);
+        for (let i = 0; i < count; i++) {
+            const offset = count > 1 ? (i - (count - 1) / 2) * (step > 0 ? step : 0.12) : 0;
+            const b = world.spawnBullet(w.bulletId, p, base + offset, w.damageMult, w);
+            // 鹭喙羽镖概率穿透 1 个目标；霜羽挂霜印；骨羽弹命中掉残羽
+            if (trait && trait.pierceChance && world.rng.chance(trait.pierceChance)) b.pierce += 1;
+            if (trait && trait.frost) b.frostMark = true;
+            if (trait && trait.featherDropChance) b.featherChance = trait.featherDropChance;
         }
     }
 

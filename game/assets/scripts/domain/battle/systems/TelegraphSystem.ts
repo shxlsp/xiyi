@@ -150,7 +150,7 @@ export class TelegraphSystem implements System {
                     if (p && p.alive) {
                         const inShape = inside(tg, p.x, p.y, p.radius);
                         if (tg.safe ? !inShape : inShape) {
-                            world.damage.resolve(world, null, tg.owner, p, tg.zoneDps * ZONE_TICK);
+                            world.damage.resolve(world, null, tg.owner, p, tg.zoneDps * ZONE_TICK, undefined, undefined, 'zone');
                         }
                     }
                 }
@@ -169,13 +169,13 @@ export class TelegraphSystem implements System {
             tg.life = tg.zoneLife;
             tg.tickAcc = 0;
             if (tg.dmg > 0 && p && p.alive && inside(tg, p.x, p.y, p.radius)) {
-                world.damage.resolve(world, null, tg.owner, p, tg.dmg);
+                world.damage.resolve(world, null, tg.owner, p, tg.dmg, undefined, undefined, 'telegraph');
             }
             world.events.emit('TelegraphFired', { id: tg.id, shape: tg.shape, x: tg.x, y: tg.y, zone: true });
             return;
         }
         if (tg.dmg > 0 && p && p.alive && inside(tg, p.x, p.y, p.radius)) {
-            world.damage.resolve(world, null, tg.owner, p, tg.dmg);
+            world.damage.resolve(world, null, tg.owner, p, tg.dmg, undefined, undefined, 'telegraph');
         }
         if (tg.dash) {
             const o = tg.owner;

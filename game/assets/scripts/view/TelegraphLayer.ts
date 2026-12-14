@@ -5,9 +5,11 @@
 //   · 底色半透明填充 + 亮边，提示「这里会掉血」
 //   · 内部一圈从 0 长到满的进度（走满即结算），玩家能读出「还有多久」
 //   · 持续区域（毒雾 / 安全区）不画进度圈，改成脉动描边
-import { Color, Graphics, Node } from 'cc';
+import { Color, Graphics, Node, Sprite } from 'cc';
+import { Res } from '../core/Res';
 import type { Telegraph } from '../domain/battle/systems/TelegraphSystem';
 import type { World } from '../domain/battle/World';
+import { VIEW_SKINS } from './ViewAssets';
 
 const COLORS = {
     red: [255, 74, 74],
@@ -15,10 +17,20 @@ const COLORS = {
     white: [235, 245, 255],
 };
 
+const YUJING: { [color: string]: string } = {
+    red: VIEW_SKINS.fxYujingHong,
+    green: VIEW_SKINS.fxYujingLv,
+    white: VIEW_SKINS.fxYujingBai,
+};
+
 export class TelegraphLayer {
     readonly node: Node;
     private g: Graphics;
     private t = 0;
+    /** 圆形预警贴图池（fx:yujing_* 128px 8 帧，缩放贴合半径；回收移屏幕外） */
+    private circlePool: { node: Node; sp: Sprite }[] = [];
+    /** 长条预警贴图池（fx:yujing_tiao 192px 8 帧，拉伸贴合长宽并旋转） */
+    private barPool: { node: Node; sp: Sprite }[] = [];
 
     constructor (parent: Node) {
         this.node = new Node('telegraphs');
@@ -33,7 +45,72 @@ export class TelegraphLayer {
         const g = this.g;
         g.clear();
         const list = world.telegraphs;
-        for (let i = 0; i < list.length; i++) this.draw(g, list[i]);
+        let circles = 0;
+        let bars = 0;
+        for (let i = 0; i < list.length; i++) {
+            if (list[i].shape === 'circle') this.drawCircleSprite(list[i], circles++);
+            else if (list[i].shape === 'bar') this.drawBarSprite(list[i], bars++);
+            this.draw(g, list[i]);
+        }
+        for (let i = circles; i < this.circlePool.length; i++) {
+            this.circlePool[i].node.setPosition(0, -99999, 0);
+        }
+        for (let i = bars; i < this.barPool.length; i++) {
+            this.barPool[i].node.setPosition(0, -99999, 0);
+        }
+    }
+
+    /** 圆形预警换正式贴图：按颜色选帧组，12fps 切帧，缩放至直径，进度决定不透明度。 */
+    private drawCircleSprite (tg: Telegraph, idx: number): void {
+        let item = this.circlePool[idx];
+        if (!item) {
+            const asset = Res.assetBySkin(YUJING[tg.color]);
+            const name = asset ? Res.firstFrameName(asset) : null;
+            if (!name) return;
+            const node = Res.sprite(name, this.node, 0, -99999, 1);
+            if (!node) return;
+            item = { node, sp: node.getComponent(Sprite) as Sprite };
+            this.circlePool[idx] = item;
+        }
+        const asset = Res.assetBySkin(YUJING[tg.color]);
+        if (asset && asset.frames.length > 0) {
+            const fi = Math.floor(this.t * 12) % asset.frames.length;
+            const sf = Res.frame(asset.frames[fi].name);
+            if (sf) item.sp.spriteFrame = sf;
+        }
+        const p = tg.warn > 0 ? Math.min(1, tg.t / tg.warn) : 1;
+        const alpha = tg.fired ? 200 : Math.round(120 + 135 * p);
+        item.sp.color = new Color(255, 255, 255, alpha);
+        item.node.setPosition(tg.x, tg.y, 0);
+        const s = (tg.r * 2) / 128;
+        item.node.setScale(s, s, 1);
+    }
+
+    /** 长条预警换正式贴图（yujing_tiao）：中心对齐长条中点，拉伸 + 旋转，颜色按预警色染色。 */
+    private drawBarSprite (tg: Telegraph, idx: number): void {
+        let item = this.barPool[idx];
+        if (!item) {
+            const asset = Res.assetBySkin(VIEW_SKINS.fxYujingTiao);
+            const name = asset ? Res.firstFrameName(asset) : null;
+            if (!name) return;
+            const node = Res.sprite(name, this.node, 0, -99999, 1);
+            if (!node) return;
+            item = { node, sp: node.getComponent(Sprite) as Sprite };
+            this.barPool[idx] = item;
+        }
+        const asset = Res.assetBySkin(VIEW_SKINS.fxYujingTiao);
+        if (asset && asset.frames.length > 0) {
+            const fi = Math.floor(this.t * 12) % asset.frames.length;
+            const sf = Res.frame(asset.frames[fi].name);
+            if (sf) item.sp.spriteFrame = sf;
+        }
+        const c = COLORS[tg.color];
+        const p = tg.warn > 0 ? Math.min(1, tg.t / tg.warn) : 1;
+        const alpha = tg.fired ? 200 : Math.round(110 + 145 * p);
+        item.sp.color = new Color(c[0], c[1], c[2], alpha);
+        item.node.setPosition(tg.x + Math.cos(tg.ang) * tg.len / 2, tg.y + Math.sin(tg.ang) * tg.len / 2, 0);
+        item.node.angle = tg.ang * 180 / Math.PI;
+        item.node.setScale(tg.len / 192, tg.width / 192, 1);
     }
 
     private draw (g: Graphics, tg: Telegraph): void {
@@ -45,11 +122,9 @@ export class TelegraphLayer {
         const lineA = fired ? Math.round(230 * pulse) : 235;
 
         if (tg.shape === 'circle') {
-            g.fillColor = new Color(c[0], c[1], c[2], fillA);
-            g.circle(tg.x, tg.y, tg.r);
-            g.fill();
+            // 底色与描边由 yujing 贴图承担，这里只补进度内圈
             g.strokeColor = new Color(c[0], c[1], c[2], lineA);
-            g.lineWidth = 4;
+            g.lineWidth = 3;
             g.circle(tg.x, tg.y, tg.r);
             g.stroke();
             if (!fired) {

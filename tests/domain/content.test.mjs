@@ -144,9 +144,12 @@ test('关卡：5 层，层系数逐层递增（生命 / 伤害为原型期标定
   const { cfg } = world();
   const rows = cfg.table('run');
   assert.equal(rows.length, 5);
-  // 生命 / 伤害：技能与装备未接入，按当前角色强度标定（GDD 7.1 原值 1.00/2.15/3.80/6.30/10.00 与 1.00/1.80/2.80/4.00/5.60）
-  assert.deepEqual(rows.map((r) => r.hpMult), [1.0, 2.0, 2.9, 4.0, 5.3]);
-  assert.deepEqual(rows.map((r) => r.dmgMult), [1.0, 1.2, 1.4, 1.6, 1.8]);
+  // 生命 / 伤害：2026-12-11 第二包标定（大世界+4 特质+回血三来源+受击无敌窗口统一后
+  // bot 矩阵 runs=20，通关率 66/47/51/34/31%）。深层 hpMult 大幅高于 GDD 7.1 原值
+  // （1.00/2.15/3.80/6.30/10.00 与 1.00/1.80/2.80/4.00/5.60），因无头模拟深层预发
+  // 技能卡使玩家 DPS 远超 GDD 假设的成长曲线；真机无预发时需重新标定，见第二包验收文档。
+  assert.deepEqual(rows.map((r) => r.hpMult), [0.8, 1.35, 8.6, 8.8, 14.0]);
+  assert.deepEqual(rows.map((r) => r.dmgMult), [0.85, 0.95, 1.2, 2.15, 2.75]);
   // 移速 / 经验：GDD 7.1 原值
   assert.deepEqual(rows.map((r) => r.speedMult), [1.0, 1.03, 1.06, 1.09, 1.12]);
   assert.deepEqual(rows.map((r) => r.xpMult), [1.0, 1.5, 2.5, 3.5, 4.5]);
@@ -173,9 +176,10 @@ test('关卡：起始等级补偿按 GDD 14.1 预期等级生效', () => {
   const { cfg, world: w } = world('axi', 'layer3');
   const base = cfg.get('player', 'axi');
   assert.equal(w.stats.level, 11);
-  // 1..10 级累计成长 = 10 × 1.5 ATK / 10 × 5 HP
-  assert.ok(Math.abs(w.player.atk - (base.atk + 15)) < 1e-6);
-  assert.equal(w.player.maxHp, base.maxHp + 50);
+  // 1..10 级累计成长 = 10 × 1.5 ATK / 10 × 5 HP；
+  // 第四包补齐【见习】：已跨过 5/10 级各 +5% 全属性（补偿结清口径，乘在补偿后总量上）
+  assert.ok(Math.abs(w.player.atk - (base.atk + 15) * 1.05 * 1.05) < 1e-6);
+  assert.equal(w.player.maxHp, Math.round(Math.round((base.maxHp + 50) * 1.05) * 1.05));
 });
 
 // ───────── 角色特质 ─────────
@@ -191,21 +195,21 @@ test('特质【老练】：石礁生命低于 50% 时护甲 +5', () => {
   assert.equal(p.armor, base + 5);
 });
 
-test('特质【吞噬】：北冥每次击杀 +0.3 ATK，上限 +40', () => {
+test('特质【吞噬】：北冥每次击杀 +0.2 ATK，上限 +18（第二包平衡下调，原 GDD +0.3/+40）', () => {
   const { world: w } = world('beiming');
   const p = w.player;
   const atk0 = p.atk;
   for (let i = 0; i < 3; i++) w.kill(w.spawnEnemy('chaochong'));
-  assert.ok(Math.abs(p.atk - (atk0 + 0.9)) < 1e-6);
+  assert.ok(Math.abs(p.atk - (atk0 + 0.6)) < 1e-6);
   for (let i = 0; i < 200; i++) w.kill(w.spawnEnemy('chaochong'));
-  assert.ok(Math.abs(p.killAtkGain - 40) < 1e-6, `吞噬上限 40，实际 ${p.killAtkGain}`);
+  assert.ok(Math.abs(p.killAtkGain - 18) < 1e-6, `吞噬上限 18，实际 ${p.killAtkGain}`);
 });
 
-test('特质【潮佑】：聆汐每 10s 生成吸收 15% 最大生命的护盾', () => {
+test('特质【潮佑】：聆汐每 11s 生成吸收 13% 最大生命的护盾（第二包平衡下调，原 10s/15%）', () => {
   const { world: w } = world('lingxi');
   const p = w.player;
-  for (let i = 0; i < 30 * 10 + 2; i++) w.step(STEP);
-  assert.equal(p.shieldMax, Math.round(p.maxHp * 0.15));
+  for (let i = 0; i < 30 * 11 + 2; i++) w.step(STEP);
+  assert.equal(p.shieldMax, Math.round(p.maxHp * 0.13));
   assert.equal(p.shield, p.shieldMax);
   // 护盾先于生命扣
   const hp0 = p.hp;

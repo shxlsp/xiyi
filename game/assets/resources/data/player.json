@@ -11,8 +11,8 @@
     "unlock": {
       "type": "default"
     },
-    "maxHp": 100,
-    "atk": 14,
+    "maxHp": 110,
+    "atk": 15,
     "armor": 1,
     "moveSpeed": 210,
     "radius": 20,
@@ -44,7 +44,8 @@
         "every": 5,
         "pct": 0.05
       }
-    }
+    },
+    "wingCells": 2
   },
   {
     "id": "shijiao",
@@ -58,16 +59,16 @@
     "unlock": {
       "type": "default"
     },
-    "maxHp": 130,
-    "atk": 15,
+    "maxHp": 140,
+    "atk": 13,
     "armor": 4,
     "moveSpeed": 195,
     "radius": 20,
     "weapon": {
       "kind": "melee",
-      "cooldown": 1.11,
-      "range": 110,
-      "damageMult": 1.05,
+      "cooldown": 1.0,
+      "range": 120,
+      "damageMult": 1.15,
       "count": 1,
       "spreadDeg": 0,
       "attackActionTime": 0.22,
@@ -90,7 +91,8 @@
         "below": 0.5,
         "add": 5
       }
-    }
+    },
+    "wingCells": 2
   },
   {
     "id": "suguang",
@@ -106,14 +108,14 @@
       "layer": 1
     },
     "maxHp": 90,
-    "atk": 14,
+    "atk": 15,
     "armor": 0,
     "moveSpeed": 220,
     "radius": 20,
     "weapon": {
       "kind": "projectile",
-      "cooldown": 0.83,
-      "range": 300,
+      "cooldown": 0.8,
+      "range": 320,
       "damageMult": 0.85,
       "count": 1,
       "spreadDeg": 0,
@@ -132,7 +134,14 @@
     "pickupRange": 60,
     "magnetRange": 150,
     "traitName": "顺风",
-    "traitDesc": "翼能满格时移速额外 +10%，且羽镖 20% 概率连发 2 支（翼能系统待接入）"
+    "traitDesc": "退潮时翼能充能 +30%，翼能满格时移速额外 +10%，羽镖 20% 概率连发 2 支、15% 概率穿透",
+    "wingCells": 3,
+    "trait": {
+      "wingChargeLowTidePct": 0.3,
+      "fullSpeedPct": 0.1,
+      "doubleShotChance": 0.2,
+      "pierceChance": 0.15
+    }
   },
   {
     "id": "chenchao",
@@ -173,7 +182,20 @@
     "pickupRange": 60,
     "magnetRange": 150,
     "traitName": "引潮",
-    "traitDesc": "每 6s 以自身为中心生成漩涡（半径 180px），把范围内敌人拉向自己并减速 30% 持续 1.5s（漩涡系统待接入）"
+    "traitDesc": "每 6s 以自身为中心生成漩涡（半径 180px，涨潮 +50%），把范围内敌人拉向自己并减速 30% 持续 1.5s；涨潮时磁吸范围 +50%",
+    "wingCells": 2,
+    "trait": {
+      "magnetHighTidePct": 0.5,
+      "vortex": {
+        "interval": 6,
+        "radius": 180,
+        "pull": 130,
+        "slowPct": 0.3,
+        "slowTime": 1.5,
+        "dur": 1.5,
+        "highTideRadiusPct": 0.5
+      }
+    }
   },
   {
     "id": "shigu",
@@ -188,7 +210,7 @@
       "type": "clear",
       "layer": 5
     },
-    "maxHp": 100,
+    "maxHp": 95,
     "atk": 13,
     "armor": 1,
     "moveSpeed": 215,
@@ -197,7 +219,7 @@
       "kind": "projectile",
       "cooldown": 0.91,
       "range": 250,
-      "damageMult": 0.75,
+      "damageMult": 0.6,
       "count": 1,
       "spreadDeg": 0,
       "attackActionTime": 0.18,
@@ -215,7 +237,19 @@
     "pickupRange": 60,
     "magnetRange": 150,
     "traitName": "鸦群",
-    "traitDesc": "拾取残羽、或击杀敌人 8% 概率生成 1 只鸦灵，场上上限 5 只（召唤系统待接入）"
+    "traitDesc": "拾取残羽、或击杀敌人 5% 概率生成 1 只鸦灵，场上上限 5 只；鸦灵对水中敌人伤害 +25%",
+    "wingCells": 2,
+    "trait": {
+      "crowWetPct": 0.25,
+      "crow": {
+        "killChance": 0.05,
+        "cap": 5,
+        "dmg": 0.35,
+        "life": 8,
+        "hitInterval": 1.4
+      },
+      "featherDropChance": 0.12
+    }
   },
   {
     "id": "xianshuang",
@@ -231,14 +265,14 @@
       "achievement": "wuzhongxingzhe",
       "kills": 1000
     },
-    "maxHp": 85,
+    "maxHp": 90,
     "atk": 16,
     "armor": 0,
     "moveSpeed": 210,
     "radius": 20,
     "weapon": {
       "kind": "projectile",
-      "cooldown": 1.0,
+      "cooldown": 0.95,
       "range": 280,
       "damageMult": 0.8,
       "count": 1,
@@ -258,7 +292,18 @@
     "pickupRange": 60,
     "magnetRange": 150,
     "traitName": "凝霜",
-    "traitDesc": "霜印引爆时额外冻结范围内敌人 1s（霜印系统待接入）"
+    "traitDesc": "霜羽命中叠霜印，叠满 3 层引爆范围伤害并冻结 1s（水中敌人冻结时长 +50%）",
+    "wingCells": 2,
+    "trait": {
+      "freezeWetPct": 0.5,
+      "frost": {
+        "stacks": 3,
+        "dur": 4,
+        "dmgMult": 2.0,
+        "radius": 90,
+        "freezeTime": 1.0
+      }
+    }
   },
   {
     "id": "beiming",
@@ -273,9 +318,9 @@
       "type": "achievement",
       "achievement": "yongyexingzhe"
     },
-    "maxHp": 145,
+    "maxHp": 135,
     "atk": 15,
-    "armor": 4,
+    "armor": 3,
     "moveSpeed": 190,
     "radius": 22,
     "weapon": {
@@ -299,13 +344,15 @@
     "pickupRange": 60,
     "magnetRange": 150,
     "traitName": "吞噬",
-    "traitDesc": "击杀敌人永久 +0.3 ATK（本局上限 +40）",
+    "traitDesc": "击杀敌人 +0.2 ATK（本局上限 +18）；涨潮时每秒回复 0.5% 最大生命",
     "trait": {
       "killAtk": {
-        "per": 0.3,
-        "max": 40
-      }
-    }
+        "per": 0.2,
+        "max": 18
+      },
+      "regenHighTidePct": 0.005
+    },
+    "wingCells": 2
   },
   {
     "id": "lingxi",
@@ -348,12 +395,13 @@
     "pickupRange": 60,
     "magnetRange": 150,
     "traitName": "潮佑",
-    "traitDesc": "每 10s 生成一个护盾，吸收 15% 最大生命的伤害",
+    "traitDesc": "每 11s 生成一个护盾，吸收 13% 最大生命的伤害",
     "trait": {
       "shield": {
-        "interval": 10,
-        "pct": 0.15
+        "interval": 11,
+        "pct": 0.13
       }
-    }
+    },
+    "wingCells": 3
   }
 ]

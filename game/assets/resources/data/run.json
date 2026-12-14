@@ -7,19 +7,17 @@
     "bg": "bg:qiantan",
     "duration": 90,
     "arena": {
-      "w": 750,
-      "h": 800
+      "w": 2250,
+      "h": 2400
     },
     "spawn": {
-      "interval": 4,
+      "interval": 2.7,
       "batch": 2,
-      "maxAlive": 8,
-      "ringMin": 300,
-      "ringMax": 380,
-      "minPlayerDist": 200
+      "maxAlive": 12,
+      "minPlayerDist": 420
     },
-    "hpMult": 1,
-    "dmgMult": 1,
+    "hpMult": 0.8,
+    "dmgMult": 0.85,
     "speedMult": 1,
     "xpMult": 1,
     "startLevel": 1,
@@ -51,7 +49,29 @@
         "id": "tiejiaojuao"
       }
     ],
-    "boss": "juao"
+    "boss": "juao",
+    "basins": [
+      {
+        "cx": -107.1,
+        "cy": -108.7,
+        "rx": 189.5,
+        "ry": 172.3,
+        "rot": 1.617
+      },
+      {
+        "cx": 58.4,
+        "cy": 70.5,
+        "rx": 217.9,
+        "ry": 149.9,
+        "rot": 0.638
+      }
+    ],
+    "water": "water:qianshui",
+    "tideCycle": {
+      "low": 30,
+      "mid": 12,
+      "high": 30
+    }
   },
   {
     "id": "layer2",
@@ -61,19 +81,17 @@
     "bg": "bg:chenchuanlin",
     "duration": 120,
     "arena": {
-      "w": 750,
-      "h": 800
+      "w": 2250,
+      "h": 2400
     },
     "spawn": {
-      "interval": 6,
-      "batch": 1,
-      "maxAlive": 6,
-      "ringMin": 300,
-      "ringMax": 380,
-      "minPlayerDist": 200
+      "interval": 2.6,
+      "batch": 2,
+      "maxAlive": 12,
+      "minPlayerDist": 420
     },
-    "hpMult": 2,
-    "dmgMult": 1.2,
+    "hpMult": 1.35,
+    "dmgMult": 0.95,
     "speedMult": 1.03,
     "xpMult": 1.5,
     "startLevel": 7,
@@ -118,7 +136,36 @@
         "id": "chongzhuang"
       }
     ],
-    "boss": "jinggujisi"
+    "boss": "jinggujisi",
+    "basins": [
+      {
+        "cx": -96.8,
+        "cy": 49.8,
+        "rx": 175.9,
+        "ry": 160.9,
+        "rot": 1.208
+      },
+      {
+        "cx": 111.1,
+        "cy": -65.5,
+        "rx": 177.8,
+        "ry": 159.1,
+        "rot": 0.945
+      },
+      {
+        "cx": -84.7,
+        "cy": -146.3,
+        "rx": 177.9,
+        "ry": 159.1,
+        "rot": 1.647
+      }
+    ],
+    "water": "water:shenshui",
+    "tideCycle": {
+      "low": 28,
+      "mid": 11,
+      "high": 28
+    }
   },
   {
     "id": "layer3",
@@ -128,19 +175,17 @@
     "bg": "bg:wujiao",
     "duration": 150,
     "arena": {
-      "w": 750,
-      "h": 800
+      "w": 2250,
+      "h": 2400
     },
     "spawn": {
-      "interval": 7,
-      "batch": 1,
-      "maxAlive": 5,
-      "ringMin": 300,
-      "ringMax": 380,
-      "minPlayerDist": 200
+      "interval": 3.8,
+      "batch": 2,
+      "maxAlive": 10,
+      "minPlayerDist": 420
     },
-    "hpMult": 2.9,
-    "dmgMult": 1.4,
+    "hpMult": 8.6,
+    "dmgMult": 1.2,
     "speedMult": 1.06,
     "xpMult": 2.5,
     "startLevel": 11,
@@ -164,19 +209,19 @@
       },
       {
         "id": "jiaogongshou",
-        "weight": 20
+        "weight": 25
       },
       {
         "id": "dunang",
-        "weight": 15
-      },
-      {
-        "id": "tiejiaoxie",
         "weight": 20
       },
       {
-        "id": "wuyao",
+        "id": "tiejiaoxie",
         "weight": 15
+      },
+      {
+        "id": "wuyao",
+        "weight": 10
       }
     ],
     "elites": [
@@ -189,7 +234,36 @@
         "id": "shuangsheng"
       }
     ],
-    "boss": "wumushuimu"
+    "boss": "wumushuimu",
+    "basins": [
+      {
+        "cx": -69.1,
+        "cy": 112.9,
+        "rx": 198.3,
+        "ry": 138.2,
+        "rot": 2.993
+      },
+      {
+        "cx": 122.3,
+        "cy": 12.7,
+        "rx": 174.5,
+        "ry": 157.1,
+        "rot": 2.087
+      },
+      {
+        "cx": -51.5,
+        "cy": -112.4,
+        "rx": 192.5,
+        "ry": 142.4,
+        "rot": 2.499
+      }
+    ],
+    "water": "water:shenshui",
+    "tideCycle": {
+      "low": 26,
+      "mid": 10,
+      "high": 26
+    }
   },
   {
     "id": "layer4",
@@ -199,19 +273,17 @@
     "bg": "bg:guixu",
     "duration": 180,
     "arena": {
-      "w": 750,
-      "h": 800
+      "w": 2250,
+      "h": 2400
     },
     "spawn": {
-      "interval": 8,
-      "batch": 1,
-      "maxAlive": 5,
-      "ringMin": 300,
-      "ringMax": 380,
-      "minPlayerDist": 200
+      "interval": 3.8,
+      "batch": 2,
+      "maxAlive": 11,
+      "minPlayerDist": 420
     },
-    "hpMult": 4,
-    "dmgMult": 1.6,
+    "hpMult": 8.8,
+    "dmgMult": 2.15,
     "speedMult": 1.09,
     "xpMult": 3.5,
     "startLevel": 15,
@@ -268,7 +340,36 @@
         "id": "chaojian"
       }
     ],
-    "boss": "shenyuanhailong"
+    "boss": "shenyuanhailong",
+    "basins": [
+      {
+        "cx": -106.2,
+        "cy": -96.9,
+        "rx": 188.2,
+        "ry": 145,
+        "rot": 0.778
+      },
+      {
+        "cx": 72.6,
+        "cy": 65.6,
+        "rx": 194,
+        "ry": 140.7,
+        "rot": 2.122
+      },
+      {
+        "cx": -127,
+        "cy": 122,
+        "rx": 173,
+        "ry": 157.8,
+        "rot": 2.544
+      }
+    ],
+    "water": "water:heishui",
+    "tideCycle": {
+      "low": 22,
+      "mid": 8,
+      "high": 22
+    }
   },
   {
     "id": "layer5",
@@ -278,19 +379,17 @@
     "bg": "bg:ximu",
     "duration": 210,
     "arena": {
-      "w": 750,
-      "h": 800
+      "w": 2250,
+      "h": 2400
     },
     "spawn": {
-      "interval": 9,
-      "batch": 1,
-      "maxAlive": 5,
-      "ringMin": 300,
-      "ringMax": 380,
-      "minPlayerDist": 200
+      "interval": 4.6,
+      "batch": 2,
+      "maxAlive": 11,
+      "minPlayerDist": 420
     },
-    "hpMult": 5.3,
-    "dmgMult": 1.8,
+    "hpMult": 14.0,
+    "dmgMult": 2.75,
     "speedMult": 1.12,
     "xpMult": 4.5,
     "startLevel": 19,
@@ -347,6 +446,42 @@
         "id": "shuangsheng"
       }
     ],
-    "boss": "shichaozhiying"
+    "boss": "shichaozhiying",
+    "basins": [
+      {
+        "cx": -99.9,
+        "cy": -120,
+        "rx": 186.9,
+        "ry": 144.8,
+        "rot": 1.588
+      },
+      {
+        "cx": 82.6,
+        "cy": 92.1,
+        "rx": 181.4,
+        "ry": 149.2,
+        "rot": 1.844
+      },
+      {
+        "cx": -124.4,
+        "cy": 115.1,
+        "rx": 173.3,
+        "ry": 156.2,
+        "rot": 1.199
+      },
+      {
+        "cx": 119.4,
+        "cy": -124.2,
+        "rx": 174.6,
+        "ry": 155.1,
+        "rot": 1.005
+      }
+    ],
+    "water": "water:qianshui",
+    "tideCycle": {
+      "low": 24,
+      "mid": 9,
+      "high": 24
+    }
   }
 ]

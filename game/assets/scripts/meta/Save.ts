@@ -12,6 +12,36 @@ export interface KV {
 export const SAVE_KEY = 'xiyi_save_v1';
 export const SAVE_VERSION = 1;
 
+/** 玩家设置（第四包）。默认值集中在这里，不进配置表：设置是玩家偏好，不是数值平衡。 */
+export interface Settings {
+    /** 音效开关 */
+    sfxOn: boolean;
+    /** 音效音量 0~1 */
+    sfxVolume: number;
+    /** BGM 开关 */
+    bgmOn: boolean;
+    /** BGM 音量 0~1 */
+    bgmVolume: number;
+    /** 震屏强度档：0 = 关，1 = 弱，2 = 标准 */
+    shakeLevel: number;
+    /** 视角缩放 1.0~1.8，覆盖 core.world.cameraZoom（view 侧读取） */
+    cameraZoom: number;
+}
+
+export function defaultSettings (): Settings {
+    return {
+        sfxOn: true,
+        sfxVolume: 0.8,
+        bgmOn: true,
+        bgmVolume: 0.5,
+        shakeLevel: 2,
+        cameraZoom: 1.4,
+    };
+}
+
+/** 震屏档位 → 幅度倍率（BattleView.shake 乘这个） */
+export const SHAKE_SCALE: number[] = [0, 0.5, 1];
+
 export interface DailyState {
     /** 本地日期 'YYYY-MM-DD'，跨天重置兑换额度 */
     date: string;
@@ -46,6 +76,16 @@ export interface SaveData {
     selectedChar: string;
     selectedLayer: string;
     daily: DailyState;
+    /** 玩家设置（第四包新增，旧存档缺失时用 defaultSettings 补） */
+    settings: Settings;
+    /** 羽匣已解锁的技能 id（只记 pool='gacha' 的，initial 技能不写进来） */
+    unlockedSkills: string[];
+    /** 羽匣保底计数：距上次抽出新技能已抽多少次（达到保底抽数必出新技能） */
+    gachaPity: number;
+    /** 羽匣累计抽数（统计 / 设置页展示） */
+    gachaTotal: number;
+    /** 无尽模式最佳纪录（第四包） */
+    endlessBest: { wave: number; timeSec: number; kills: number };
 }
 
 /**
@@ -71,6 +111,11 @@ export function defaultSave (): SaveData {
         selectedChar: 'axi',
         selectedLayer: 'layer1',
         daily: { date: '', exchange: {} },
+        settings: defaultSettings(),
+        unlockedSkills: [],
+        gachaPity: 0,
+        gachaTotal: 0,
+        endlessBest: { wave: 0, timeSec: 0, kills: 0 },
     };
 }
 
@@ -133,6 +178,35 @@ export function loadSave (store: KV): SaveData {
             }
         }
     }
+    if (parsed.endlessBest && typeof parsed.endlessBest === 'object') {
+        out.endlessBest = {
+            wave: num(parsed.endlessBest.wave, 0),
+            timeSec: num(parsed.endlessBest.timeSec, 0),
+            kills: num(parsed.endlessBest.kills, 0),
+        };
+    }
+    if (parsed.settings && typeof parsed.settings === 'object') {
+        const ps = parsed.settings;
+        const ds = defaultSettings();
+        const clamp = (v: any, lo: number, hi: number, d: number): number =>
+            (typeof v === 'number' && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d);
+        out.settings = {
+            sfxOn: typeof ps.sfxOn === 'boolean' ? ps.sfxOn : ds.sfxOn,
+            sfxVolume: clamp(ps.sfxVolume, 0, 1, ds.sfxVolume),
+            bgmOn: typeof ps.bgmOn === 'boolean' ? ps.bgmOn : ds.bgmOn,
+            bgmVolume: clamp(ps.bgmVolume, 0, 1, ds.bgmVolume),
+            shakeLevel: Math.round(clamp(ps.shakeLevel, 0, 2, ds.shakeLevel)),
+            cameraZoom: clamp(ps.cameraZoom, 1.0, 1.8, ds.cameraZoom),
+        };
+    }
+    if (Array.isArray(parsed.unlockedSkills)) {
+        for (let i = 0; i < parsed.unlockedSkills.length; i++) {
+            const id = parsed.unlockedSkills[i];
+            if (typeof id === 'string' && out.unlockedSkills.indexOf(id) < 0) out.unlockedSkills.push(id);
+        }
+    }
+    out.gachaPity = Math.floor(num(parsed.gachaPity, 0));
+    out.gachaTotal = Math.floor(num(parsed.gachaTotal, 0));
     return out;
 }
 

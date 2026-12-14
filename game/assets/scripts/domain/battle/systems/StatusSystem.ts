@@ -26,6 +26,10 @@ export class StatusSystem implements System {
             }
             if (e.freezeTime > 0) e.freezeTime -= dt;
             if (e.stunTime > 0) e.stunTime -= dt;
+            if (e.frostTime > 0) {
+                e.frostTime -= dt;
+                if (e.frostTime <= 0) e.frostStacks = 0;
+            }
             if (e.vulnTime > 0) {
                 e.vulnTime -= dt;
                 if (e.vulnTime <= 0) e.vulnPct = 0;

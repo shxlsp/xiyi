@@ -165,6 +165,21 @@ export interface Entity {
     // 玩家诅咒（蚀羽领域：技能冷却 +x%）
     curseT: number;
     curseCdr: number;
+
+    // 霜印（衔霜【凝霜】）：当前层数与剩余持续（秒）
+    frostStacks: number;
+    frostTime: number;
+    /** 子弹命中时挂霜印（衔霜武器弹） */
+    frostMark: boolean;
+    /** 子弹命中时掉残羽概率（拾骨武器弹，0 = 不掉） */
+    featherChance: number;
+
+    // 全屏循环（蚀潮之影 P3）：剩余总时长 / 当前步（0 弹幕 1 落羽 2 冲撞）/ 下一步倒计时
+    cycleT: number;
+    cycleStep: number;
+    cycleNext: number;
+    /** 潮主召唤出的潮孽：不给击杀回血 / 治疗鱼 / 保底卡（防刷） */
+    summoned: boolean;
 }
 
 export function createEntity (id: number, kind: EntityKind, refId: string, skin: string): Entity {
@@ -263,6 +278,14 @@ export function createEntity (id: number, kind: EntityKind, refId: string, skin:
         viewScale: 1,
         curseT: 0,
         curseCdr: 0,
+        frostStacks: 0,
+        frostTime: 0,
+        frostMark: false,
+        featherChance: 0,
+        cycleT: 0,
+        cycleStep: 0,
+        cycleNext: 0,
+        summoned: false,
     };
 }
 

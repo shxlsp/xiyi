@@ -1,0 +1,22 @@
+{
+  "id": "guqiang",
+  "tier": "prop",
+  "label": "骨墙段",
+  "stage": "trial",
+  "size": [
+    96,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "file": "prop_guqiang.png",
+  "source": {
+    "method": "ai+manual",
+    "model": "muse-image",
+    "draft": "art-draft/guqiang.png",
+    "date": "2026-12-11",
+    "note": "Muse image gen + cutout 抠图 + 色键清封闭品红；鲸骨祭司骨墙正式资产，可横向拼接"
+  }
+}

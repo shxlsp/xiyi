@@ -9,7 +9,7 @@
 //   · 表现层只读 world.fxFrame（每步重建）与 world.fxOnce（一次性，带 life）
 //
 // 领域层零 cc 依赖：所有表现都通过 SkillFx 描述，由 view/SkillFxLayer 画。
-import type { SkillParams, SkillRow } from '../../../data/tables';
+import type { PlayerRow, SkillParams, SkillRow } from '../../../data/tables';
 import type { Entity } from '../Entity';
 import { paramsOf } from '../Skills';
 import type { SkillInstance } from '../Skills';
@@ -84,6 +84,8 @@ export interface Summon {
     skillId: string;
     /** 冲刺命中后还能存在多久（秒）；0 = 撞完即消失 */
     persist: number;
+    /** 鸦灵命中冷却剩余（秒）：持续型鸦灵按 interval 节奏打，不逐帧结算 */
+    hitCd: number;
 }
 
 export interface SkillFx {
@@ -108,7 +110,7 @@ export class SkillSystem implements System {
 
     update (world: World, dt: number): void {
         const p = world.player;
-        world.fxFrame.length = 0;
+        // fxFrame 由 World.step 开头统一清空（TraitSystem 等先行系统也要往里塞）
         this.expireOnce(world, dt);
         if (!p || !p.alive) return;
         // 敌人刚被 AI 推过位置，查询前重建一次索引
@@ -158,7 +160,8 @@ export class SkillSystem implements System {
         if (!this.fire(world, p, inst, row, prm, 1, false)) return; // 没目标 / 没条件：保持就绪
         // 蚀羽领域：诅咒期间技能冷却 +curseCdr
         const cdr = p.cdrPct - (p.curseT > 0 ? p.curseCdr : 0);
-        inst.cd = Math.max(0.2, (prm.cd || 1) * (1 - cdr));
+        const tideCd = b === 'tide' ? world.tide.surgeCdMult() : 1;
+        inst.cd = Math.max(0.2, (prm.cd || 1) * (1 - cdr) * tideCd);
         if (b !== 'echo') world.skills.lastCast = { id: inst.id, level: inst.level, awake: inst.awake };
     }
 
@@ -311,7 +314,8 @@ export class SkillSystem implements System {
     // ───────── 区域 ─────────
 
     private firePool (world: World, p: Entity, row: SkillRow, prm: SkillParams, power: number): boolean {
-        const radius = (prm.radius || 110) * (1 + p.radiusPct);
+        // 潮池：退潮范围 −20% / 涨潮 +20% 且额外 +50%（GDD 4.5.2 / 4.5.4）
+        const radius = (prm.radius || 110) * (1 + p.radiusPct) * world.tide.poolRangeMult();
         world.zones.push({
             id: world.nextFxId(),
             kind: 'pool',
@@ -321,7 +325,7 @@ export class SkillSystem implements System {
             radius,
             life: prm.duration || 5,
             maxLife: prm.duration || 5,
-            dps: (prm.dps || 0) * power,
+            dps: (prm.dps || 0) * power * world.tide.tideSkillDmgMult(),
             tick: 0,
             slowPct: prm.slowPct || 0,
             slowTime: 1,
@@ -468,7 +472,8 @@ export class SkillSystem implements System {
             const ex = e.x;
             const ey = e.y;
             world.stats.hits++;
-            world.damage.resolve(world, p, p, e, dmg, ex - p.x, ey - p.y);
+            const wetMult = world.tide.thunderWetMult(e) * world.tide.tideSkillDmgMult();
+            world.damage.resolve(world, p, p, e, dmg * wetMult, ex - p.x, ey - p.y);
             this.burst(world, row.fx || row.icon, ex, ey, 56, 0.3);
             world.fxOnce.push({
                 id: world.nextFxId(), kind: 'strike', skin: row.fx || row.icon,
@@ -490,10 +495,14 @@ export class SkillSystem implements System {
         const radius = (prm.radius || 150) * (1 + p.radiusPct);
         world.spatial.queryCircle(p.x, p.y, radius, hits);
         if (hits.length === 0) return false;
+        const trait = world.cfg.get<PlayerRow>('player', p.refId).trait;
         for (let i = 0; i < hits.length; i++) {
             const e = hits[i];
             if (!e.alive) continue;
-            world.status.freeze(e, prm.freeze || 1.5, prm.vulnPct || 0);
+            // 衔霜【凝霜】：冻结水中敌人时长 +50%（GDD 4.5.4）
+            const wetBonus = trait && trait.freezeWetPct && world.tide.isWet(e)
+                ? 1 + trait.freezeWetPct : 1;
+            world.status.freeze(e, (prm.freeze || 1.5) * wetBonus, prm.vulnPct || 0);
         }
         world.fxOnce.push({
             id: world.nextFxId(), kind: 'ring', skin: row.fx || row.icon,
@@ -519,13 +528,14 @@ export class SkillSystem implements System {
                 py: p.y,
                 angle: a,
                 life: prm.persist && prm.persist > 0 ? prm.persist : 6,
-                interval: 0,
+                interval: prm.interval || 1,
                 cd: 0,
                 dmg: (prm.dmg || 1) * power,
                 crit: false,
                 targetId: 0,
                 skillId: row.id,
                 persist: prm.persist || 0,
+                hitCd: 0,
             });
         }
         this.burst(world, row.fx || row.icon, p.x, p.y, 44, 0.25);
@@ -556,6 +566,7 @@ export class SkillSystem implements System {
                 targetId: 0,
                 skillId: row.id,
                 persist: 0,
+                hitCd: 0,
             });
         }
         if (have > want) {
@@ -582,7 +593,7 @@ export class SkillSystem implements System {
     private fireTide (world: World, p: Entity, row: SkillRow, prm: SkillParams, power: number): boolean {
         const list = world.entities;
         let any = false;
-        const dmg = p.atk * (prm.dmg || 1) * power;
+        const dmg = p.atk * (prm.dmg || 1) * power * world.tide.tideSkillDmgMult();
         const knock = prm.knock || 0;
         for (let i = 0; i < list.length; i++) {
             const e = list[i];
@@ -894,6 +905,7 @@ export class SkillSystem implements System {
     private crow (world: World, p: Entity, s: Summon, dt: number): boolean {
         s.life -= dt;
         if (s.life <= 0) return false;
+        if (s.hitCd > 0) s.hitCd -= dt;
         let t: Entity | null = null;
         const list = world.entities;
         for (let i = 0; i < list.length; i++) {
@@ -911,8 +923,13 @@ export class SkillSystem implements System {
         const dy = t.y - s.y;
         const d = Math.sqrt(dx * dx + dy * dy);
         if (d <= t.radius + 16) {
+            if (s.hitCd > 0) return true; // 贴身等待下一次啄击（持续型鸦灵的节奏）
+            s.hitCd = s.interval > 0 ? s.interval : 1;
             world.stats.hits++;
-            world.damage.resolve(world, p, p, t, p.atk * s.dmg, dx, dy);
+            const trait = world.cfg.get<PlayerRow>('player', p.refId).trait;
+            const wetBonus = trait && trait.crowWetPct && world.tide.isWet(t)
+                ? 1 + trait.crowWetPct : 1;
+            world.damage.resolve(world, p, p, t, p.atk * s.dmg * wetBonus, dx, dy);
             // 撞完就消失；觉醒「鸦潮」带 persist 时换目标继续冲
             if (s.persist <= 0) return false;
             s.targetId = 0;

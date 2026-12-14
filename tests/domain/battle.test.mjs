@@ -123,7 +123,9 @@ test('玩家：按输入移动，并被夹在战场边界内', () => {
   world.input.moveX = 1;
   world.input.moveY = 0;
   for (let i = 0; i < 30; i++) world.step(STEP);
-  assert.ok(Math.abs(p.x - row.moveSpeed) < 1, `1 秒应移动 ${row.moveSpeed}px，实际 ${p.x}`);
+  // 开局退潮：玩家移速 +10%（GDD 4.5.2）
+  const expect = row.moveSpeed * 1.1;
+  assert.ok(Math.abs(p.x - expect) < 1, `退潮 1 秒应移动 ${expect}px，实际 ${p.x}`);
   assert.equal(p.action, 'move');
 
   for (let i = 0; i < 300; i++) world.step(STEP);

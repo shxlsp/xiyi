@@ -3,9 +3,9 @@
 // 零 cc 依赖：配置走 ConfigManager，存储走 KV 接口，所以整套逻辑能在 Node 里单测。
 // 表现层只调这里的接口，不自己算钱、不自己判断解锁。
 import { ConfigManager } from '../data/ConfigManager';
-import { AchievementRow, CurrencyId, PlayerRow, RunRow, ShopRow, TalentRow, UnlockCond } from '../data/tables';
+import { AchievementRow, CurrencyId, PlayerRow, RunRow, ShopRow, SkillRow, TalentRow, UnlockCond } from '../data/tables';
 import { RunMods } from '../domain/battle/World';
-import { KV, loadSave, SaveData, writeSave } from './Save';
+import { defaultSave, defaultSettings, KV, loadSave, SaveData, Settings, writeSave } from './Save';
 
 export interface OpResult {
     ok: boolean;
@@ -47,6 +47,47 @@ const FIELD: { [k in CurrencyId]: 'coins' | 'xiyu' | 'sand' | 'pages' | 'crystal
     choujiangquan: 'tickets',
 };
 
+/**
+ * 羽匣抽奖数值（第四包）。
+ * ⚠️ 待配置表化：先集中成常量，数值定版后挪进配置表（新增 gacha 表或 core.gacha），
+ *    界面与逻辑只读这里，挪表时只改取值来源。
+ * 红线：只消耗游戏内产出货币（抽奖券 / 汐羽），不接付费、不出现充值入口。
+ */
+export const GACHA = {
+    /** 单抽消耗：1 张抽奖券，或等价汐羽（优先扣券，不足部分按汐羽折算） */
+    ticketPerDraw: 1,
+    xiyuPerDraw: 3,
+    /** 十连按 9 抽计价（九折），同样优先扣券、余数折汐羽 */
+    tenCostUnits: 9,
+    /** 保底：连续 pity 抽没出新技能时，第 pity 抽必出未解锁技能 */
+    pity: 10,
+    /** 非保底时每抽解锁一个新技能的概率（没解锁则给补偿） */
+    unlockChance: 0.5,
+    /** 没抽出新技能的补偿：技能残页 */
+    compPages: 2,
+    /** 全部技能已解锁后再抽的补偿：技能残页 */
+    fullCompPages: 5,
+    /** 新技能按稀有度加权随机（在未解锁集合内归一） */
+    rarityWeight: { common: 40, rare: 30, epic: 20, legend: 10 } as { [rarity: string]: number },
+};
+
+export interface GachaItem {
+    /** 本抽解锁的技能 id；null = 没出新技能，给补偿 */
+    skillId: string | null;
+    /** 是否靠保底出（界面可标「保底」） */
+    pity: boolean;
+    /** 本抽补偿的技能残页数（出新技能时为 0） */
+    compPages: number;
+}
+
+export interface GachaResult {
+    ok: boolean;
+    reason?: string;
+    items: GachaItem[];
+    costTickets: number;
+    costXiyu: number;
+}
+
 export const CURRENCY_NAME: { [k in CurrencyId]: string } = {
     chaobi: '潮币',
     xiyu: '汐羽',
@@ -55,6 +96,11 @@ export const CURRENCY_NAME: { [k in CurrencyId]: string } = {
     chaojing: '潮晶',
     choujiangquan: '抽奖券',
 };
+
+/** 最小埋点落盘键（与存档分开存，不进 SaveData 版本迁移） */
+export const ANALYTICS_KEY = 'xiyi_analytics_v1';
+/** 本地保留最近多少局埋点 */
+export const ANALYTICS_CAP = 50;
 
 export class Meta {
     readonly cfg: ConfigManager;
@@ -271,12 +317,191 @@ export class Meta {
         return out;
     }
 
+    // ───────── 设置（第四包）─────────
+
+    /** 更新设置（逐字段钳制 + 落盘），返回更新后的完整设置。应用到音频/震屏/缩放由表现层做。 */
+    updateSettings (patch: Partial<Settings>): Settings {
+        const cur = this.data.settings || defaultSettings();
+        const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
+        if (typeof patch.sfxOn === 'boolean') cur.sfxOn = patch.sfxOn;
+        if (typeof patch.sfxVolume === 'number' && isFinite(patch.sfxVolume)) cur.sfxVolume = clamp(patch.sfxVolume, 0, 1);
+        if (typeof patch.bgmOn === 'boolean') cur.bgmOn = patch.bgmOn;
+        if (typeof patch.bgmVolume === 'number' && isFinite(patch.bgmVolume)) cur.bgmVolume = clamp(patch.bgmVolume, 0, 1);
+        if (typeof patch.shakeLevel === 'number' && isFinite(patch.shakeLevel)) cur.shakeLevel = Math.round(clamp(patch.shakeLevel, 0, 2));
+        if (typeof patch.cameraZoom === 'number' && isFinite(patch.cameraZoom)) cur.cameraZoom = clamp(patch.cameraZoom, 1.0, 1.8);
+        this.data.settings = cur;
+        this.save();
+        return cur;
+    }
+
+    /**
+     * 重置存档：回到新存档初始值，但保留玩家设置（音量/缩放等偏好不该被清档带走）。
+     * 调用方（设置页）负责二次确认，这里不做确认。
+     */
+    /** 无尽模式是否解锁：通关第 5 层。 */
+    endlessUnlocked (): boolean { return this.data.cleared >= 5; }
+
+    /** 记录无尽纪录，返回是否刷新最佳。 */
+    recordEndless (rec: { wave: number; timeSec: number; kills: number }): boolean {
+        const best = this.data.endlessBest;
+        const isBest = rec.wave > best.wave || (rec.wave === best.wave && rec.timeSec > best.timeSec);
+        if (isBest) {
+            this.data.endlessBest = { wave: rec.wave, timeSec: Math.floor(rec.timeSec), kills: rec.kills };
+            this.save();
+        }
+        return isBest;
+    }
+
+    resetSave (): void {
+        const settings = this.data.settings;
+        const fresh = defaultSave();
+        fresh.settings = settings;
+        Object.assign(this.data, fresh);
+        this.save();
+    }
+
+    // ───────── 羽匣抽奖（第四包）─────────
+
+    /** 羽匣奖池：skill 表 pool='gacha' 的全部技能行（当前 16 个）。 */
+    gachaPool (): SkillRow[] {
+        const rows = this.cfg.table<SkillRow>('skill');
+        const out: SkillRow[] = [];
+        for (let i = 0; i < rows.length; i++) {
+            if (rows[i].pool === 'gacha') out.push(rows[i]);
+        }
+        return out;
+    }
+
+    /**
+     * 羽匣已解锁技能 id 列表（副本）。
+     * 只含 pool='gacha' 且已抽到的；initial 技能不在内。
+     * domain 技能池过滤口径：可用技能 = pool='initial' ∪ unlockedSkills()。
+     */
+    unlockedSkills (): string[] {
+        return this.data.unlockedSkills.slice();
+    }
+
+    /** 某个技能当前是否可用（initial 恒可用，gacha 需已抽到）。 */
+    isSkillUnlocked (id: string): boolean {
+        const row = this.cfg.find<SkillRow>('skill', id);
+        if (!row) return false;
+        if (row.pool === 'initial') return true;
+        return this.data.unlockedSkills.indexOf(id) >= 0;
+    }
+
+    /** 当前全部可用技能 id（initial + 羽匣已解锁），domain 过滤可直接用这个。 */
+    availableSkillIds (): string[] {
+        const rows = this.cfg.table<SkillRow>('skill');
+        const out: string[] = [];
+        for (let i = 0; i < rows.length; i++) {
+            if (rows[i].pool === 'initial' || this.data.unlockedSkills.indexOf(rows[i].id) >= 0) out.push(rows[i].id);
+        }
+        return out;
+    }
+
+    /** 抽 count 次的实际花费（优先扣抽奖券，不足折汐羽）；界面展示与扣费共用，保证一致。 */
+    gachaCost (count: number): { tickets: number; xiyu: number; affordable: boolean } {
+        const units = count >= 10 ? GACHA.tenCostUnits : Math.max(1, Math.floor(count)) * GACHA.ticketPerDraw;
+        const tickets = Math.min(this.data.tickets, units);
+        const xiyu = (units - tickets) * GACHA.xiyuPerDraw;
+        return { tickets, xiyu, affordable: this.data.xiyu >= xiyu };
+    }
+
+    /**
+     * 抽奖：count=1 单抽，count=10 十连。
+     * 每抽：保底计数达到 GACHA.pity-1 时必出新技能；否则 unlockChance 概率出新技能，
+     * 没出给技能残页补偿；奖池全部解锁后每抽直接给 fullCompPages 补偿。
+     * 新技能在未解锁集合内按稀有度加权随机，已解锁不重复。
+     * rng 可注入（单测复现）；缺省 Math.random——抽奖是平台层随机，不进 domain 的 seeded RNG。
+     */
+    drawGacha (count: number, rng?: () => number): GachaResult {
+        const rand = rng || Math.random;
+        const n = count >= 10 ? 10 : Math.max(1, Math.floor(count));
+        const cost = this.gachaCost(n);
+        if (!cost.affordable) {
+            return {
+                ok: false,
+                reason: `汐羽不足（需要 ${cost.xiyu}，抽奖券与汐羽均由游戏内产出）`,
+                items: [], costTickets: 0, costXiyu: 0,
+            };
+        }
+        this.data.tickets -= cost.tickets;
+        this.data.xiyu -= cost.xiyu;
+
+        const pool = this.gachaPool();
+        const items: GachaItem[] = [];
+        for (let i = 0; i < n; i++) {
+            this.data.gachaTotal++;
+            const locked: SkillRow[] = [];
+            for (let k = 0; k < pool.length; k++) {
+                if (this.data.unlockedSkills.indexOf(pool[k].id) < 0) locked.push(pool[k]);
+            }
+            if (!locked.length) {
+                this.data.pages += GACHA.fullCompPages;
+                this.data.gachaPity = 0;
+                items.push({ skillId: null, pity: false, compPages: GACHA.fullCompPages });
+                continue;
+            }
+            const pityHit = this.data.gachaPity >= GACHA.pity - 1;
+            if (pityHit || rand() < GACHA.unlockChance) {
+                const row = this.pickGachaSkill(locked, rand);
+                this.data.unlockedSkills.push(row.id);
+                this.data.gachaPity = 0;
+                items.push({ skillId: row.id, pity: pityHit, compPages: 0 });
+            } else {
+                this.data.gachaPity++;
+                this.data.pages += GACHA.compPages;
+                items.push({ skillId: null, pity: false, compPages: GACHA.compPages });
+            }
+        }
+        this.save();
+        return { ok: true, items, costTickets: cost.tickets, costXiyu: cost.xiyu };
+    }
+
+    /** 未解锁集合内按稀有度加权抽一个。 */
+    private pickGachaSkill (locked: SkillRow[], rand: () => number): SkillRow {
+        let total = 0;
+        for (let i = 0; i < locked.length; i++) total += GACHA.rarityWeight[locked[i].rarity] || 10;
+        let roll = rand() * total;
+        for (let i = 0; i < locked.length; i++) {
+            roll -= GACHA.rarityWeight[locked[i].rarity] || 10;
+            if (roll < 0) return locked[i];
+        }
+        return locked[locked.length - 1];
+    }
+
     // ───────── 结算 ─────────
 
     /**
      * 一局结束入账。奖励口径来自 run.reward：击杀潮币 + 通关潮币 / 汐羽，
      * 潮币再乘天赋「拾贝」。首次通关会顺带判定成就（成就奖励潮晶）。
      */
+    /**
+     * 最小埋点：局末把 World.analytics() 快照追加落盘（本地 KV，不接上报通道）。
+     * 只保留最近 ANALYTICS_CAP 局；存储损坏时从空开始，不影响结算。
+     */
+    recordAnalytics (record: { [k: string]: any }): void {
+        const list = this.loadAnalytics();
+        list.push(record);
+        while (list.length > ANALYTICS_CAP) list.shift();
+        try {
+            this.store.setItem(ANALYTICS_KEY, JSON.stringify(list));
+        } catch (err) {
+            // 存储写满 / 隐私模式：丢弃本次埋点，不影响当局
+        }
+    }
+
+    loadAnalytics (): { [k: string]: any }[] {
+        try {
+            const raw = this.store.getItem(ANALYTICS_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            return [];
+        }
+    }
+
     settle (run: RunRow, input: SettleInput): SettleResult {
         const before = this.ownedCharacters();
         const r = run.reward;

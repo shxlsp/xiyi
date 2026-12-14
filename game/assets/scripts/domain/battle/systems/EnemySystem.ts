@@ -18,24 +18,62 @@ export class EnemySystem implements System {
 
     update (world: World, dt: number): void {
         this.spawn(world, dt);
+        this.recycle(world);
         this.chase(world, dt);
         this.separate(world);
         this.contact(world);
     }
 
-    /** 按 run.spawn 的节奏刷怪：到点刷一批，不超过同屏上限。 */
+    /**
+     * 远处小兵回收（大世界品类标准做法）：离玩家超过 recycleDist 的小兵
+     * 传送到玩家可见区外重新进场，维持同屏密度；潮孽 / 潮主不回收。
+     */
+    private recycle (world: World): void {
+        const p = world.player;
+        if (!p || !p.alive) return;
+        const core = world.cfg.get<CoreRow>('core', 'core');
+        // 第三包：回收距离随相机缩放收缩（zoom 越大可见范围越小，远处小兵更快回收维持密度）
+        const zoom = world.cameraZoom > 0 ? world.cameraZoom : (core.world.cameraZoom > 0 ? core.world.cameraZoom : 1);
+        const limit = core.world.recycleDist / zoom;
+        const list = world.entities;
+        for (let i = 0; i < list.length; i++) {
+            const e = list[i];
+            if (e.kind !== 'enemy' || !e.alive || e.tier !== 'minion') continue;
+            const dx = e.x - p.x;
+            const dy = e.y - p.y;
+            if (dx * dx + dy * dy <= limit * limit) continue;
+            const pos = world.offscreenPosition(e.radius);
+            e.x = pos.x;
+            e.y = pos.y;
+            e.px = pos.x;
+            e.py = pos.y;
+        }
+    }
+
+    /** 按 run.spawn 的节奏刷怪：到点刷一批，不超过同屏上限。无尽模式按波次递增（core.endless）。 */
     private spawn (world: World, dt: number): void {
-        // 潮主在场时不再按节奏刷小兵（潮主自己会召唤）
-        if (world.boss && world.boss.alive) return;
-        if (world.run.boss && world.time >= world.run.duration) return;
+        // 潮主在场时不再按节奏刷小兵（潮主自己会召唤）；
+        // 无尽模式例外：周期潮主久战时若停刷小兵场面会空转，波次压力需持续
+        if (!world.endless && world.boss && world.boss.alive) return;
+        if (!world.endless && world.run.boss && world.time >= world.run.duration) return;
         const sp = world.run.spawn;
+        let interval = sp.interval;
+        let batch = sp.batch;
+        let maxAlive = sp.maxAlive;
+        if (world.endless && world.endlessWave > 1) {
+            const ecfg = world.cfg.get<CoreRow>('core', 'core').endless;
+            const n = world.endlessWave - 1;
+            interval = Math.max(ecfg.intervalMin, sp.interval * Math.pow(ecfg.intervalMultPerWave, n));
+            batch = sp.batch + Math.floor(n * ecfg.batchAddPerWave);
+            maxAlive = Math.min(ecfg.maxAliveCap, sp.maxAlive + n * ecfg.maxAliveAddPerWave);
+        }
         world.spawnTimer -= dt;
         if (world.spawnTimer > 0) return;
-        world.spawnTimer += sp.interval;
+        world.spawnTimer += interval;
 
         const alive = world.countAlive('enemy');
-        let n = sp.batch;
-        if (alive + n > sp.maxAlive) n = sp.maxAlive - alive;
+        let n = batch;
+        if (alive + n > maxAlive) n = maxAlive - alive;
         for (let i = 0; i < n; i++) {
             const pick = world.rng.weighted(world.run.enemies);
             world.spawnEnemy(pick.id);
@@ -75,7 +113,7 @@ export class EnemySystem implements System {
             }
             if (e.cooldown > 0) e.cooldown -= dt;
             // 减速：移速按 slowPct 打折
-            const speed = e.moveSpeed * (1 - (e.slowPct > 0 ? e.slowPct : 0));
+            const speed = e.moveSpeed * (1 - (e.slowPct > 0 ? e.slowPct : 0)) * world.tide.enemySpeedMult(e);
 
             // 保持距离（潮祭司 / 鲸骨祭司）：不进身，招式由 BossSystem 放
             if (e.keepRange > 0) {
@@ -116,6 +154,13 @@ export class EnemySystem implements System {
             e.x += e.vx * dt;
             e.y += e.vy * dt;
             setBaseAction(e, 'move');
+        }
+        // 骨墙 + 地图障碍物挡移动（保持距离 / 远程同样受挡；第四包障碍物恒在场）
+        if (world.walls.length > 0 || world.obstacles.length > 0) {
+            for (let i = 0; i < list.length; i++) {
+                const e = list[i];
+                if (e.kind === 'enemy' && e.alive) world.collideWalls(e);
+            }
         }
     }
 
@@ -166,9 +211,7 @@ export class EnemySystem implements System {
             e.cooldown = e.contactCooldown;
             if (p.hurtLock > 0) continue;
             playAction(e, 'attack', e.attackActionTime);
-            const pr = world.cfg.get<PlayerRow>('player', p.refId);
-            p.hurtLock = pr.hurtCooldown;
-            world.damage.resolve(world, null, e, p, e.atk);
+            world.damage.resolve(world, null, e, p, e.atk * world.cfg.get<CoreRow>('core', 'core').contactDmgMult, undefined, undefined, 'contact');
         }
     }
 }

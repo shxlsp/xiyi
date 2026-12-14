@@ -10,6 +10,103 @@
     "exposedMult": 1.15,
     "separationRadius": 24,
     "separationWeight": 0.3,
-    "pickupFlySpeed": 620
+    "pickupFlySpeed": 620,
+    "tide": {
+      "warnTime": 3,
+      "transitionTime": 3,
+      "playerSpeedLow": 0.1,
+      "playerSpeedHighWet": -0.2,
+      "enemySpeedLow": -0.1,
+      "enemySpeedHighWet": 0.2,
+      "enemyRegenHighWet": 0.01,
+      "tideSkillDmgHigh": 0.3,
+      "tideSkillRangeLow": -0.2,
+      "tideSkillRangeHigh": 0.2,
+      "thunderWetBonus": 0.2,
+      "poolRangeHigh": 0.5,
+      "surgeCdMultHigh": 0.5,
+      "forceCooldown": 25
+    },
+    "wing": {
+      "chargeNeed": 4.0,
+      "idleRate": 0.25,
+      "hitLock": 1.0,
+      "cooldown": 3.0,
+      "damageReduce": 0.6,
+      "knockRadius": 150,
+      "knockDmgMult": 0.5,
+      "invulnTime": 0.4,
+      "fullSpeedPct": 0.1,
+      "hardMax": 5
+    },
+    "eliteCardMinRarity": "rare",
+    "world": {
+      "tileW": 750,
+      "tileH": 800,
+      "tilesX": 3,
+      "tilesY": 3,
+      "viewHalfW": 375,
+      "viewHalfH": 667,
+      "spawnMargin": 150,
+      "recycleDist": 1500,
+      "cameraSmooth": 6,
+      "cameraZoom": 1.4
+    },
+    "heal": {
+      "eliteKillPct": 0.15,
+      "campfireCount": 5,
+      "campfireRadius": 120,
+      "campfireBudgetPct": 1.25,
+      "campfireRatePct": 0.09,
+      "campfireHighTideMult": 0.6,
+      "wingFullRegenPct": 0.007,
+      "featherDropChance": 0.05,
+      "eliteFishChance": 0.2,
+      "campfireCdSec": 75
+    },
+    "contactDmgMult": 0.55,
+    "audio": {
+      "masterVolume": 0.8
+    },
+    "feedback": {
+      "flashSec": 0.07,
+      "shakePlayerHurt": 3,
+      "shakeBoss": 10,
+      "hitstopSec": 0.05,
+      "hitstopBossSec": 0.09
+    },
+    "rest": {
+      "healPct": 0.25,
+      "atkPct": 0.06,
+      "coins": 30
+    },
+    "endless": {
+      "waveSec": 60,
+      "hpGrowthPerWave": 0.18,
+      "dmgGrowthPerWave": 0.08,
+      "batchAddPerWave": 0.25,
+      "maxAliveAddPerWave": 1,
+      "maxAliveCap": 24,
+      "intervalMultPerWave": 0.97,
+      "intervalMin": 1.2,
+      "eliteEveryWaves": 2,
+      "bossEveryWaves": 5
+    },
+    "obstacles": {
+      "count": 10,
+      "radiusWreck": 52,
+      "radiusCoral": 40,
+      "minCenterDist": 280,
+      "minCampfireDist": 240,
+      "minGap": 200,
+      "margin": 160,
+      "wreckWeightByLayer": [
+        0.35,
+        0.8,
+        0.2,
+        0.5,
+        0.5
+      ]
+    }
   }
 ]

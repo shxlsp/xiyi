@@ -2,6 +2,7 @@
 //
 // 运动形态仍只有「直线 + 追踪转向」两种；分裂 / 弹射留给技能系统（4.10）做成 ProjectileEffect 参数。
 // 碰撞走 SpatialIndex.queryCircle（先算距离平方，提前退出）。
+import type { PlayerRow } from '../../../data/tables';
 import type { Entity } from '../Entity';
 import type { System } from '../System';
 import type { World } from '../World';
@@ -35,6 +36,14 @@ export class BulletSystem implements System {
             b.x += b.vx * dt;
             b.y += b.vy * dt;
 
+            // 骨墙 / 地图障碍物挡玩家子弹（GDD 7.4；敌方弹幕不挡，祭司自己的墙不挡自己的箭）
+            if (!b.hostile && ((world.walls.length > 0 && world.pointInWall(b.x, b.y, b.radius))
+                || (world.obstacles.length > 0 && world.pointInObstacle(b.x, b.y, b.radius)))) {
+                b.alive = false;
+                b.gone = true;
+                continue;
+            }
+
             if (b.hostile) {
                 this.hitPlayer(world, b, p);
                 continue;
@@ -49,6 +58,10 @@ export class BulletSystem implements System {
                 b.hitIds.push(e.id);
                 world.stats.hits++;
                 world.damage.resolve(world, p, b, e, p.atk * b.mult);
+                if (e.alive && b.frostMark) this.applyFrost(world, p, e);
+                if (b.featherChance > 0 && world.rng.chance(b.featherChance)) {
+                    world.dropPickup('feather', e.x, e.y);
+                }
 
                 if (b.knockback > 0 && e.alive) {
                     const sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
@@ -162,6 +175,33 @@ export class BulletSystem implements System {
         world.events.emit('Splash', { x: b.x, y: b.y, radius: b.splashRadius });
     }
 
+    /**
+     * 衔霜霜印：命中叠 1 层（dur 秒），叠满引爆范围伤害并冻结（GDD 5.4）。
+     * 引爆冻结时长吃【凝霜】水中 +freezeWetPct（与凝潮技能同口径）。
+     */
+    private applyFrost (world: World, p: Entity, e: Entity): void {
+        const trait = world.cfg.get<PlayerRow>('player', p.refId).trait;
+        if (!trait || !trait.frost) return;
+        const f = trait.frost;
+        e.frostStacks++;
+        e.frostTime = f.dur;
+        if (e.frostStacks < f.stacks) return;
+        e.frostStacks = 0;
+        e.frostTime = 0;
+        world.spatial.queryCircle(e.x, e.y, f.radius, splashHits);
+        for (let i = 0; i < splashHits.length; i++) {
+            const t = splashHits[i];
+            if (!t.alive) continue;
+            world.stats.hits++;
+            world.damage.resolve(world, p, p, t, p.atk * f.dmgMult, t.x - e.x, t.y - e.y);
+            if (t.alive) {
+                const wetBonus = trait.freezeWetPct && world.tide.isWet(t) ? 1 + trait.freezeWetPct : 1;
+                world.status.freeze(t, f.freezeTime * wetBonus, 0);
+            }
+        }
+        world.events.emit('Splash', { x: e.x, y: e.y, radius: f.radius });
+    }
+
     /** 敌方弹：只碰玩家，命中即消失。 */
     private hitPlayer (world: World, b: Entity, p: Entity | null): void {
         if (!p || !p.alive) return;
@@ -169,7 +209,7 @@ export class BulletSystem implements System {
         const dy = p.y - b.y;
         const rr = b.radius + p.radius;
         if (dx * dx + dy * dy > rr * rr) return;
-        world.damage.resolve(world, null, b, p, b.atk * b.mult);
+        world.damage.resolve(world, null, b, p, b.atk * b.mult, undefined, undefined, 'bullet');
         b.alive = false;
         b.gone = true;
     }

@@ -17,11 +17,16 @@ export class PickupSystem implements System {
         const list = world.entities;
         // 被动「引潮拾取」：拾取与磁力范围按 pickupPct 放大
         const pickR = row.pickupRange * (1 + p.pickupPct);
-        const magnetR = row.magnetRange * (1 + p.pickupPct);
+        // 沉潮【引潮】：涨潮磁吸范围 +50%（GDD 4.5.4）
+        const magnetTide = row.trait && row.trait.magnetHighTidePct && world.tide.state === 'high'
+            ? 1 + row.trait.magnetHighTidePct : 1;
+        const magnetR = row.magnetRange * (1 + p.pickupPct) * magnetTide;
 
         for (let i = 0; i < list.length; i++) {
             const k = list[i];
             if (k.kind !== 'pickup' || k.gone) continue;
+            // 治疗鱼满血不拾取不磁吸，留在地上等需要时再吃（品类惯例，避免浪费）
+            if (k.refId === 'heal_fish' && p.hp > p.maxHp * 0.85) continue;
 
             const dx = p.x - k.x;
             const dy = p.y - k.y;
@@ -33,9 +38,10 @@ export class PickupSystem implements System {
                 world.stats.pickups++;
                 const dr = world.cfg.get<DropRow>('drop', k.refId);
                 if (dr.kind === 'heal') {
-                    const heal = Math.round(p.maxHp * (dr.value || 0.25));
-                    p.hp = Math.min(p.maxHp, p.hp + heal);
-                    world.events.emit('PlayerHealed', { amount: heal, x: p.x, y: p.y });
+                    world.healPlayer(Math.round(p.maxHp * (dr.value || 0.25)), 'fish');
+                } else if (dr.kind === 'feather') {
+                    // 残羽：拾骨召鸦灵（满上限时折潮币），其余角色折潮币
+                    if (!world.spawnTraitCrow()) world.coins += dr.value || 3;
                 } else if (dr.kind === 'coin') {
                     world.coins += dr.value || 1;
                 } else {

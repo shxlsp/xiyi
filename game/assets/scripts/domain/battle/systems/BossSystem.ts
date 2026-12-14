@@ -6,7 +6,7 @@
 //   · 所有会掉血的招式都先在 TelegraphSystem 注册预警（GDD 4.4 硬约束）。
 //   · 潮主阶段：生命 66% / 33% 切阶段，切阶段时 1s 无敌 + 清敌方弹幕 + 掉治疗鱼。
 //   · 潮主不受击退，冻结 / 眩晕时长减半（StatusSystem 里按 tier 处理）。
-import type { EnemyMove, EnemyRow } from '../../../data/tables';
+import type { CoreRow, EnemyMove, EnemyRow } from '../../../data/tables';
 import { playAction, setBaseAction } from '../Entity';
 import type { Entity } from '../Entity';
 import type { System } from '../System';
@@ -23,9 +23,13 @@ const CAST_STAGGER = 0.9;
 export class BossSystem implements System {
     readonly name = 'boss';
 
+    /** 全屏循环进行中的招式参数（entity id → move） */
+    private cycleMoves = new Map<number, EnemyMove>();
+
     update (world: World, dt: number): void {
         this.schedule(world);
         this.cast(world, dt);
+        this.cycle(world, dt);
         this.dash(world, dt);
         this.phase(world);
         this.hpLoss(world);
@@ -33,8 +37,46 @@ export class BossSystem implements System {
 
     // ───────── 刷新 ─────────
 
+    /**
+     * 无尽模式调度（第四包）：波次随时间推进并发 EndlessWave；
+     * 每 eliteEveryWaves 波刷一只潮孽（run.elites 轮换）、每 bossEveryWaves 波刷潮主（run.boss），
+     * 同波只刷一次；潮主在场时不叠刷新潮主（等击杀后下一周期）。
+     */
+    private scheduleEndless (world: World): void {
+        const ecfg = world.cfg.get<CoreRow>('core', 'core').endless;
+        const wave = Math.floor(world.time / ecfg.waveSec) + 1;
+        if (wave > world.endlessWave) {
+            world.endlessWave = wave;
+            world.events.emit('EndlessWave', { wave, time: world.time });
+        }
+        const run = world.run;
+        if (wave > 1 && wave % ecfg.eliteEveryWaves === 0 && world.endlessEliteWave !== wave) {
+            world.endlessEliteWave = wave;
+            const elites = run.elites;
+            if (elites && elites.length > 0) {
+                const item = elites[world.endlessEliteIdx % elites.length];
+                world.endlessEliteIdx++;
+                this.spawnElite(world, item.id);
+            }
+        }
+        if (run.boss && wave > 1 && wave % ecfg.bossEveryWaves === 0
+            && world.endlessBossWave !== wave && !(world.boss && world.boss.alive)) {
+            world.endlessBossWave = wave;
+            world.bossSpawned = true;
+            const b = world.spawnEnemy(run.boss);
+            if (b) {
+                world.boss = b;
+                world.events.emit('BossSpawned', { id: b.id, refId: b.refId, name: world.cfg.get<EnemyRow>('enemy', b.refId).name });
+            }
+        }
+    }
+
     /** 潮孽按 run.elites 时刻表刷；层末（time ≥ duration）刷潮主，之后不再按时间结束。 */
     private schedule (world: World): void {
+        if (world.endless) {
+            this.scheduleEndless(world);
+            return;
+        }
         const run = world.run;
         const elites = run.elites;
         if (elites) {
@@ -78,8 +120,8 @@ export class BossSystem implements System {
             if (e.invulnT > 0) e.invulnT -= dt;
             const cds = e.moveCds;
             for (let k = 0; k < cds.length; k++) if (cds[k] > 0) cds[k] -= dt;
-            // 冻结 / 眩晕 / 前摇 / 冲撞中不出招
-            if (e.freezeTime > 0 || e.stunTime > 0 || e.busyT > 0 || e.dashLeft > 0) continue;
+            // 冻结 / 眩晕 / 前摇 / 冲撞 / 全屏循环中不出招
+            if (e.freezeTime > 0 || e.stunTime > 0 || e.busyT > 0 || e.dashLeft > 0 || e.cycleT > 0) continue;
             const row = world.cfg.get<EnemyRow>('enemy', e.refId);
             const moves = row.moves;
             if (!moves) continue;
@@ -188,7 +230,8 @@ export class BossSystem implements System {
                     if (!e.alive || pool.length === 0) return;
                     for (let i = 0; i < n; i++) {
                         const pick = pool[world.rng.int(0, pool.length - 1)];
-                        world.spawnEnemy(pick.id);
+                        const s = world.spawnEnemy(pick.id);
+                        if (s) s.summoned = true;
                     }
                 });
                 break;
@@ -259,8 +302,148 @@ export class BossSystem implements System {
                 e.busyT = m.dur || 4;
                 setBaseAction(e, 'idle');
                 break;
+            case 'boneWall':
+                this.boneWall(world, e, m, warn, ang);
+                break;
+            case 'cycle':
+                // 全屏循环：进入循环状态，之后由 cycle() 按 interval 步进
+                e.cycleT = m.dur || 12;
+                e.cycleStep = 0;
+                e.cycleNext = 0;
+                this.cycleMoves.set(e.id, m);
+                world.events.emit('BossCycle', { id: e.id, dur: e.cycleT });
+                break;
+            case 'tideForce':
+            case 'tideField': {
+                // 召雾（强制涨潮）/ 掀潮（全场水域）：warn 秒后改潮位（GDD 4.5.4）
+                const fullField = m.kind === 'tideField';
+                const dur = m.dur || 12;
+                world.after(warn, () => {
+                    if (!e.alive) return;
+                    world.tide.force(world, 'high', dur, fullField);
+                });
+                break;
+            }
             default:
                 break;
+        }
+    }
+
+    /**
+     * 骨墙（鲸骨祭司 P1，GDD 7.4）：在祭司与玩家之间生成 n 段骨墙，
+     * 挡移动与玩家子弹，持续 life 秒。先白条预警 warn 秒再立墙（危险先可读）。
+     */
+    private boneWall (world: World, e: Entity, m: EnemyMove, warn: number, ang: number): void {
+        const p = world.player;
+        if (!p) return;
+        const n = m.n || 3;
+        const len = m.len || 230;
+        const width = m.width || 38;
+        const life = m.life || 6;
+        const dx = p.x - e.x;
+        const dy = p.y - e.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const bx = e.x + (dx / dist) * dist * 0.55;
+        const by = e.y + (dy / dist) * dist * 0.55;
+        const px = -dy / dist;
+        const py = dx / dist;
+        const ar = world.arena;
+        const placements: { x: number; y: number; ang: number }[] = [];
+        for (let i = 0; i < n; i++) {
+            const off = i - (n - 1) / 2;
+            const x = Math.max(ar.minX + 60, Math.min(ar.maxX - 60, bx + px * off * len * 0.8));
+            const y = Math.max(ar.minY + 60, Math.min(ar.maxY - 60, by + py * off * len * 0.8));
+            const wang = ang + Math.PI / 2 + off * 0.55;
+            placements.push({ x, y, ang: wang });
+            const tg = makeTelegraph(world.nextFxId(), e, 'bar', warn, 0);
+            tg.x = x - Math.cos(wang) * len / 2;
+            tg.y = y - Math.sin(wang) * len / 2;
+            tg.ang = wang;
+            tg.len = len;
+            tg.width = width;
+            tg.color = 'white';
+            world.telegraphs.push(tg);
+        }
+        world.after(warn, () => {
+            for (let i = 0; i < placements.length; i++) {
+                world.walls.push({
+                    id: world.nextFxId(),
+                    x: placements[i].x,
+                    y: placements[i].y,
+                    ang: placements[i].ang,
+                    len,
+                    width,
+                    life,
+                    maxLife: life,
+                });
+            }
+            // 墙数上限：防止多次释放堆满场（最旧的先塌）
+            while (world.walls.length > 9) world.walls.shift();
+            world.events.emit('BoneWall', { count: placements.length });
+        });
+    }
+
+    /**
+     * 全屏循环（蚀潮之影 P3，GDD 7.4）：弹幕 → 落羽 → 冲撞循环，间隔 interval 秒，
+     * 持续 dur 秒；期间潮主不出其他招式。每段都走正常预警（4.4 硬约束）。
+     */
+    private cycle (world: World, dt: number): void {
+        const p = world.player;
+        const list = world.entities;
+        for (let i = 0; i < list.length; i++) {
+            const e = list[i];
+            if (e.kind !== 'enemy' || e.cycleT <= 0) continue;
+            if (!e.alive) {
+                e.cycleT = 0;
+                this.cycleMoves.delete(e.id);
+                continue;
+            }
+            e.cycleT -= dt;
+            e.cycleNext -= dt;
+            if (e.cycleT <= 0) {
+                this.cycleMoves.delete(e.id);
+                continue;
+            }
+            if (e.cycleNext > 0 || !p || !p.alive) continue;
+            const m = this.cycleMoves.get(e.id);
+            if (!m) continue;
+            e.cycleNext = m.interval || 2;
+            const warn = m.warn === undefined ? 0.8 : m.warn;
+            const dmg = m.cycleDmg || [52, 56, 60];
+            const ang = Math.atan2(p.y - e.y, p.x - e.x);
+            e.busyT = Math.max(e.busyT, 1.2);
+            playAction(e, 'attack', warn);
+            if (e.cycleStep === 0) {
+                // 弹幕：12 发扇形悬停
+                this.volley(world, e, {
+                    id: m.id, kind: 'volley', phase: m.phase, cd: m.cd, warn,
+                    pattern: 'fan', bullets: 12, spread: 1.6, bulletId: 'bone_arrow',
+                    speed: 250, hover: 0.5, dmg: dmg[0],
+                }, ang, warn);
+            } else if (e.cycleStep === 1) {
+                // 落羽：玩家周围 6 处红圈
+                for (let k = 0; k < 6; k++) {
+                    const tg = makeTelegraph(world.nextFxId(), e, 'circle', warn, dmg[1]);
+                    tg.r = 75;
+                    const a = world.rng.range(0, Math.PI * 2);
+                    const d = world.rng.range(0, 340);
+                    const ar = world.arena;
+                    tg.x = Math.max(ar.minX + tg.r, Math.min(ar.maxX - tg.r, p.x + Math.cos(a) * d));
+                    tg.y = Math.max(ar.minY + tg.r, Math.min(ar.maxY - tg.r, p.y + Math.sin(a) * d));
+                    world.telegraphs.push(tg);
+                }
+            } else {
+                // 冲撞：长条预警后冲锋
+                const tg = makeTelegraph(world.nextFxId(), e, 'bar', warn, dmg[2]);
+                tg.len = 600;
+                tg.width = 110;
+                tg.ang = ang;
+                tg.dash = true;
+                tg.dashSpeed = 720;
+                tg.dashStun = 1.5;
+                world.telegraphs.push(tg);
+            }
+            e.cycleStep = (e.cycleStep + 1) % 3;
         }
     }
 
@@ -338,9 +521,14 @@ export class BossSystem implements System {
             const stepLen = sp * dt;
             const nx = e.x + e.dashVx * dt;
             const ny = e.y + e.dashVy * dt;
-            const hitWall = nx < ar.minX + e.radius || nx > ar.maxX - e.radius || ny < ar.minY + e.radius || ny > ar.maxY - e.radius;
-            e.x = Math.max(ar.minX + e.radius, Math.min(ar.maxX - e.radius, nx));
-            e.y = Math.max(ar.minY + e.radius, Math.min(ar.maxY - e.radius, ny));
+            const hitArena = nx < ar.minX + e.radius || nx > ar.maxX - e.radius || ny < ar.minY + e.radius || ny > ar.maxY - e.radius;
+            // 骨墙同样能拦冲撞（大世界里场地边缘太远，骨墙成为撞墙眩晕的触发物）
+            const hitBone = world.walls.length > 0 && world.pointInWall(nx, ny, e.radius * 0.6);
+            const hitWall = hitArena || hitBone;
+            if (!hitBone) {
+                e.x = Math.max(ar.minX + e.radius, Math.min(ar.maxX - e.radius, nx));
+                e.y = Math.max(ar.minY + e.radius, Math.min(ar.maxY - e.radius, ny));
+            }
             e.dashLeft -= stepLen;
             setBaseAction(e, 'move');
 
@@ -350,7 +538,7 @@ export class BossSystem implements System {
                 const touch = e.radius + p.radius;
                 if (dx * dx + dy * dy <= touch * touch) {
                     e.dashHit = true;
-                    world.damage.resolve(world, null, e, p, e.dashDmg, e.dashVx, e.dashVy);
+                    world.damage.resolve(world, null, e, p, e.dashDmg, e.dashVx, e.dashVy, 'dash');
                 }
             }
             if (hitWall || e.dashLeft <= 0) {

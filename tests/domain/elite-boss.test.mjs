@@ -136,12 +136,17 @@ test('阶段转换：66% / 33% 切阶段，1s 无敌 + 清敌方弹幕 + 掉治�
   run(w, 0.2);
   const b = w.boss;
   b.invulnT = 0;
+  // 第三包刷怪环收缩后潮主出生更近：挪远并面朝玩家，避免武器干扰与背击倍率污染阶段阈值
+  b.x = 0; b.y = 900; b.px = 0; b.py = 900;
+  b.facingX = 0; b.facingY = -1;
+  w.player.vx = 0; w.player.vy = 0;
   // 先造几颗敌弹
   for (let i = 0; i < 5; i++) w.spawnBullet('bone_arrow', b, i, 1);
   const hostileBefore = w.entities.filter((x) => x.kind === 'bullet' && x.hostile && x.alive).length;
   assert.ok(hostileBefore > 0);
 
-  w.damage.resolve(w, w.player, w.player, b, b.maxHp * 0.4); // 打到 60%
+  // 直接压血线到阶段阈值（resolve 的背击/护甲倍率与出生朝向耦合，第三包刷怪环变化后不稳定）
+  b.hp = Math.round(b.maxHp * 0.6);
   run(w, 0.05); // 阶段判定在 BossSystem 的下一步里跑
   assert.equal(b.phase, 1, '应该进阶段 2');
   assert.ok(b.invulnT > 0, '切阶段应有无敌');
@@ -155,7 +160,7 @@ test('阶段转换：66% / 33% 切阶段，1s 无敌 + 清敌方弹幕 + 掉治�
   assert.equal(b.hp, hp, '无敌期间伤害应为 0');
 
   b.invulnT = 0;
-  w.damage.resolve(w, w.player, w.player, b, b.maxHp * 0.3); // 打到 30%
+  b.hp = Math.round(b.maxHp * 0.3);
   run(w, 0.05);
   assert.equal(b.phase, 2, '应该进阶段 3');
 });
@@ -231,7 +236,8 @@ test('16 种招式全部能放：跑 20 秒不抛错、预警与伤害都出现�
   for (const id of ids) {
     const { world: w2 } = world(31, 'layer1');
     w2.spawnTimer = 1e9;
-    const e = w2.spawnEnemy(id);
+    const e = w2.spawnEnemyAt(id, 300, 0); // 大世界刷怪在屏幕外；本测试测招式，直接刷在近处
+    e.maxHp = 1e6; e.hp = 1e6; // 别被玩家打死，专测招式
     e.phase = 2; // 全部阶段都放
     for (let i = 0; i < e.moveCds.length; i++) e.moveCds[i] = 0.2 * i;
     pin(w2, 120, 0);
@@ -242,7 +248,8 @@ test('16 种招式全部能放：跑 20 秒不抛错、预警与伤害都出现�
     telegraphs += w2.telegraphs.length;
     damaged += 1e6 - w2.player.hp;
     assert.ok(e.alive || w2.ended, `${id} 跑 20 秒不应抛错`);
-    assert.ok(1e6 - w2.player.hp > 0, `${id} 的招式应该能打到人`);
+    // 用承伤统计判（第二包回血来源增多，hp 差会被回血/升级抵消）
+    assert.ok(w2.stats.damageTaken > 0, `${id} 的招式应该能打到人`);
     void hp0;
   }
   assert.ok(telegraphs >= 0);
@@ -253,7 +260,7 @@ test('蚀羽领域：诅咒期间技能冷却变长', () => {
   const { world: w } = world(37, 'layer5');
   const b = w.spawnEnemy('shichaozhiying');
   b.phase = 2;
-  b.moveCds = [99, 99, 99, 0, 99]; // 只让 curse 放
+  b.moveCds = [99, 99, 99, 99, 0, 99]; // 只让 curse 放（全屏循环插入后 curse 是第 5 招）
   run(w, 1.5);
   assert.ok(w.player.curseT > 0, '应被诅咒');
   assert.ok(w.player.curseCdr > 0);

@@ -2,7 +2,7 @@
 //
 // 关键帧 + 代码补间（美术线已定）：每个动作 1–2 帧，12fps 切帧；位移走 alpha 插值。
 // 表现层不改领域数据，也不自己算战斗逻辑。
-import { Node, Sprite } from 'cc';
+import { Color, Node, Sprite } from 'cc';
 import { Res } from '../core/Res';
 import { AssetInfo, FrameInfo } from '../core/Manifest';
 import { FILL_CONTENT, VIEW_SKINS } from './ViewAssets';
@@ -97,6 +97,13 @@ export class EntityView {
         this.node.setScale(scale, scale, 1);
     }
 
+    /** 受击闪白的近似（第三包）：Sprite 颜色无法过曝，用短暂放大弹跳 + 暖白染色代替。 */
+    setPop (mult: number): void {
+        const s = this.node.scale;
+        const sign = s.x < 0 ? -1 : 1;
+        this.node.setScale(sign * this.baseScale * mult, this.baseScale * mult, 1);
+    }
+
     /** 敌人头顶小血条（用真实 UI 贴图 + FILLED 裁切，不自己画）。 */
     addHpBar (width: number): void {
         const asset = Res.assetBySkin(VIEW_SKINS.fillCommon);
@@ -113,6 +120,11 @@ export class EntityView {
         barNode.setScale(width / FILL_CONTENT.w, 4 / FILL_CONTENT.h, 1);
         this.bar = sp;
         this.barReady = true;
+    }
+
+    /** 染色（无敌期闪烁等）；传 null 恢复原色。 */
+    setTint (color: Color | null): void {
+        this.sprite.color = color || Color.WHITE;
     }
 
     setHp (ratio: number): void {
