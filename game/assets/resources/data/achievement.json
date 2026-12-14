@@ -18,5 +18,55 @@
       "waves": 30
     },
     "rewardCrystal": 100
+  },
+  {
+    "id": "churumang",
+    "name": "初入秘境",
+    "desc": "完成第 1 局远征",
+    "cond": {
+      "type": "runs",
+      "count": 1
+    },
+    "rewardCrystal": 10
+  },
+  {
+    "id": "baizhan",
+    "name": "百斩",
+    "desc": "累计击杀 100 只潮生怪",
+    "cond": {
+      "type": "kills",
+      "count": 100
+    },
+    "rewardCrystal": 20
+  },
+  {
+    "id": "qianzhan",
+    "name": "千斩",
+    "desc": "累计击杀 1000 只潮生怪",
+    "cond": {
+      "type": "kills",
+      "count": 1000
+    },
+    "rewardCrystal": 60
+  },
+  {
+    "id": "pocengzhe",
+    "name": "破层者",
+    "desc": "通关第 1 层",
+    "cond": {
+      "type": "clear",
+      "layer": 1
+    },
+    "rewardCrystal": 20
+  },
+  {
+    "id": "dengding",
+    "name": "登顶汐翼",
+    "desc": "通关第 5 层",
+    "cond": {
+      "type": "clear",
+      "layer": 5
+    },
+    "rewardCrystal": 100
   }
 ]

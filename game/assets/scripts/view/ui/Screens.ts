@@ -7,7 +7,7 @@
 import { Label, Node, tween, Vec3 } from 'cc';
 import { audio } from '../../core/AudioService';
 import { ConfigManager } from '../../data/ConfigManager';
-import { AchievementRow, CurrencyId, EnemyRow, PlayerRow, RunRow, ShopRow, SkillRow, TalentRow } from '../../data/tables';
+import { AchievementRow, CurrencyId, DailyRow, EnemyRow, PlayerRow, RunRow, ShopRow, SkillRow, TalentRow } from '../../data/tables';
 import { CURRENCY_NAME, GACHA, GachaResult, Meta, SettleResult } from '../../meta/Meta';
 import { SAVE_VERSION } from '../../meta/Save';
 import { Screen } from '../Screen';
@@ -24,11 +24,11 @@ const CARD_SKIN: { [rarity: string]: string } = {
 const CARD_SKIN_AWAKE = 'uic:uic_card_awake';
 
 /** menu 是旧名（结算/放弃本局等老调用点），等价 home。layer 是主页下的选层子页，高亮主页 tab。 */
-export type ScreenName = 'menu' | 'home' | 'char' | 'layer' | 'shop' | 'gacha' | 'settings';
+export type ScreenName = 'menu' | 'home' | 'char' | 'layer' | 'shop' | 'gacha' | 'settings' | 'achieve';
 export type TabName = 'char' | 'shop' | 'home' | 'gacha' | 'settings';
 
 /** 游戏版本号（设置页「关于」展示；发版时改这里） */
-export const GAME_VERSION = '0.5.0';
+export const GAME_VERSION = '0.6.0';
 
 /** 底部 tab 栏高度与安全区留白（竖屏底部手势区，内容区不要侵入 barTop 以下） */
 export const TAB_BAR_H = 118;
@@ -134,12 +134,13 @@ export class Screens {
             else if (target === 'layer') Screens.layer(panel, host, vis);
             else if (target === 'shop') Screens.shop(panel, host, vis, arg);
             else if (target === 'gacha') Screens.gacha(panel, host, vis, arg);
+            else if (target === 'achieve') Screens.achieve(panel, host, vis);
             else Screens.settings(panel, host, vis);
             st.panels[target] = panel;
         }
         for (const k in st.panels) st.panels[k].active = k === target;
         st.current = target;
-        Screens.buildTabBar(shell, host, vis, target === 'layer' ? 'home' : (target as TabName));
+        Screens.buildTabBar(shell, host, vis, (target === 'layer' || target === 'achieve') ? 'home' : (target as TabName));
         UiKit.pruneTaps();
     }
 
@@ -319,8 +320,25 @@ export class Screens {
             sub: `${char.name} 出战 · 第 ${run.index} 层 ${run.name}`,
             onTap: () => host.startBattle(char.id, run.id),
         });
-        UiKit.text(root, `累计击杀 ${meta.data.totalKills} · 总局数 ${meta.data.runs}`,
-            0, bottom + TAB_BAR_H + TAB_SAFE_BOTTOM + 34, 15, UI_COLORS.sub);
+        const statsY = bottom + TAB_BAR_H + TAB_SAFE_BOTTOM + 34;
+        const dailyRows = host.cfg.table<DailyRow>('daily');
+        let claimable = 0;
+        for (let i = 0; i < dailyRows.length; i++) {
+            if (!meta.dailyClaimed(dailyRows[i].id) && meta.dailyProgress(dailyRows[i]) >= dailyRows[i].target) claimable++;
+        }
+        const stats = UiKit.box(root, 560, 44, 0, statsY, UI_COLORS.panel, 200, 12,
+            claimable > 0 ? UI_COLORS.gold : UI_COLORS.line);
+        UiKit.text(stats, claimable > 0
+            ? `每日任务有 ${claimable} 个奖励可领 ›`
+            : `成就 ${meta.data.achievements.length}/${host.cfg.table<AchievementRow>('achievement').length} · 每日任务 ›`,
+            0, 0, 17, claimable > 0 ? UI_COLORS.gold : UI_COLORS.sub);
+        UiKit.tap(stats, 'home-achieve', () => host.show('achieve'));
+        if (meta.data.runs === 0) {
+            // 新手引导（第六包）：首局前主页气泡，点开始游戏即进入教学局内提示
+            const bubble = UiKit.box(root, 620, 76, 0, top - 252, 0x17394a, 245, 16, UI_COLORS.accent);
+            UiKit.bold(UiKit.text(bubble, '第一次远征：拖动屏幕移动，武器会自动攻击', 0, 16, 20, 0xffffff));
+            UiKit.text(bubble, '涨潮时站进光圈、避开红色预警，撑满时长即通关', 0, -18, 17, UI_COLORS.accent);
+        }
     }
 
     // ───────── 角色 ─────────
@@ -531,11 +549,15 @@ export class Screens {
                 const card = UiKit.box(root, cardW, cardH, x, y,
                     maxed ? 0x1d2b26 : UI_COLORS.panel, 248, 16,
                     maxed ? UI_COLORS.gold : UI_COLORS.line);
-                // 图标位：首字徽记（无天赋图标资产，色块+文字占位）
-                UiKit.box(card, 56, 56, -cardW / 2 + 44, 38,
-                    maxed ? 0x3a3220 : 0x17394a, 255, 14, maxed ? UI_COLORS.gold : UI_COLORS.accent);
-                UiKit.bold(UiKit.text(card, row.name.charAt(0), -cardW / 2 + 44, 38, 30,
-                    maxed ? UI_COLORS.gold : UI_COLORS.accent));
+                // 天赋图标（第六包资产 uic_talent_icon_*；缺图退回首字徽记）
+                const tIcon = UiKit.iconFit(card, `uic:uic_talent_icon_${row.id}`,
+                    -cardW / 2 + 44, 38, 60, 60);
+                if (!tIcon) {
+                    UiKit.box(card, 56, 56, -cardW / 2 + 44, 38,
+                        maxed ? 0x3a3220 : 0x17394a, 255, 14, maxed ? UI_COLORS.gold : UI_COLORS.accent);
+                    UiKit.bold(UiKit.text(card, row.name.charAt(0), -cardW / 2 + 44, 38, 30,
+                        maxed ? UI_COLORS.gold : UI_COLORS.accent));
+                }
                 UiKit.bold(UiKit.textLeft(card, row.name, -cardW / 2 + 84, 52, 160, 25, 0xffffff));
                 UiKit.textRight(card, `Lv ${lv}/${row.maxLevel}`, cardW / 2 - 16, 52, 110, 18,
                     maxed ? UI_COLORS.gold : UI_COLORS.accent);
@@ -938,6 +960,67 @@ export class Screens {
         return root;
     }
 
+    // ───────── 成就 / 每日任务（第六包）─────────
+
+    private static achieve (root: Node, host: ScreenHost, vis: { w: number; h: number }): void {
+        const top = vis.h / 2;
+        const meta = host.meta;
+        Screens.backdrop(root, vis, 200);
+        Screens.header(root, host, vis, '成就与每日任务', 'home');
+        Screens.currencies(root, meta, top - 130, ['chaobi', 'chaojing', 'choujiangquan']);
+
+        let y = top - 200;
+        UiKit.bold(UiKit.textLeft(root, '每日任务（次日重置）', -330, y, 400, 24, UI_COLORS.gold));
+        y -= 34;
+        const daily = host.cfg.table<DailyRow>('daily');
+        for (let i = 0; i < daily.length; i++) {
+            const row = daily[i];
+            const prog = Math.min(meta.dailyProgress(row), row.target);
+            const done = prog >= row.target;
+            const claimed = meta.dailyClaimed(row.id);
+            const card = UiKit.box(root, 680, 104, 0, y - 52, UI_COLORS.panel, 245, 16,
+                claimed ? UI_COLORS.line : (done ? UI_COLORS.gold : UI_COLORS.line));
+            UiKit.bold(UiKit.textLeft(card, row.name, -310, 26, 300, 23, claimed ? UI_COLORS.sub : 0xffffff));
+            UiKit.textLeft(card, `${row.desc}（${prog}/${row.target}）`, -310, -8, 440, 17, UI_COLORS.sub);
+            UiKit.progressBar(card, -95, -36, 430, row.target > 0 ? prog / row.target : 0);
+            UiKit.actionButton(card, `daily-${row.id}`,
+                claimed ? '已领取' : (done ? '领取' : '未达成'), 252, 0, {
+                    w: 150, h: 64,
+                    state: claimed ? 'maxed' : (done ? 'primary' : 'disabled'),
+                    sub: `+${row.reward.amount} ${CURRENCY_NAME[row.reward.currency]}`,
+                    size: 20,
+                    onTap: () => {
+                        const res = meta.claimDaily(row.id);
+                        if (!res.ok) host.toast(res.reason || '领取失败');
+                        else {
+                            audio.play('cardChoose');
+                            host.toast(`领取 +${row.reward.amount} ${CURRENCY_NAME[row.reward.currency]}`);
+                            Screens.dropPanel(root, 'home');
+                            host.show('achieve', { refresh: true });
+                        }
+                    },
+                });
+            y -= 122;
+        }
+
+        y -= 16;
+        const achs = host.cfg.table<AchievementRow>('achievement');
+        UiKit.bold(UiKit.textLeft(root, `成就（${meta.data.achievements.length}/${achs.length}）`, -330, y, 400, 24, UI_COLORS.gold));
+        y -= 34;
+        for (let i = 0; i < achs.length; i++) {
+            const a = achs[i];
+            const done = meta.achievementDone(a.id);
+            const card = UiKit.box(root, 680, 84, 0, y - 42, done ? 0x1d2b26 : UI_COLORS.panel, 240, 14,
+                done ? UI_COLORS.gold : UI_COLORS.line);
+            UiKit.bold(UiKit.textLeft(card, done ? `✓ ${a.name}` : a.name, -310, 16, 320, 22,
+                done ? UI_COLORS.gold : UI_COLORS.text));
+            UiKit.textLeft(card, a.desc, -310, -18, 440, 17, UI_COLORS.sub);
+            UiKit.textRight(card, done ? '已达成' : `奖励 ${a.rewardCrystal} 潮晶`, 310, 0, 200, 18,
+                done ? UI_COLORS.accent : UI_COLORS.sub);
+            y -= 98;
+        }
+    }
+
     // ───────── 结算 ─────────
 
     static result (parent: Node, host: ScreenHost, info: ResultInfo): Node {
@@ -977,7 +1060,22 @@ export class Screens {
         }
         if (!s.firstClear && !s.achievements.length && !s.characters.length) {
             UiKit.text(panel, cleared ? '潮币已入账' : '失败也有击杀奖励', 0, y, 18, UI_COLORS.sub);
+            y -= 34;
         }
+        // 下一目标（第六包）：最近的未达成成就 / 每日任务进度
+        const achs = host.cfg.table<AchievementRow>('achievement');
+        let nextGoal = '';
+        for (let i = 0; i < achs.length && !nextGoal; i++) {
+            if (!host.meta.achievementDone(achs[i].id)) nextGoal = `下一成就：${achs[i].name}（${achs[i].desc}）`;
+        }
+        const dailyRows = host.cfg.table<DailyRow>('daily');
+        let claimable = 0;
+        for (let i = 0; i < dailyRows.length; i++) {
+            if (!host.meta.dailyClaimed(dailyRows[i].id)
+                && host.meta.dailyProgress(dailyRows[i]) >= dailyRows[i].target) claimable++;
+        }
+        if (claimable > 0) nextGoal = `每日任务有 ${claimable} 个奖励可领（主页下方入口）`;
+        if (nextGoal && y > -90) UiKit.text(panel, nextGoal, 0, y, 17, UI_COLORS.sub);
 
         if (info.nextLayerId) {
             UiKit.button(panel, 'result-next', '下一层', 0, -120, {

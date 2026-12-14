@@ -563,7 +563,8 @@ export interface AchievementRow {
     name: string;
     desc: string;
     /** 达成条件；endlessWaves 在无尽模式接入前不会达成 */
-    cond: { type: 'clear'; layer: number } | { type: 'endlessWaves'; waves: number };
+    cond: { type: 'clear'; layer: number } | { type: 'endlessWaves'; waves: number }
+        | { type: 'kills'; count: number } | { type: 'runs'; count: number };
     /** 首次达成奖励的潮晶 */
     rewardCrystal: number;
 }
@@ -700,4 +701,14 @@ export interface SkillRow {
     /** 被动技能每层效果与层数上限 */
     effect?: PassiveEffect;
     maxLevel?: number;
+}
+
+/** 每日任务（第六包）：metric 为当日累计口径，跨天清零，奖励只发游戏内货币 */
+export interface DailyRow {
+    id: string;
+    name: string;
+    desc: string;
+    metric: 'runs' | 'kills' | 'clears';
+    target: number;
+    reward: { currency: CurrencyId; amount: number };
 }

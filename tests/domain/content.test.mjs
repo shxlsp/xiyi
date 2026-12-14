@@ -337,9 +337,10 @@ test('结算：通关第 3 层达成成就「雾中行者」并奖励 40 潮晶'
   m.data.cleared = 2;
   const crystal0 = m.data.crystal;
   const r = m.settle(cfg.get('run', 'layer3'), { kills: 50, cleared: true, time: 150 });
-  assert.deepEqual(r.achievements, ['wuzhongxingzhe']);
-  assert.equal(r.crystal, 40);
-  assert.equal(m.data.crystal, crystal0 + 40);
+  // 第六包成就扩展：同局还会达成初入秘境/破层者
+  assert.ok(r.achievements.includes('wuzhongxingzhe'));
+  assert.equal(r.crystal, 40 + 10 + 20);
+  assert.equal(m.data.crystal, crystal0 + r.crystal);
   // 衔霜还要累计 1000 击杀
   assert.equal(m.ownsCharacter(cfg.get('player', 'xianshuang')), false);
   m.data.totalKills = 1000;

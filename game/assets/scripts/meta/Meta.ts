@@ -3,7 +3,7 @@
 // 零 cc 依赖：配置走 ConfigManager，存储走 KV 接口，所以整套逻辑能在 Node 里单测。
 // 表现层只调这里的接口，不自己算钱、不自己判断解锁。
 import { ConfigManager } from '../data/ConfigManager';
-import { AchievementRow, CurrencyId, PlayerRow, RunRow, ShopRow, SkillRow, TalentRow, UnlockCond } from '../data/tables';
+import { AchievementRow, CurrencyId, DailyRow, PlayerRow, RunRow, ShopRow, SkillRow, TalentRow, UnlockCond } from '../data/tables';
 import { RunMods } from '../domain/battle/World';
 import { defaultSave, defaultSettings, KV, loadSave, SaveData, Settings, writeSave } from './Save';
 
@@ -122,6 +122,8 @@ export class Meta {
         if (this.data.daily.date === today) return false;
         this.data.daily.date = today;
         this.data.daily.exchange = {};
+        this.data.daily.tasks = { runs: 0, kills: 0, clears: 0 };
+        this.data.daily.claimed = [];
         this.save();
         return true;
     }
@@ -135,6 +137,34 @@ export class Meta {
     private addCurrency (id: CurrencyId, n: number): void {
         const f = FIELD[id];
         (this.data as any)[f] = (this.data[f] as number) + n;
+    }
+
+    // ───────── 每日任务（第六包）─────────
+
+    /** 每日任务当日进度（封顶 target 展示由界面做，这里给原始累计） */
+    dailyProgress (row: DailyRow): number {
+        return this.data.daily.tasks[row.metric] || 0;
+    }
+
+    dailyClaimed (id: string): boolean {
+        return this.data.daily.claimed.indexOf(id) >= 0;
+    }
+
+    /** 领取每日任务奖励：达成且未领才发，只发游戏内货币。 */
+    claimDaily (id: string): OpResult {
+        const row = this.cfg.find<DailyRow>('daily', id);
+        if (!row) return { ok: false, reason: '没有这个任务' };
+        if (this.dailyClaimed(id)) return { ok: false, reason: '今日已领取' };
+        if (this.dailyProgress(row) < row.target) return { ok: false, reason: '任务未达成' };
+        this.addCurrency(row.reward.currency, row.reward.amount);
+        this.data.daily.claimed.push(id);
+        this.save();
+        return { ok: true };
+    }
+
+    /** 成就是否已达成 */
+    achievementDone (id: string): boolean {
+        return this.data.achievements.indexOf(id) >= 0;
     }
 
     // ───────── 天赋（GDD 11.1）─────────
@@ -516,6 +546,9 @@ export class Meta {
         this.data.xiyu += xiyu;
         this.data.totalKills += input.kills;
         this.data.runs++;
+        this.data.daily.tasks.runs++;
+        this.data.daily.tasks.kills += input.kills;
+        if (input.cleared) this.data.daily.tasks.clears++;
 
         const firstClear = input.cleared && run.index > this.data.cleared;
         if (firstClear) this.data.cleared = run.index;
@@ -526,8 +559,11 @@ export class Meta {
         for (let i = 0; i < list.length; i++) {
             const a = list[i];
             if (this.data.achievements.indexOf(a.id) >= 0) continue;
-            // endlessWaves：无尽模式未接入，暂不判定
-            if (a.cond.type === 'clear' && input.cleared && run.index >= a.cond.layer) {
+            const met = (a.cond.type === 'clear' && input.cleared && run.index >= a.cond.layer)
+                || (a.cond.type === 'kills' && this.data.totalKills >= a.cond.count)
+                || (a.cond.type === 'runs' && this.data.runs >= a.cond.count);
+            // endlessWaves：无尽模式结算走 recordEndless，暂不在此判定
+            if (met) {
                 this.data.achievements.push(a.id);
                 crystal += a.rewardCrystal;
                 achievements.push(a.id);

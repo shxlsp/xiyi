@@ -227,6 +227,16 @@ export const SCHEMAS: { [table: string]: TableSchema } = {
             rewardCrystal: NUM(0),
         },
     },
+    daily: {
+        fields: {
+            id: { type: 'string', required: true },
+            name: { type: 'string', required: true },
+            desc: { type: 'string', required: true },
+            metric: { type: 'string', required: true, oneOf: ['runs', 'kills', 'clears'] },
+            target: NUM(1),
+            reward: { type: 'object', required: true },
+        },
+    },
     shop: {
         fields: {
             id: { type: 'string', required: true },

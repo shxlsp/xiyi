@@ -1,0 +1,23 @@
+{
+  "id": "uic_tab_icon_home",
+  "tier": "uic",
+  "stage": "trial",
+  "fps": 12,
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "size": [
+    96,
+    96
+  ],
+  "palette": "default",
+  "source": {
+    "method": "manual",
+    "model": "tools/gen-ui.mjs",
+    "draft": "tools/gen-ui.mjs",
+    "date": "2026-12-14",
+    "note": "脚本程序化绘制（底部 tab 图标·主页）。UI 组件要求像素级对齐与三态一致，不走 AI 生图。"
+  },
+  "file": "uic_uic_tab_icon_home.png"
+}

@@ -47,6 +47,10 @@ export interface DailyState {
     date: string;
     /** 兑换项 id → 今日已获得数量（按 to 币种计） */
     exchange: { [id: string]: number };
+    /** 每日任务当日累计（第六包） */
+    tasks: { runs: number; kills: number; clears: number };
+    /** 每日任务已领取 id（第六包） */
+    claimed: string[];
 }
 
 export interface SaveData {
@@ -110,7 +114,7 @@ export function defaultSave (): SaveData {
         runs: 0,
         selectedChar: 'axi',
         selectedLayer: 'layer1',
-        daily: { date: '', exchange: {} },
+        daily: { date: '', exchange: {}, tasks: { runs: 0, kills: 0, clears: 0 }, claimed: [] },
         settings: defaultSettings(),
         unlockedSkills: [],
         gachaPity: 0,

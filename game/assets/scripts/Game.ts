@@ -30,7 +30,7 @@ import { UiKit } from './view/ui/UiKit';
 const { ccclass } = _decorator;
 
 /** 主包配置表（方案 4.1：启动时一次性加载） */
-const TABLES = ['core', 'player', 'enemy', 'bullet', 'drop', 'level', 'run', 'talent', 'shop', 'achievement', 'skill'];
+const TABLES = ['core', 'player', 'enemy', 'bullet', 'drop', 'level', 'run', 'talent', 'shop', 'achievement', 'skill', 'daily'];
 
 type GameState = 'boot' | 'menu' | 'battle' | 'result';
 
@@ -286,6 +286,16 @@ export class Game extends Component implements ScreenHost {
         world.events.on('RunEnded', (ev) => this.onRunEnded(ev.result));
         world.events.on('EndlessWave', (ev) => this.toast(`无尽模式 · 第 ${ev.wave} 波`));
         Log.i('Game', `开局：${charId} @ ${layerId}，种子 ${s}`);
+        if (meta.data.runs === 0) {
+            // 新手引导（第六包）：首局三段提示，toast 依次播，不打断操作
+            this.toast('拖动屏幕移动 · 武器自动攻击');
+            this.scheduleOnce(() => {
+                if (this.state === 'battle') this.toast('涨潮时站进光圈，避开红色预警');
+            }, 6);
+            this.scheduleOnce(() => {
+                if (this.state === 'battle') this.toast('升级三选一强化技能，撑满时长通关');
+            }, 14);
+        }
     }
 
     /** 暂停面板的「继续」。 */

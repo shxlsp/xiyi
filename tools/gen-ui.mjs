@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// UI 组件批量绘制：按 GDD 15.2「UI 组件 85 个」清单，用色板程序化绘制（不依赖 AI 生图）。
+// UI 组件批量绘制：按 GDD 15.2「UI 组件 85 个」清单 + 第六包图标 15 个，用色板程序化绘制（不依赖 AI 生图）。
 // 为什么不用生图：按钮三态 / 进度条 / 页签这类组件要求像素级对齐与三态一致，AI 生图无法保证；
 // 与遮罩（gen-mask）、水面贴图（gen-water）同一路线 —— 可复现、可进仓库、尺寸精确。
 // 视觉语言沿用已冻结的风格：深色闭合描边 + 潮青 / 深海蓝 / 月白填充 + 金 / 暖橙点缀 + 轻微水彩噪点。
@@ -715,6 +715,108 @@ add('uic_guide_bubble', [320, 96], () => {
   fillSegments(c, [[140, 76, 150, 92], [160, 76, 150, 92]], 2, C.deepBlue);
   return c;
 }, '引导气泡框');
+
+// Q. 图标（15）：底部 tab 5 + 天赋 10（第六包，替换首字徽记占位）
+// 圆徽底 + 水彩字形 + 深蓝描边，与既有 UI 视觉语言一致。
+function iconBadge(fill, seed) {
+  const c = canvas(96, 96);
+  const sd = (x, y) => sdCircle(x, y, 48, 48, 42);
+  fillShape(c, sd, (x, y) => watercolor(fill, darken(fill, 0.28), x, y, 6, 90, seed));
+  strokeShape(c, (x, y) => sd(x, y) + 3, 2, C.gold, 0.85);
+  strokeShape(c, sd, 2.5, C.deepBlue);
+  return c;
+}
+const glyph = (c, pts, col) => {
+  fillPolygon(c, pts, (x, y) => watercolor(col, darken(col, 0.2), x, y, 10, 86, 201));
+  const outline = (x, y) => {
+    let best = Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const [ax, ay] = pts[i];
+      const [bx, by] = pts[(i + 1) % pts.length];
+      best = Math.min(best, sdSegment(x, y, ax, ay, bx, by));
+    }
+    return best - 1.2;
+  };
+  strokeShape(c, outline, 2.4, C.deepBlue);
+};
+const disc = (c, cx, cy, r, col) => {
+  fillShape(c, (x, y) => sdCircle(x, y, cx, cy, r), (x, y) => watercolor(col, darken(col, 0.2), x, y, cy - r, cy + r, 202));
+  strokeShape(c, (x, y) => sdCircle(x, y, cx, cy, r), 2.4, C.deepBlue);
+};
+const bar = (c, x, y, w, h, r, col) => {
+  const sd = (px, py) => sdRoundRect(px, py, x, y, w, h, r);
+  fillShape(c, sd, (px, py) => watercolor(col, darken(col, 0.2), px, py, y, y + h, 203));
+  strokeShape(c, sd, 2.4, C.deepBlue);
+};
+const feather = (c, col) => {
+  glyph(c, [[62, 18], [70, 30], [58, 62], [38, 78], [34, 74], [44, 48], [52, 28]], col);
+  fillSegments(c, [[60, 24, 38, 76]], 3, C.deepBlue);
+  fillSegments(c, [[54, 40, 64, 38], [48, 54, 60, 52]], 2.4, C.deepBlue);
+};
+const wave = (c, col, y0) => {
+  const pts = [];
+  for (let x = 20; x <= 76; x += 4) pts.push([x, y0 + Math.sin((x - 20) / 56 * Math.PI * 2) * 6]);
+  for (let x = 76; x >= 20; x -= 4) pts.push([x, y0 + 14 + Math.sin((x - 20) / 56 * Math.PI * 2) * 6]);
+  glyph(c, pts, col);
+};
+
+add('uic_tab_icon_char', [96, 96], () => {
+  const c = iconBadge(C.tideCyan, 211);
+  disc(c, 48, 34, 11, C.moonWhite);
+  glyph(c, [[30, 78], [34, 56], [62, 56], [66, 78]], C.moonWhite);
+  feather(c, C.gold);
+  return c;
+}, '底部 tab 图标·角色');
+add('uic_tab_icon_shop', [96, 96], () => {
+  const c = iconBadge(C.gold, 212);
+  glyph(c, [[28, 40], [68, 40], [64, 80], [32, 80]], C.moonWhite);
+  fillSegments(c, [[38, 40, 38, 30], [38, 30, 58, 30], [58, 30, 58, 40]], 5, C.deepBlue);
+  disc(c, 48, 60, 9, C.gold);
+  return c;
+}, '底部 tab 图标·商城');
+add('uic_tab_icon_home', [96, 96], () => {
+  const c = iconBadge(C.tideCyan, 213);
+  glyph(c, [[48, 20], [76, 46], [66, 46], [66, 66], [30, 66], [30, 46], [20, 46]], C.moonWhite);
+  wave(c, C.tideCyan, 66);
+  return c;
+}, '底部 tab 图标·主页');
+add('uic_tab_icon_gacha', [96, 96], () => {
+  const c = iconBadge(Q['史诗'], 214);
+  bar(c, 26, 44, 44, 34, 6, C.moonWhite);
+  bar(c, 22, 34, 52, 14, 6, C.gold);
+  feather(c, C.tideCyan);
+  return c;
+}, '底部 tab 图标·羽匣');
+add('uic_tab_icon_settings', [96, 96], () => {
+  const c = iconBadge(C.deepBlue, 215);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    bar(c, 48 + Math.cos(a) * 24 - 6, 48 + Math.sin(a) * 24 - 6, 12, 12, 3, C.moonWhite);
+  }
+  disc(c, 48, 48, 20, C.moonWhite);
+  disc(c, 48, 48, 9, C.tideCyan);
+  return c;
+}, '底部 tab 图标·设置');
+
+const talentIcons = [
+  ['chaoli', '潮力', C.dangerRed, (c) => { glyph(c, [[54, 16], [30, 54], [45, 54], [40, 80], [68, 42], [52, 42]], C.gold); }],
+  ['chaojia', '潮甲', C.tideCyan, (c) => { glyph(c, [[48, 18], [70, 26], [70, 48], [48, 80], [26, 48], [26, 26]], C.moonWhite); wave(c, C.tideCyan, 50); }],
+  ['jixing', '疾行', C.tideCyan, (c) => { fillSegments(c, [[24, 34, 58, 34], [18, 50, 62, 50], [26, 66, 54, 66]], 7, C.moonWhite); glyph(c, [[62, 26], [80, 50], [62, 74]], C.gold); }],
+  ['shibei', '拾贝', C.gold, (c) => { disc(c, 48, 52, 24, C.moonWhite); fillSegments(c, [[48, 52, 48, 30], [48, 52, 30, 40], [48, 52, 66, 40], [48, 52, 28, 58], [48, 52, 68, 58]], 3, C.tideCyan); disc(c, 48, 52, 7, C.gold); }],
+  ['bowen', '博闻', Q['稀有'], (c) => { glyph(c, [[48, 30], [30, 22], [30, 72], [48, 80]], C.moonWhite); glyph(c, [[48, 30], [66, 22], [66, 72], [48, 80]], lighten(C.moonWhite, 0.05)); fillSegments(c, [[48, 30, 48, 80]], 3, C.deepBlue); }],
+  ['fengrui', '锋锐', C.dangerRed, (c) => { glyph(c, [[64, 16], [72, 24], [44, 62], [34, 58]], C.moonWhite); bar(c, 28, 58, 22, 9, 4, C.gold); fillSegments(c, [[34, 72, 26, 80]], 6, C.deepBlue); }],
+  ['jianren', '坚韧', C.deepBlue, (c) => { glyph(c, [[48, 16], [74, 34], [64, 76], [32, 76], [22, 34]], C.tideCyan); glyph(c, [[48, 30], [62, 40], [56, 64], [40, 64], [34, 40]], C.moonWhite); }],
+  ['fengyu', '丰羽', Q['史诗'], (c) => { feather(c, C.moonWhite); disc(c, 68, 68, 10, C.gold); fillSegments(c, [[68, 62, 68, 74], [62, 68, 74, 68]], 4, C.deepBlue); }],
+  ['boxue', '博学', Q['稀有'], (c) => { bar(c, 24, 30, 48, 12, 5, C.gold); glyph(c, [[32, 42], [64, 42], [58, 66], [38, 66]], C.moonWhite); fillSegments(c, [[72, 36, 72, 58]], 4, C.gold); disc(c, 72, 63, 5, C.gold); }],
+  ['chaomubihu', '潮母庇护', C.tideCyan, (c) => { wave(c, C.moonWhite, 30); wave(c, C.gold, 52); disc(c, 48, 28, 8, C.gold); }],
+];
+for (const [id, label, bg, draw] of talentIcons) {
+  add(`uic_talent_icon_${id}`, [96, 96], () => {
+    const c = iconBadge(bg, 220 + id.length);
+    draw(c);
+    return c;
+  }, `天赋图标·${label}`);
+}
 
 // ---------- 输出 ----------
 const tier = spec.tiers[TIER];
